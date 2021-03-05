@@ -5,14 +5,19 @@ include "/../connexion.php";
 	$utilisateur = $_POST['utilisateur'];
 	$password = $_POST['password'];	
 	// requête qui compte le nombre d'utilisateur de la table tb_acces
-	$requeteutilisateurexist = 
-		"SELECT COUNT(*) AS nbreutilisateur 
-		FROM tb_acces 
-		WHERE utilisateur_acces = '$utilisateur' 
-		AND password_acces = PASSWORD('$password')"; // la fonction PASSWORD permet de se loguer en cryptant le mot de passe
-	$resultatSelectRequeteutilisateurexist = mysqli_query($GLOBALS["___mysqli_ston"], $requeteutilisateurexist);
-	$lineSelectRequeteutilisateurexist = mysqli_fetch_array($resultatSelectRequeteutilisateurexist);
-	$nbreutilisateur = $lineSelectRequeteutilisateurexist ['nbreutilisateur'];	
+	$requeteutilisateurexist = "SELECT COUNT(*) AS nbreutilisateur FROM `tb_acces` WHERE `utilisateur_acces` = ? AND `password_acces` = PASSWORD(?)";
+
+	$stmt = mysqli_stmt_init($GLOBALS["___mysqli_ston"]);
+	mysqli_stmt_prepare($stmt, $requeteutilisateurexist);
+	mysqli_stmt_bind_param($stmt, "ss", $utilisateur, $password);
+    mysqli_stmt_execute($stmt);
+
+    mysqli_stmt_bind_result($stmt, $nbreutilisateur);
+    mysqli_stmt_fetch($stmt);
+
+    /* close statement */
+    mysqli_stmt_close($stmt);
+
 	// si le nombre d'utilisateur est de 1 l’utilisateur est redirigé sur la page accueil.php sinon il est renvoyé sur la page index.php et le message d’erreur sera affiché
 	if ($nbreutilisateur == 1)
 	{
