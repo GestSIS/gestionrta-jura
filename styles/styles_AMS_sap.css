@@ -1,0 +1,73 @@
+/* Couleur de l'arrière plan */
+
+	body
+	{
+		background-color:white;
+		font-family:arial;
+	}
+	
+/* Hauteur de l'en-tête */
+
+	header
+	{
+		height:150px;
+	}
+	
+/* pour centrer la page (id bloc_page) */	
+
+	#bloc_page
+	{
+		width:900px;
+		margin:0 auto;
+	}
+	
+/* pour le titre h1 et h2 */		
+	
+	h1
+	{
+		background-color:#585858;
+		font-family:arial;
+		color:white;
+		width:500px;
+		text-align:left;
+		line-height : 60px;
+	}
+	
+	h2
+	{
+		
+	}
+
+
+/* pour les tableaux */		
+	
+	table
+	{
+		border-collapse: collapse;
+	}
+
+	td 
+	{
+		border:0;
+		width:450px;	
+	}
+
+/* pour les listes déroulantes */		
+	
+	select
+	{
+		width:447px; /* changer la largeur de la liste déroulante */		
+	}
+	
+	hr
+	{
+		border-color: red; /* Changer la couleur de la ligne de séparation */		
+	}
+	
+/* pour la zone de texte de la page autre_demande.php */	
+	
+	input[type='text']
+	{
+		width:441px;
+		font-family:arial;
+	}

@@ -1,0 +1,24 @@
+ <?xml version="1.0" encoding="UTF-8" ?> 
+- <Transfert>
+  <SIS>CRISD</SIS> 
+  <DateMutation>06.10.2014</DateMutation> 
+  <Info>Mise à jour créée par Froidevaux Marius</Info> 
+- <Sapeurs>
+- <Sapeur>
+  <Mutation>1</Mutation> 
+  <IdSapeur>1</IdSapeur> 
+  <Nom>Froïdevaux</Nom> 
+  <Prenom>Marius</Prenom> 
+  <TelNatel>+41 79 103 16 18</TelNatel> 
+  <TelPriv>+41 32 423 25 19</TelPriv> 
+  <TelProf>+41 32 339 41 26</TelProf> 
+  <Fonction /> 
+  <Date>04.02.1975</Date> 
+  <Localite>Delémont</Localite> 
+  <Fonction>Officier</Fonction> 
+- <Groupes>
+  <Groupe No="90">OS CRISD</Groupe> 
+  </Groupes>
+  </Sapeur>
+  </Sapeurs>
+  </Transfert>
