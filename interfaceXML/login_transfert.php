@@ -5,7 +5,7 @@ include "/../connexion.php";
 	$utilisateur = $_POST['utilisateur'];
 	$password = $_POST['password'];	
 	// requête qui compte le nombre d'utilisateur de la table tb_acces
-	$requeteutilisateurexist = "SELECT COUNT(*) AS nbreutilisateur FROM `tb_acces` WHERE `utilisateur_acces` = ? AND `password_acces` = PASSWORD(?)";
+	$requeteutilisateurexist = "SELECT COUNT(*) AS nbreutilisateur FROM `tb_acces` WHERE `utilisateur_acces` = ? AND `password_acces` = CONCAT('*', UPPER(SHA1(UNHEX(SHA1(?)))));";
 
 	$stmt = mysqli_stmt_init($GLOBALS["___mysqli_ston"]);
 	mysqli_stmt_prepare($stmt, $requeteutilisateurexist);
