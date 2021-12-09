@@ -10,13 +10,13 @@ include "connexion.php";
 	$stmt = mysqli_stmt_init($GLOBALS["___mysqli_ston"]);
 	mysqli_stmt_prepare($stmt, $requeteutilisateurexist);
 	mysqli_stmt_bind_param($stmt, "ss", $utilisateur, $password);
-    mysqli_stmt_execute($stmt);
+	mysqli_stmt_execute($stmt);
 
-    mysqli_stmt_bind_result($stmt, $nbreutilisateur);
-    mysqli_stmt_fetch($stmt);
+	mysqli_stmt_bind_result($stmt, $nbreutilisateur);
+	mysqli_stmt_fetch($stmt);
 
-    /* close statement */
-    mysqli_stmt_close($stmt);
+	/* close statement */
+	mysqli_stmt_close($stmt);
 
 	// si le nombre d'utilisateur est de 1 l’utilisateur est redirigé sur la page accueil.php sinon il est renvoyé sur la page index.php et le message d’erreur sera affiché
 	if ($nbreutilisateur == 1)

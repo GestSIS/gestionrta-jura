@@ -35,22 +35,21 @@ if (!isset($_SERVER['PHP_AUTH_USER']))
 				echo "password :$password <br />";
 				*/
 				// requête qui compte le nombre d'utilisateur de la table tb_acces
-				$requeteutilisateurexist = 
-					"SELECT COUNT(*) AS nbreutilisateur,
-					FK_ID_org_acces as IdSIS, 
-					concat(nom_acces, ' ', prenom_acces) as NomPrenom
-					FROM tb_acces 
-					WHERE utilisateur_acces = '$utilisateur' 
-					AND password_acces = PASSWORD('$password')"; // la fonction PASSWORD permet de se loguer en cryptant le mot de passe
-				$resultatSelectRequeteutilisateurexist = mysqli_query($GLOBALS["___mysqli_ston"], $requeteutilisateurexist);
-				$lineSelectRequeteutilisateurexist = mysqli_fetch_array($resultatSelectRequeteutilisateurexist);
-				$nbreutilisateur = $lineSelectRequeteutilisateurexist ['nbreutilisateur'];
-				$ID_org          = $lineSelectRequeteutilisateurexist ['IdSIS'];
-				$NomPrenom       = $lineSelectRequeteutilisateurexist ['NomPrenom'];
-				/*
-				echo "nombre utilisateur est : $nbreutilisateur <br />";
-				echo "Id Organisation : $ID_org <br /><hr />";
-				*/
+				$requeteutilisateurexist = "SELECT COUNT(*) AS nbreutilisateur, FK_ID_org_acces as IdSIS, concat(nom_acces, ' ', prenom_acces) as NomPrenom FROM `tb_acces` WHERE `utilisateur_acces` = ? AND `password_acces` = CONCAT('*', UPPER(SHA1(UNHEX(SHA1(?)))))";
+			
+				$stmt = mysqli_stmt_init($GLOBALS["___mysqli_ston"]);
+				mysqli_stmt_prepare($stmt, $requeteutilisateurexist);
+				mysqli_stmt_bind_param($stmt, "ss", $utilisateur, $password);
+				mysqli_stmt_execute($stmt);
+			
+				mysqli_stmt_bind_result($stmt, $nbreutilisateur, $ID_org, $NomPrenom);
+				mysqli_stmt_fetch($stmt);
+			
+				/* close statement */
+				mysqli_stmt_close($stmt);
+				
+				// echo "nombre utilisateur est : $nbreutilisateur <br />";
+				// echo "Id Organisation : $ID_org <br /><hr />";
 			}
 		}
 ?>
