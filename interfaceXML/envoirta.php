@@ -42,7 +42,7 @@ $username="gigon";
 $password="rta";
 
 curl_setopt($ch, CURLOPT_POSTFIELDS, array('fichier'=>"@$uploadfile"));
-curl_setopt($ch,CURLOPT_USERPWD,$username.":".$password);
+curl_setopt($ch, CURLOPT_USERPWD, $username.":".$password);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 $postResult = curl_exec($ch);
 curl_close($ch);

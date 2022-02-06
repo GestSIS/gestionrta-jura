@@ -63,7 +63,7 @@ if(isset($_SESSION["login"]))
 				$selectPassword_existe = 
 				"SELECT ID_acces 
 				FROM tb_acces 
-				WHERE password_acces = PASSWORD('$password_nouveau')";
+				WHERE password_acces = CONCAT('*', UPPER(SHA1(UNHEX(SHA1('$password_nouveau')))))";
 				$resultatselectPassword_existe = mysqli_query($GLOBALS["___mysqli_ston"], $selectPassword_existe);
 				$lineresultatselectPassword_existe = mysqli_fetch_array($resultatselectPassword_existe);
 				$password_existe = $lineresultatselectPassword_existe ['ID_acces'];
@@ -72,7 +72,7 @@ if(isset($_SESSION["login"]))
 				{
 					$updateUtilisateur = mysqli_query($GLOBALS["___mysqli_ston"], 
 						"UPDATE tb_acces 
-						SET utilisateur_acces='$utilisateur', password_acces=PASSWORD('$password_nouveau'), mail_acces='$mail_utilisateur' 
+						SET utilisateur_acces='$utilisateur', password_acces=CONCAT('*', UPPER(SHA1(UNHEX(SHA1('$password_nouveau'))))), mail_acces='$mail_utilisateur' 
 						WHERE ID_acces = '".$ID_acces."'");
 					mysqli_query($GLOBALS["___mysqli_ston"], "COMMIT");
 					header("location: index.php");

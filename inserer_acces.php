@@ -33,10 +33,10 @@ if(isset($_SESSION["login"]))
 		{
 			if ($utilisateur_existe == "")
 			{
-				// la fonction PASSWORD permet d'insérer le nouveau mot de passe dans la BDD en le cryptant
+				// la fonction PASSWORD permet d'insérer le nouveau mot de passe dans la BDD en le chiffrant
 				$insertAcces = 
 				"INSERT INTO tb_acces 	(nom_acces, prenom_acces, utilisateur_acces, password_acces, mail_acces, categorie_acces, remarque_acces, FK_ID_org_acces) 
-				VALUES 					('$nom_acces', '$prenom_acces', '$utilisateur_acces', PASSWORD('$password_acces'), 
+				VALUES 					('$nom_acces', '$prenom_acces', '$utilisateur_acces', CONCAT('*', UPPER(SHA1(UNHEX(SHA1('$password_acces'))))), 
 										'$mail_acces', '$categorie_acces', '$remarque_acces', '$ID_org')";
 				mysqli_query($GLOBALS["___mysqli_ston"], $insertAcces);
 				mysqli_query($GLOBALS["___mysqli_ston"], 'COMMIT');

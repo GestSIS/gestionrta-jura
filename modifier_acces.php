@@ -39,7 +39,7 @@ if(isset($_SESSION["login"]))
 				$updateAcces = mysqli_query($GLOBALS["___mysqli_ston"], 
 					"UPDATE tb_acces
 					SET nom_acces='$nom_acces', prenom_acces='$prenom_acces', utilisateur_acces='$utilisateur_acces', 
-					password_acces=PASSWORD('$password_acces'), mail_acces='$mail_acces', categorie_acces='$categorie_acces', remarque_acces='$remarque_acces', FK_ID_org_acces='$ID_org'
+					password_acces=CONCAT('*', UPPER(SHA1(UNHEX(SHA1('$password_acces'))))), mail_acces='$mail_acces', categorie_acces='$categorie_acces', remarque_acces='$remarque_acces', FK_ID_org_acces='$ID_org'
 					WHERE ID_acces='$ID_acces'");
 					header("location: gestion_droits.php");
 					exit;
