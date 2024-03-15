@@ -1,0 +1,10 @@
+{
+    "name": "GestionRTA-Jura_Doc",
+    "version": "1.0.0",
+    "description": "Documentation pour GestionRTA-Jura",
+    "main": "index.js",
+    "license": "MIT",
+    "dependencies": {
+        "retypeapp": "^3.5.0"
+    }
+}

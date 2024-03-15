@@ -1,0 +1,57 @@
+version: "3.7"
+services:
+  doc:
+    image: retypeapp/retype:3.2-ubuntu
+    container_name: rta-doc
+    restart: unless-stopped
+    tty: true
+    working_dir: /app
+    ports:
+      - "9081:9081"
+    volumes:
+      - ./doc:/app
+      - /app/node_modules
+    networks:
+      - rta
+    command: retype start --port=9081
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: laravel-rta:1.0
+    container_name: rta-api
+    restart: unless-stopped
+    tty: true
+    working_dir: /app
+    ports:
+      - 9080:9080
+      - 5001:5001
+    volumes:
+      - .:/app
+    networks:
+      - rta
+    depends_on:
+      - db
+    command: bash -c "composer install && php artisan migrate:fresh && php artisan db:seed && php artisan serve --host=0.0.0.0 --port=9080"
+
+  db:
+    image: mysql:8.3
+    container_name: rta-db
+    restart: unless-stopped
+    tty: true
+    environment:
+      MYSQL_DATABASE: rta
+      MYSQL_ROOT_PASSWORD: pwd
+      MYSQL_PASSWORD: pwd
+      MYSQL_USER: rta
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    volumes:
+      - ./docker-compose/mysql:/docker-entrypoint-initdb.d
+    networks:
+      - rta
+
+networks:
+  rta:
+    driver: bridge
