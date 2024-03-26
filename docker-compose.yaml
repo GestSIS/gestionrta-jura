@@ -33,7 +33,7 @@ services:
       - rta
     depends_on:
       - db
-    command: bash -c "composer install && php artisan migrate:fresh && php artisan db:seed && php artisan serve --host=0.0.0.0 --port=9080"
+    command: bash -c "yes | cp .env.docker .env &> /dev/null && composer install && php artisan migrate:fresh && php artisan db:seed && php artisan serve --host=0.0.0.0 --port=9080"
 
   db:
     image: mysql:8.3
