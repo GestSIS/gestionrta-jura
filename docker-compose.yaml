@@ -25,7 +25,7 @@ services:
     tty: true
     working_dir: /app
     ports:
-      - 9080:9080
+      - 10080:9080
       - 5001:5001
     volumes:
       - .:/app
@@ -47,8 +47,6 @@ services:
       MYSQL_USER: rta
       SERVICE_TAGS: dev
       SERVICE_NAME: mysql
-    volumes:
-      - ./docker-compose/mysql:/docker-entrypoint-initdb.d
     networks:
       - rta
 
