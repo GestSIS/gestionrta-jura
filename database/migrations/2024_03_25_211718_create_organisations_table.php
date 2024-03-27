@@ -16,14 +16,15 @@ return new class extends Migration {
             $table->id();
             $table->timestamps();
 
+            $table->foreignIdFor(User::class);
+
             $table->string('nom', length: 100);
             $table->enum('type', ['SIS', 'SIS Entreprise', 'Centre de Renfort', 'Autre']);
         });
 
 
         Schema::table('users', function (Blueprint $table) {
-            $table->foreignIdFor(User::class);
-            $table->boolean('admin');
+            $table->boolean('admin')->default(false);
         });
     }
 
@@ -35,7 +36,6 @@ return new class extends Migration {
         Schema::dropIfExists('organisations');
 
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('user_id');
             $table->dropColumn('admin');
         });
     }

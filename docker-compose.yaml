@@ -25,7 +25,7 @@ services:
     tty: true
     working_dir: /app
     ports:
-      - 10080:9080
+      - 9090:9080
       - 5001:5001
     volumes:
       - .:/app
