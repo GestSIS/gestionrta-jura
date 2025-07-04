@@ -1,0 +1,57 @@
+name: Node.js CI
+
+on:
+  push:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22.x
+
+      - name: Install yarn
+        run: npm add -g yarn
+
+      - name: Yarn install
+        run: yarn
+
+      - name: Configure environement variables
+        run: |
+          cat >>.env <<END
+          VITE_API_ENDPOINT=$VITE_API_ENDPOINT
+          VITE_DOC_ENDPOINT=$VITE_DOC_ENDPOINT
+          END
+        env:
+          VITE_API_ENDPOINT: ${{ secrets.VITE_API_ENDPOINT }}
+          VITE_DOC_ENDPOINT: ${{ secrets.VITE_DOC_ENDPOINT }}
+
+      - name: build
+        run: yarn build
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh/
+          echo "$SSH_KEY" > ~/.ssh/staging.key
+          chmod 600 ~/.ssh/staging.key
+          cat >>~/.ssh/config <<END
+          Host staging
+            HostName $SSH_HOST
+            User $SSH_USER
+            IdentityFile ~/.ssh/staging.key
+            StrictHostKeyChecking no
+          END
+        env:
+          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+
+      - name: Deploy build
+        run: rsync -rtz -essh dist/ staging:app.gestionrta-jura.ch
