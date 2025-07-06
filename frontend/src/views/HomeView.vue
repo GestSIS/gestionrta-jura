@@ -1,9 +1,72 @@
 <script setup>
-import TheWelcome from '../components/TheWelcome.vue'
+import useAuth from '../composables/useAuth'
+import { reactive } from 'vue'
+
+const { authenticated, user, login } = useAuth()
+
+const form = reactive({
+  email: '',
+  password: '',
+})
 </script>
 
 <template>
-  <main>
-    <TheWelcome />
+  <main class="form-signin w-100 m-auto">
+    <form @submit.prevent="login(form)">
+      <!--<img class="mb-4" src="http://gestsis.ch/images/gestsis.gif" alt="" width="72" height="72">-->
+      <h1 class="h3 mb-3">Veuillez-vous connecter</h1>
+      <div class="form-floating">
+        <input
+          type="email"
+          required
+          class="form-control"
+          id="floatingInput"
+          placeholder="nom@exemple.com"
+          style=""
+          autofocus
+          v-model="form.email"
+          :class="{ 'is-invalid': error }"
+        >
+        <label for="floatingInput">Email</label>
+      </div>
+      <div class="form-floating">
+        <input
+          type="password"
+          class="form-control"
+          id="floatingPassword"
+          placeholder="Mot de passe"
+          required
+          :class="{ 'is-invalid': error }"
+        >
+        <label for="floatingPassword">Password</label>
+      </div>
+      <div
+        v-if="error"
+        class="invalid-feedback"
+      >
+        Informations de connexion invalides
+      </div>
+      <button
+        class="btn btn-lg btn-primary w-100 py-2 mt-4"
+        type="submit"
+      >
+        Se connecter
+      </button>
+      <p class="mt-5 mb-3 text-body-secondary">
+        ©GestionRTA-Jura {{ new Date().getFullYear() }}
+      </p>
+
+      <!-- <router-link
+        :to="{ name: 'forgotten-password' }"
+        class="btn btn-link is-active"
+      >Mot de passe oublié</router-link> -->
+    </form>
   </main>
 </template>
+
+<style scoped>
+.form-signin {
+  max-width: 330px;
+  padding: 1rem;
+}
+</style>

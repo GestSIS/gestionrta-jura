@@ -6,13 +6,13 @@ services:
     tty: true
     working_dir: /app
     ports:
-      - "9081:9081"
+      - "9092:9092"
     volumes:
       - ./doc:/app
       - /app/node_modules
     networks:
       - rta
-    command: retype start --port=9081
+    command: retype start --port=9092
 
   api:
     build:

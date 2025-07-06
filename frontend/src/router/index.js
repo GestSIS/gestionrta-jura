@@ -8,6 +8,7 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+      meta: { layout: 'empty', public: true, onlyWhenLoggedOut: true },
     },
     {
       path: '/about',
