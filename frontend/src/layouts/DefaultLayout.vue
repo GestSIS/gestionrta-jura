@@ -12,43 +12,11 @@ const isMobile = computed(() => {
 </script>
 
 <template>
-  <div class="wrapper">
-    <div
-      class="content"
-      :class="isMobile ? 'pb-6' : ''"
-    >
+  <div>
+    <div :class="isMobile ? 'pb-6' : ''">
       <app-navbar />
       <slot />
     </div>
     <app-modal />
   </div>
 </template>
-
-<style scoped>
-.wrapper {
-  display: flex;
-  width: 100%;
-  align-items: stretch;
-  height: 100%;
-  overflow: hidden;
-}
-
-.content {
-  flex-grow: 1;
-  /*ensures that the container will take up the full height of the parent container*/
-  /* overflow-y: auto; /*adds scroll to this container*/
-  overflow: scroll;
-  /*adds scroll to this container*/
-  display: flex;
-  flex-flow: column;
-  height: 100%;
-}
-
-.custom-sidebar {
-  flex-shrink: 0;
-  flex-grow: 0;
-  overflow: scroll;
-  padding: 0;
-  height: 100%;
-}
-</style>
