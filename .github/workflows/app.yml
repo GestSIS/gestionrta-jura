@@ -20,11 +20,8 @@ jobs:
       - name: Install yarn
         run: npm add -g yarn
 
-      - name: Change directory
-        run: cd frontend
-
       - name: Yarn install
-        run: yarn
+        run: cd frontend && yarn
 
       - name: Configure environement variables
         run: |
@@ -37,7 +34,7 @@ jobs:
           VITE_DOC_ENDPOINT: ${{ secrets.VITE_DOC_ENDPOINT }}
 
       - name: build
-        run: yarn build
+        run: cd frontend && yarn build
 
       - name: Configure SSH
         run: |
@@ -57,4 +54,4 @@ jobs:
           SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
 
       - name: Deploy build
-        run: rsync -rtz -essh dist/ staging:app.gestionrta-jura.ch
+        run: rsync -rtz -essh frontend/dist/ staging:app.gestionrta-jura.ch
