@@ -1,4 +1,4 @@
-name: Node.js CI
+name: APP CI
 
 on:
   push:
@@ -19,6 +19,9 @@ jobs:
 
       - name: Install yarn
         run: npm add -g yarn
+
+      - name: Change directory
+        run: cd frontend
 
       - name: Yarn install
         run: yarn
