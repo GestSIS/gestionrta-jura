@@ -21,6 +21,31 @@ const router = createRouter({
       name: 'about',
       component: () => import('../views/AboutView.vue'),
     },
+    {
+      paht: '/fichiers',
+      name: 'fichiers',
+      component: () => import('../views/FichiersView.vue')
+    },
+    {
+      paht: '/transferts',
+      name: 'transferts',
+      component: () => import('../views/TransfertsView.vue')
+    },
+    {
+      paht: '/organisations',
+      name: 'organisations',
+      component: () => import('../views/OrganisationsView.vue')
+    },
+    {
+      paht: '/utilisateurs',
+      name: 'utilisateurs',
+      component: () => import('../views/UtilisateursView.vue')
+    },
+    {
+      paht: '/contact',
+      name: 'contact',
+      component: () => import('../views/ContactView.vue')
+    },
   ],
 })
 

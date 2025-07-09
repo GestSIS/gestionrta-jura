@@ -19,7 +19,7 @@ const { hideSidebar, noSidebar } = defineProps({
 defineEmits(['toggleSidebar']);
 const showNotif = ref(
   localStorage.getItem('latestReleaseDate') != releases.releases[0].date ||
-  localStorage.getItem('latestSeenVersion') != releases.releases[0].version,
+    localStorage.getItem('latestSeenVersion') != releases.releases[0].version,
 );
 
 const dropdownComponent = useTemplateRef('dropdown');
@@ -32,7 +32,7 @@ const parametres = () => {
   dropdownComponent.close();
   router.push({ name: 'utilisateur' });
 };
-const auth = useAuth()
+const auth = useAuth();
 const logout = () => {
   auth.logout().then(() => {
     router.push({ name: 'home' });
@@ -41,38 +41,44 @@ const logout = () => {
 </script>
 
 <template>
-  <nav class="navbar navbar-expand bg-light navbar-light border-bottom border-left justify-content-between">
+  <nav
+    class="navbar navbar-expand bg-light navbar-light border-bottom border-left justify-content-between"
+  >
     <ul class="navbar-nav">
       <li class="nav-item position-relative me-2 ms-4">
-        <button
-          v-if="!noSidebar"
-          class="btn btn-sm btn-outline-secondary"
-          @click="$emit('toggleSidebar')"
-        >
-          <font-awesome-icon :icon="['fas', 'bars']" />
-        </button>
+        <router-link :to="{ name: 'fichiers' }" class="btn btn-link btn-sm">Fichiers</router-link>
+      </li>
+      <li class="nav-item position-relative me-2">
+        <router-link :to="{ name: 'transferts' }" class="btn btn-link btn-sm">
+          Transferts
+        </router-link>
+      </li>
+      <li class="nav-item position-relative me-2">
+        <router-link :to="{ name: 'organisations' }" class="btn btn-link btn-sm">
+          Organisations
+        </router-link>
+      </li>
+      <li class="nav-item position-relative me-2">
+        <router-link :to="{ name: 'utilisateurs' }" class="btn btn-link btn-sm">
+          Utilisateurs
+        </router-link>
+      </li>
+      <li class="nav-item position-relative me-2">
+        <router-link :to="{ name: 'contact' }" class="btn btn-link btn-sm">Contact</router-link>
+      </li>
+      <li class="nav-item position-relative me-2">
+        <router-link :to="{ name: 'about' }" class="btn btn-link btn-sm">A propos</router-link>
       </li>
     </ul>
     <ul class="navbar-nav me-2">
       <li class="position-relative me-2">
-        <a
-          :href="DOC_URL"
-          target="_blank"
-          class="btn btn-sm btn-link nav-link pt-0 pb-0"
-        >
+        <a :href="DOC_URL" target="_blank" class="btn btn-sm btn-link nav-link pt-0 pb-0">
           <font-awesome-icon :icon="['far', 'question-circle']" />
         </a>
       </li>
-      <router-link
-        v-slot="{ navigate }"
-        :to="{ name: 'about' }"
-        custom
-      >
+      <router-link v-slot="{ navigate }" :to="{ name: 'about' }" custom>
         <li class="position-relative me-2">
-          <button
-            class="btn btn-sm btn-link nav-link pt-0 pb-0"
-            @click="clickInfo(navigate)"
-          >
+          <button class="btn btn-sm btn-link nav-link pt-0 pb-0" @click="clickInfo(navigate)">
             <font-awesome-icon :icon="['fas', 'bell']" />
             <span
               v-if="showNotif"
@@ -93,15 +99,9 @@ const logout = () => {
           <font-awesome-icon :icon="['fas', 'user']" />
         </template>
         <template #default>
-          <button
-            class="dropdown-item"
-            @click="parametres"
-          >Paramètres</button>
+          <button class="dropdown-item" @click="parametres">Paramètres</button>
           <div class="dropdown-divider" />
-          <button
-            class="dropdown-item"
-            @click="logout"
-          >Déconnexion</button>
+          <button class="dropdown-item" @click="logout">Déconnexion</button>
         </template>
       </base-dropdown>
     </ul>
