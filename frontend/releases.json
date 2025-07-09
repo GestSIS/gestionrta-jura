@@ -1,0 +1,12 @@
+{
+  "releases": [
+    {
+      "date": "09.07.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Mise en ligne"
+      ]
+    }
+  ]
+}

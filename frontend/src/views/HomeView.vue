@@ -1,6 +1,7 @@
 <script setup>
 import useAuth from '../composables/useAuth'
 import { reactive } from 'vue'
+import { useRouter } from 'vue-router'
 
 const { authenticated, user, login } = useAuth()
 
@@ -8,11 +9,23 @@ const form = reactive({
   email: '',
   password: '',
 })
+
+const router = useRouter();
+
+if (authenticated === true) {
+  router.push({ name: 'dashboard' })
+}
+
+const submitLogin = () => {
+  login(form).then(() => {
+    router.push({ name: 'about' })
+  })
+}
 </script>
 
 <template>
   <main class="d-flex align-items-center form-signin w-100 h-100 m-auto">
-    <form @submit.prevent="login(form)">
+    <form @submit.prevent="submitLogin">
       <!--<img class="mb-4" src="http://gestsis.ch/images/gestsis.gif" alt="" width="72" height="72">-->
       <h1 class="h3 mb-3">Veuillez-vous connecter</h1>
       <div class="form-floating">
@@ -36,6 +49,7 @@ const form = reactive({
           id="floatingPassword"
           placeholder="Mot de passe"
           required
+          v-model="form.password"
           :class="{ 'is-invalid': error }"
         >
         <label for="floatingPassword">Password</label>

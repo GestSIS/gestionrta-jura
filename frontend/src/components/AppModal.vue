@@ -1,6 +1,6 @@
 <script setup>
 import { defineAsyncComponent, onMounted, onUnmounted } from 'vue';
-import { useModalStore } from '../stores/common/Modal';
+import useModal from '../composables/useModal';
 
 const components = Object.fromEntries(
   Object.entries(import.meta.glob('./modal/*.vue')).map(([key, value]) => {
@@ -9,13 +9,13 @@ const components = Object.fromEntries(
   }),
 );
 
-const modal = useModalStore();
+const modal = useModal()
 
 const escapeHandler = (e) => {
   if (e.key === 'Escape' && modal.visible) {
     (modal.callback() ?? Promise.resolve()).then((close) => {
       if (close ?? true) {
-        modal.closeModal();
+        modal.close();
       }
     });
   }
