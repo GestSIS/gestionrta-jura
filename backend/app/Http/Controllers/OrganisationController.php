@@ -21,7 +21,8 @@ class OrganisationController extends Controller
      */
     public function store(StoreOrganisationRequest $request)
     {
-        //
+        $organisation = Organisation::create($request->all());
+        return ["data" => $organisation];
     }
 
     /**

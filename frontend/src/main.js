@@ -11,8 +11,10 @@ import DefaultLayout from './layouts/DefaultLayout.vue'
 import EmptyLayout from './layouts/EmptyLayout.vue'
 
 // Base components
-import BaseDropdown from '/src/components/base/BaseDropdown.vue';
 import BaseCard from './components/base/BaseCard.vue';
+import BaseDropdown from '/src/components/base/BaseDropdown.vue';
+import BaseTable from './components/base/BaseTable.vue';
+import BaseSelect from './components/base/BaseSelect.vue';
 
 const app = createApp(App)
 
@@ -21,7 +23,9 @@ app.use(router)
 app
     .component('DefaultLayout', DefaultLayout)
     .component('EmptyLayout', EmptyLayout)
-    .component('BaseDropdown', BaseDropdown)
     .component('BaseCard', BaseCard)
+    .component('BaseDropdown', BaseDropdown)
+    .component('BaseSelect', BaseSelect)
+    .component('BaseTable', BaseTable)
     .component('FontAwesomeIcon', FontAwesomeIcon)
     .mount('#app')

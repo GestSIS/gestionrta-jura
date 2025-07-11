@@ -3,13 +3,13 @@ import { defineAsyncComponent, onMounted, onUnmounted } from 'vue';
 import useModal from '../composables/useModal';
 
 const components = Object.fromEntries(
-  Object.entries(import.meta.glob('./modal/*.vue')).map(([key, value]) => {
+  Object.entries(import.meta.glob('./modals/*.vue')).map(([key, value]) => {
     const name = key.split('/').pop().replace('.vue', '');
     return [name, defineAsyncComponent(value)];
   }),
 );
 
-const modal = useModal()
+const modal = useModal();
 
 const escapeHandler = (e) => {
   if (e.key === 'Escape' && modal.visible) {
@@ -28,7 +28,7 @@ onUnmounted(() => document.removeEventListener('keydown', escapeHandler));
   <div>
     <!-- Modal -->
     <div
-      v-if="modal.visible"
+      v-if="modal.state.visible"
       id="exampleModal"
       class="modal fade show d-block"
       tabindex="-1"
@@ -36,31 +36,28 @@ onUnmounted(() => document.removeEventListener('keydown', escapeHandler));
     >
       <div
         class="modal-dialog modal-dialog-scrollable"
-        :class="{
-          [-1]: 'modal-sm',
-          0: '', // Default
-          1: 'modal-lg',
-          2: 'modal-xl',
-        }[modal.size]
-          "
+        :class="
+          {
+            [-1]: 'modal-sm',
+            0: '', // Default
+            1: 'modal-lg',
+            2: 'modal-xl',
+          }[modal.state.size]
+        "
         role="document"
       >
         <suspense>
           <component
-            :is="components[modal.component]"
-            :callback="modal.callback"
-            :data="modal.data"
+            :is="components[modal.state.component]"
+            :callback="modal.state.callback"
+            :data="modal.state.data"
             class="modal-content"
-          ></component>
+          />
           <template #fallback>Loading ...</template>
         </suspense>
       </div>
     </div>
     <!-- Overlay -->
-    <div
-      v-if="modal.visible"
-      id="modal-overlay"
-      class="modal-backdrop fade show"
-    ></div>
+    <div v-if="modal.state.visible" id="modal-overlay" class="modal-backdrop fade show"></div>
   </div>
 </template>

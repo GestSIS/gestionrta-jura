@@ -13,7 +13,8 @@
             <br />
             2800 Delémont
             <br />
-            T 032 420 68 04 ou 032 420 68 03
+            <a href="tel:+41324206804">032 420 68 04</a> ou
+            <a href="tel:+41324206803">032 420 68 03</a>
             <br />
             <a href="mailto:poc.rta@jura.ch">poc.rta@jura.ch</a><br />
             <a href="mailto:christine.gigon@jura.ch">christine.gigon@jura.ch</a><br />
@@ -26,7 +27,7 @@
             <br />
             2350 Saignelégier
             <br />
-            T 032 032 952 18 40
+            <a href="+41320329521840">032 032 952 18 40</a>
             <br />
             <a href="mailto:info@eca-jura.ch">info@eca-jura.ch</a>
           </p>

@@ -10,6 +10,7 @@ const state = reactive({
 
 export default function useModal() {
   const show = (payload) => {
+    console.log(state)
     if (typeof payload === 'string') {
       state.callback = () => Promise.resolve();
       state.size = 0;
@@ -22,6 +23,7 @@ export default function useModal() {
       state.component = payload.component;
     }
     state.visible = true;
+    console.log(state)
   }
   const close = () => {
     state.visible = false;
@@ -53,6 +55,7 @@ export default function useModal() {
     close,
     confirm,
     resize,
-    callback: state.callback
+    callback: state.callback,
+    state
   }
 }

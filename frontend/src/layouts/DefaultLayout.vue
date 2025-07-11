@@ -12,11 +12,13 @@ const isMobile = computed(() => {
 </script>
 
 <template>
-  <div :class="isMobile ? 'pb-6' : ''">
-    <app-navbar />
-    <div class="p-5">
-      <slot />
+  <div>
+    <div :class="isMobile ? 'pb-6' : ''">
+      <app-navbar />
+      <div class="p-5">
+        <slot />
+      </div>
     </div>
+    <app-modal />
   </div>
-  <app-modal />
 </template>
