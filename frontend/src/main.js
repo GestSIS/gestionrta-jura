@@ -12,6 +12,7 @@ import EmptyLayout from './layouts/EmptyLayout.vue'
 
 // Base components
 import BaseDropdown from '/src/components/base/BaseDropdown.vue';
+import BaseCard from './components/base/BaseCard.vue';
 
 const app = createApp(App)
 
@@ -21,5 +22,6 @@ app
     .component('DefaultLayout', DefaultLayout)
     .component('EmptyLayout', EmptyLayout)
     .component('BaseDropdown', BaseDropdown)
+    .component('BaseCard', BaseCard)
     .component('FontAwesomeIcon', FontAwesomeIcon)
     .mount('#app')
