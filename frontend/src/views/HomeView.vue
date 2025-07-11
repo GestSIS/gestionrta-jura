@@ -1,26 +1,25 @@
 <script setup>
-import useAuth from '../composables/useAuth'
-import { reactive } from 'vue'
-import { useRouter } from 'vue-router'
+import useAuth from '../composables/useAuth';
+import { reactive } from 'vue';
+import { useRouter } from 'vue-router';
 
-const { authenticated, user, login } = useAuth()
+const { authenticated, user, login } = useAuth();
 
 const form = reactive({
   email: '',
   password: '',
-})
+});
 
 const router = useRouter();
 
 if (authenticated === true) {
-  router.push({ name: 'dashboard' })
+  router.push({ name: 'dashboard' });
 }
 
-const submitLogin = () => {
-  login(form).then(() => {
-    router.push({ name: 'about' })
-  })
-}
+const submitLogin = async () => {
+  await login(form);
+  router.push({ name: 'about' });
+};
 </script>
 
 <template>
@@ -39,7 +38,7 @@ const submitLogin = () => {
           autofocus
           v-model="form.email"
           :class="{ 'is-invalid': error }"
-        >
+        />
         <label for="floatingInput">Email</label>
       </div>
       <div class="form-floating">
@@ -51,24 +50,12 @@ const submitLogin = () => {
           required
           v-model="form.password"
           :class="{ 'is-invalid': error }"
-        >
+        />
         <label for="floatingPassword">Password</label>
       </div>
-      <div
-        v-if="error"
-        class="invalid-feedback"
-      >
-        Informations de connexion invalides
-      </div>
-      <button
-        class="btn btn-lg btn-primary w-100 py-2 mt-4"
-        type="submit"
-      >
-        Se connecter
-      </button>
-      <p class="mt-5 mb-3 text-body-secondary">
-        ©GestionRTA-Jura {{ new Date().getFullYear() }}
-      </p>
+      <div v-if="error" class="invalid-feedback">Informations de connexion invalides</div>
+      <button class="btn btn-lg btn-primary w-100 py-2 mt-4" type="submit">Se connecter</button>
+      <p class="mt-5 mb-3 text-body-secondary">©GestionRTA-Jura {{ new Date().getFullYear() }}</p>
 
       <!-- <router-link
         :to="{ name: 'forgotten-password' }"

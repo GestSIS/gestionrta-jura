@@ -7,6 +7,6 @@ Route::get('/', function () {
 });
 
 // V1 API
-Route::group(['prefix' => 'gestionRtaJura', 'middleware' => [HttpLogger::class, DbSelector::class]], function () {
-    // TODO:
-});
+// Route::group(['prefix' => 'gestionRtaJura', 'middleware' => [HttpLogger::class]], function () {
+//     // TODO:
+// });

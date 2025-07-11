@@ -1,5 +1,5 @@
 <script setup>
-import { ref, useTemplateRef } from 'vue';
+import { nextTick, ref, useTemplateRef } from 'vue';
 import * as releases from '../../releases.json';
 import { DOC_URL } from '../http/Env.js';
 import { useRouter } from 'vue-router';
@@ -32,11 +32,14 @@ const parametres = () => {
   dropdownComponent.close();
   router.push({ name: 'utilisateur' });
 };
+
 const auth = useAuth();
-const logout = () => {
-  auth.logout().then(() => {
-    router.push({ name: 'home' });
-  });
+const logout = async () => {
+  await auth.logout();
+  console.log(auth.authenticated.value);
+  await nextTick();
+  console.log(auth.authenticated.value);
+  router.push({ name: 'login' });
 };
 </script>
 

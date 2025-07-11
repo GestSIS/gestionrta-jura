@@ -23,16 +23,21 @@ export default function useAuth() {
 
     try {
       await request.auth().post('/login', credentials)
-      return attempt() // We'll fill this in later!
+      return attempt()
     } catch (e) {
       return Promise.reject(e.response.data.errors)
     }
   }
 
+  const logout = async () => {
+    setAuthenticated(false)
+  }
+
   const attempt = async () => {
     try {
-      let response = await request.api().get('/api/user')
-
+      let response = await request.auth().get('/api/v2/user')
+      console.log("response")
+      console.log(response)
       setAuthenticated(true)
       setUser(response.data)
 
@@ -46,6 +51,7 @@ export default function useAuth() {
     authenticated,
     user,
     login,
+    logout,
     attempt
   }
 }
