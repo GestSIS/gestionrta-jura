@@ -16,7 +16,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        return ["data" => User::all()];
+        return ["data" => User::orderBy('nom')->all()];
     }
 
     /**
