@@ -8,7 +8,6 @@ axios.defaults.withXSRFToken = true;
 const request = {
   API_URL: API_URL,
   api() {
-    console.log("API_URL value :", API_URL)
     const api = axios.create({
       baseURL: API_URL,
       headers: {
