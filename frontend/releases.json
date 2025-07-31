@@ -7,7 +7,8 @@
       "changes": [
         "Authentification",
         "Gestion des organisations",
-        "Gestion des utilisateurs"
+        "Gestion des utilisateurs",
+        "Changement de mot de passe"
       ]
     },
     {

@@ -15,7 +15,7 @@ const isMobile = computed(() => {
   <div>
     <div :class="isMobile ? 'pb-6' : ''">
       <app-navbar />
-      <div class="p-5">
+      <div class="container pt-4 pb-4">
         <slot />
       </div>
     </div>

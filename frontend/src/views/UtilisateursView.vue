@@ -34,7 +34,7 @@ const fields = [
   { title: 'Email', key: 'email' },
   { title: 'Admin', key: 'admin', type: 'boolean' },
   { title: 'Organisation', key: 'organisation' },
-  { title: 'actions', key: 'id', slot: 'actions' },
+  { title: 'Actions', key: 'id', slot: 'actions' },
 ];
 </script>
 

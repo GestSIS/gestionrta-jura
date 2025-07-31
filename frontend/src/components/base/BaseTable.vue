@@ -265,6 +265,7 @@ defineExpose({
           <th
             v-for="f in fields"
             :key="f.key"
+            class="align-middle"
             :class="[f.titleClass, f.type === 'boolean' || f.type === Boolean ? 'text-center' : '']"
             @click="sort(f)"
           >
@@ -338,6 +339,7 @@ defineExpose({
           <td
             v-for="f in fields"
             :key="f.key"
+            class="align-middle"
             :class="[
               f.columnClass,
               f.type === 'boolean' || f.type === Boolean ? 'text-center' : '',

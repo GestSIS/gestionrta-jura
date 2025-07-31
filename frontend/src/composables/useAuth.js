@@ -9,6 +9,7 @@ const state = reactive({
 export default function useAuth() {
   const authenticated = computed(() => state.authenticated)
   const user = computed(() => state.user)
+  const isAdmin = computed(() => state.user.admin)
 
   const setAuthenticated = (authenticated) => {
     state.authenticated = authenticated
@@ -48,6 +49,7 @@ export default function useAuth() {
     await request.api().post('/logout')
   }
 
+
   const attempt = async () => {
     try {
       let response = await request.api().get('/api/v2/user')
@@ -67,6 +69,7 @@ export default function useAuth() {
     login,
     changePassword,
     logout,
-    attempt
+    attempt,
+    isAdmin
   }
 }
