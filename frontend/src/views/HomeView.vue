@@ -29,10 +29,11 @@ const submitLogin = async () => {
 </script>
 
 <template>
+  <img class="fixed-top m-3" src="/logo_ECA.png" alt="Logo ECA Jura" />
   <main class="d-flex align-items-center form-signin w-100 h-100 m-auto">
     <form @submit.prevent="submitLogin">
-      <!--<img class="mb-4" src="http://gestsis.ch/images/gestsis.gif" alt="" width="72" height="72">-->
-      <h1 class="h3 mb-3">Veuillez-vous connecter</h1>
+      <h1>GestionRTA-Jura</h1>
+      <!-- <h3 class="h3 mb-3">Veuillez-vous connecter</h3> -->
       <div class="form-floating">
         <input
           type="email"
