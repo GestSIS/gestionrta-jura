@@ -29,6 +29,20 @@ export default function useAuth() {
     }
   }
 
+  const changePassword = async (credentials) => {
+
+    try {
+      await request.api().put('/user/password', credentials)
+      await request.api().post('/login', {
+        username: state.user.email,
+        password: credentials.password
+      })
+      return attempt()
+    } catch (e) {
+      return Promise.reject(e.response.data.errors)
+    }
+  }
+
   const logout = async () => {
     setAuthenticated(false)
     await request.api().post('/logout')
@@ -51,6 +65,7 @@ export default function useAuth() {
     authenticated,
     user,
     login,
+    changePassword,
     logout,
     attempt
   }

@@ -12,7 +12,7 @@ const loadData = async () => {
   loading.value = true;
   users.value = (await UtilisateurService.getUsers()).data?.data.map((u) => ({
     ...u,
-    organisation: organisations.find((o) => o.id === u.organisation_id)?.nom ?? '',
+    organisation: organisations.find((o) => o.id === u.organisation_id)?.nom ?? '-',
   }));
   loading.value = false;
 };
