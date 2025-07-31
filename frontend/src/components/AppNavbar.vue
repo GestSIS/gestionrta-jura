@@ -47,28 +47,22 @@ const logout = async () => {
   >
     <ul class="navbar-nav">
       <li class="nav-item position-relative me-2 ms-4">
-        <router-link :to="{ name: 'fichiers' }" class="btn btn-link btn-sm">Fichiers</router-link>
+        <router-link :to="{ name: 'fichiers' }" class="nav-link">Fichiers</router-link>
       </li>
       <li class="nav-item position-relative me-2">
-        <router-link :to="{ name: 'transferts' }" class="btn btn-link btn-sm">
-          Transferts
-        </router-link>
+        <router-link :to="{ name: 'transferts' }" class="nav-link">Transferts</router-link>
       </li>
       <li class="nav-item position-relative me-2">
-        <router-link :to="{ name: 'organisations' }" class="btn btn-link btn-sm">
-          Organisations
-        </router-link>
+        <router-link :to="{ name: 'organisations' }" class="nav-link">Organisations</router-link>
       </li>
       <li class="nav-item position-relative me-2">
-        <router-link :to="{ name: 'utilisateurs' }" class="btn btn-link btn-sm">
-          Utilisateurs
-        </router-link>
+        <router-link :to="{ name: 'utilisateurs' }" class="nav-link">Utilisateurs</router-link>
       </li>
       <li class="nav-item position-relative me-2">
-        <router-link :to="{ name: 'contact' }" class="btn btn-link btn-sm">Contact</router-link>
+        <router-link :to="{ name: 'contact' }" class="nav-link">Contact</router-link>
       </li>
       <li class="nav-item position-relative me-2">
-        <router-link :to="{ name: 'about' }" class="btn btn-link btn-sm">A propos</router-link>
+        <router-link :to="{ name: 'about' }" class="nav-link">A propos</router-link>
       </li>
     </ul>
     <ul class="navbar-nav me-2">
