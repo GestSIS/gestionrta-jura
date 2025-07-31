@@ -20,9 +20,9 @@ if (authenticated === true) {
 const submitLogin = async () => {
   try {
     await login(form);
-    console.log('yep');
     router.push({ name: 'about' });
   } catch (e) {
+    // TODO: Proper error management
     console.log('hum ... ', e);
   }
 };

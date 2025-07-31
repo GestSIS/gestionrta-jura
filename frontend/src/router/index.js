@@ -25,12 +25,12 @@ const router = createRouter({
     {
       path: '/fichiers',
       name: 'fichiers',
-      component: () => import('../views/FichiersView.vue')
+      component: () => import('../views/TravauxView.vue')
     },
     {
       path: '/transferts',
       name: 'transferts',
-      component: () => import('../views/TransfertsView.vue')
+      component: () => import('../views/TravauxView.vue')
     },
     {
       path: '/organisations',
@@ -41,6 +41,11 @@ const router = createRouter({
       path: '/utilisateurs',
       name: 'utilisateurs',
       component: () => import('../views/UtilisateursView.vue')
+    },
+    {
+      path: '/utilisateur',
+      name: 'utilisateur',
+      component: () => import('../views/UserView.vue')
     },
     {
       path: '/contact',
