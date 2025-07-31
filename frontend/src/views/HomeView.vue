@@ -1,6 +1,6 @@
 <script setup>
 import useAuth from '../composables/useAuth';
-import { reactive } from 'vue';
+import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 const { authenticated, user, login } = useAuth();
@@ -9,6 +9,7 @@ const form = reactive({
   email: '',
   password: '',
 });
+const error = ref();
 
 const router = useRouter();
 
@@ -17,8 +18,13 @@ if (authenticated === true) {
 }
 
 const submitLogin = async () => {
-  await login(form);
-  router.push({ name: 'about' });
+  try {
+    await login(form);
+    console.log('yep');
+    router.push({ name: 'about' });
+  } catch (e) {
+    console.log('hum ... ', e);
+  }
 };
 </script>
 

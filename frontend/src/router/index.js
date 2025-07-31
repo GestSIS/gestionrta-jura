@@ -65,7 +65,7 @@ router.beforeEach((to, from, next) => {
       query: { redirect: to.fullPath }, // Store the full path to redirect the user to after login
     });
   }
-
+  console.log(authenticated)
   // Do not allow user to visit login page or register page if they are logged in
   if (authenticated.value && onlyWhenLoggedOut) {
     console.log("Redirect to dashboard")

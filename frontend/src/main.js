@@ -15,17 +15,22 @@ import BaseCard from './components/base/BaseCard.vue';
 import BaseDropdown from '/src/components/base/BaseDropdown.vue';
 import BaseTable from './components/base/BaseTable.vue';
 import BaseSelect from './components/base/BaseSelect.vue';
+import useAuth from './composables/useAuth';
+
+const { attempt } = useAuth()
 
 const app = createApp(App)
 
-app.use(router)
-
-app
-    .component('DefaultLayout', DefaultLayout)
-    .component('EmptyLayout', EmptyLayout)
-    .component('BaseCard', BaseCard)
-    .component('BaseDropdown', BaseDropdown)
-    .component('BaseSelect', BaseSelect)
-    .component('BaseTable', BaseTable)
-    .component('FontAwesomeIcon', FontAwesomeIcon)
-    .mount('#app')
+attempt()
+  .then(() => {
+    app
+      .use(router)
+      .component('DefaultLayout', DefaultLayout)
+      .component('EmptyLayout', EmptyLayout)
+      .component('BaseCard', BaseCard)
+      .component('BaseDropdown', BaseDropdown)
+      .component('BaseSelect', BaseSelect)
+      .component('BaseTable', BaseTable)
+      .component('FontAwesomeIcon', FontAwesomeIcon)
+      .mount('#app')
+  })

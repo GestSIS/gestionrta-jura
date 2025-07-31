@@ -31,13 +31,13 @@ export default function useAuth() {
 
   const logout = async () => {
     setAuthenticated(false)
+    await request.auth().post('/logout')
   }
 
   const attempt = async () => {
     try {
       let response = await request.auth().get('/api/v2/user')
-      console.log("response")
-      console.log(response)
+
       setAuthenticated(true)
       setUser(response.data)
 
