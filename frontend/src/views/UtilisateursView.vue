@@ -21,6 +21,13 @@ loadData();
 const { show } = useModal();
 const create = () => show({ component: 'ModalUtilisateur', callback: loadData });
 const update = (user) => show({ component: 'ModalUtilisateur', data: user, callback: loadData });
+const remove = (user) =>
+  confirm(
+    'Voulez-vous vraiment supprimer cet utilisateur ?',
+    "Attention, la suppression d'un utilisateur est irréversible ! Les transferts seront conservés.",
+  )
+    .then(() => UtilisateurService.deleteUser(user.id))
+    .then(loadData);
 
 const fields = [
   { title: 'Nom', key: 'name' },
@@ -48,6 +55,13 @@ const fields = [
                 @click="update(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger border-0"
+                @click="remove(rowData)"
+              >
+                <font-awesome-icon :icon="['far', 'trash-alt']" />
               </button>
             </template>
           </base-table>
