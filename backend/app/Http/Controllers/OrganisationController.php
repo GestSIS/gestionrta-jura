@@ -13,7 +13,7 @@ class OrganisationController extends Controller
      */
     public function index()
     {
-        return ["data" => Organisation::orderBy('nom')->all()];
+        return ["data" => Organisation::orderBy('type')->orderBy('nom')->get()];
     }
 
     /**

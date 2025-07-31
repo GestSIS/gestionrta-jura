@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->timestamps();
 
             $table->string('nom', length: 100);
-            $table->enum('type', ['SIS', 'SIS Entreprise', 'Centre de Renfort', 'Autre']);
+            $table->enum('type', ['Centre de Renfort', 'SIS', 'SIS Entreprise']);
         });
 
         Schema::table('users', function (Blueprint $table) {
