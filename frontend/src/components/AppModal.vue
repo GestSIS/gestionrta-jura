@@ -1,6 +1,6 @@
 <script setup>
 import { defineAsyncComponent, onMounted, onUnmounted } from 'vue';
-import useModal from '../composables/useModal';
+import useModal from '../composables/useModal.js';
 
 const components = Object.fromEntries(
   Object.entries(import.meta.glob('./modals/*.vue')).map(([key, value]) => {

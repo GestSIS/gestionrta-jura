@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->id();
             $table->timestamps();
 
-            $table->foreignIdFor(Organisation::class);
+            $table->foreignIdFor(Organisation::class)->cascadeOnDelete();
             $table->timestamp('soumise');
         });
     }

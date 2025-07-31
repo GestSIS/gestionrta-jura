@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue';
 import useModal from '../../composables/useModal.js';
+import OrganisationService from '../../api/OrganisationService.js';
 
 const { data } = defineProps({
   data: {
@@ -16,7 +17,7 @@ const types = [
   { designation: 'Autre', id: 'Autre' },
 ];
 const errors = ref({});
-const organisation = reactive({
+const form = reactive({
   nom: '',
   type: types[0],
   ...data,
@@ -24,29 +25,19 @@ const organisation = reactive({
 
 const { close } = useModal();
 
-const save = async () => {
-  if (organisation.id == null) {
-    // awn.alert('Veuillez sélectionnez une catégorie');
-    return;
-  }
-  ((organisation.id || 0) === 0 ? typeStore.addMaterielType : typeStore.updateMaterielType)(
-    organisation,
-  )
+const save = () =>
+  ((form.id || 0) === 0
+    ? OrganisationService.createOrganisation
+    : OrganisationService.updateOrganisation)(form)
     .then(close)
-    .catch(
-      (errors) =>
-        (errors.value = {
-          ...errors,
-        }),
-    );
-};
+    .catch((err) => (errors.value = err));
 </script>
 
 <template>
   <form @submit.prevent="save">
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title">
-        {{ organisation.id ? 'Modifier' : 'Ajouter' }} une organisation
+        {{ form.id ? 'Modifier' : 'Ajouter' }} une organisation
       </h5>
       <button type="button" class="btn-close" @click="close"></button>
     </div>
@@ -56,7 +47,7 @@ const save = async () => {
         <input
           required
           id="nom"
-          v-model="organisation.nom"
+          v-model="form.nom"
           type="text"
           class="form-control form-control-sm"
           :class="{ 'is-invalid': errors['nom'] }"
@@ -65,7 +56,7 @@ const save = async () => {
       <base-select
         :required="true"
         :options="types"
-        v-model="organisation.type"
+        v-model="form.type"
         :class="{ 'is-invalid': errors['type'] }"
         label="Type"
         class="mb-3"
@@ -74,7 +65,7 @@ const save = async () => {
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="close">Fermer</button>
       <button type="submit" class="btn btn-primary">
-        {{ organisation.id ? 'Modifier' : 'Ajouter' }}
+        {{ form.id ? 'Modifier' : 'Ajouter' }}
       </button>
     </div>
   </form>

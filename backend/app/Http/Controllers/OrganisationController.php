@@ -21,7 +21,7 @@ class OrganisationController extends Controller
      */
     public function store(StoreOrganisationRequest $request)
     {
-        $organisation = Organisation::create($request->all());
+        $organisation = Organisation::create($request->validated());
         return ["data" => $organisation];
     }
 
@@ -36,9 +36,10 @@ class OrganisationController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateOrganisationRequest $request, organisation $organisation)
+    public function update(UpdateOrganisationRequest $request, Organisation $organisation)
     {
-        //
+        $organisation->update($request->validated());
+        return ["data" => $organisation];
     }
 
     /**

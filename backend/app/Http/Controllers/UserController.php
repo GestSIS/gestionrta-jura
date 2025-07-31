@@ -4,25 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Mail\UserCreatedInvitation;
 use App\Models\User;
-use Illuminate\Http\Request;
+use Mail;
+use Str;
 
 class UserController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index()
     {
-        return $request->user();
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        return ["data" => User::all()];
     }
 
     /**
@@ -30,7 +24,15 @@ class UserController extends Controller
      */
     public function store(StoreUserRequest $request)
     {
-        //
+        // FIXME: Remove the following line
+        User::where('email', '=', $request->validated()['email'])->delete();
+        $user = User::create([
+            ...$request->validated(),
+            'password' => Str::password(),
+        ]);
+        // TODO: Generate reset password token
+        Mail::to($user)->send(new UserCreatedInvitation($user));
+        return ["data" => $user];
     }
 
     /**
@@ -38,15 +40,7 @@ class UserController extends Controller
      */
     public function show(User $user)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(User $user)
-    {
-        //
+        return ["data" => $user];
     }
 
     /**
@@ -54,7 +48,8 @@ class UserController extends Controller
      */
     public function update(UpdateUserRequest $request, User $user)
     {
-        //
+        $user->update($request->validated());
+        return ["data" => $user];
     }
 
     /**
@@ -62,6 +57,7 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        //
+        $user->delete();
+        return ["data" => true];
     }
 }

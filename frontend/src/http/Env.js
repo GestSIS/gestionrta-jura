@@ -1,3 +1,2 @@
-export const AUTH_URL = import.meta.env.VITE_AUTH_ENDPOINT;
 export const API_URL = import.meta.env.VITE_API_ENDPOINT;
 export const DOC_URL = import.meta.env.VITE_DOC_ENDPOINT;

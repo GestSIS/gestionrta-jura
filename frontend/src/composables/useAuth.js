@@ -19,10 +19,10 @@ export default function useAuth() {
   }
 
   const login = async (credentials) => {
-    await request.auth().get('/sanctum/csrf-cookie')
+    await request.api().get('/sanctum/csrf-cookie')
 
     try {
-      await request.auth().post('/login', credentials)
+      await request.api().post('/login', credentials)
       return attempt()
     } catch (e) {
       return Promise.reject(e.response.data.errors)
@@ -31,12 +31,12 @@ export default function useAuth() {
 
   const logout = async () => {
     setAuthenticated(false)
-    await request.auth().post('/logout')
+    await request.api().post('/logout')
   }
 
   const attempt = async () => {
     try {
-      let response = await request.auth().get('/api/v2/user')
+      let response = await request.api().get('/api/v2/user')
 
       setAuthenticated(true)
       setUser(response.data)

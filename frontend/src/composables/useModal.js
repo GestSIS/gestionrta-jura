@@ -10,22 +10,22 @@ const state = reactive({
 
 export default function useModal() {
   const show = (payload) => {
-    console.log(state)
     if (typeof payload === 'string') {
-      state.callback = () => Promise.resolve();
+      state.callback = () => Promise.resolve(true);
       state.size = 0;
       state.data = {};
       state.component = payload;
     } else {
-      state.callback = payload.callback || (() => Promise.resolve());
+      state.callback = payload.callback || (() => Promise.resolve(true));
       state.size = payload?.size ?? 0;
       state.data = payload?.data ?? {};
       state.component = payload.component;
     }
     state.visible = true;
-    console.log(state)
   }
-  const close = () => {
+  const close = async (res) => {
+    console.log("Called", res)
+    await state.callback(res ?? false);
     state.visible = false;
   }
   const resize = (payload) => {

@@ -1,11 +1,30 @@
 <script setup>
-import useModal from '../composables/useModal';
-import request from '../http/Request';
+import { ref } from 'vue';
+import useModal from '../composables/useModal.js';
+import OrganisationService from '../api/OrganisationService.js';
 
-const organisations = (await request.api().get('organisations')).data?.data;
+const loading = ref(true);
+const organisations = ref([]);
+const loadData = async (reload = true) => {
+  if (reload) {
+    loading.value = true;
+    organisations.value = (await OrganisationService.getOrganisations()).data?.data;
+    loading.value = false;
+  }
+};
+loadData(true);
 
-const { show } = useModal();
-const edit = (organisation) => show({ component: 'ModalOrganisation', data: organisation });
+const { confirm, show } = useModal();
+const create = () => show({ component: 'ModalOrganisation', callback: loadData });
+const update = (organisation) =>
+  show({ component: 'ModalOrganisation', data: organisation, callback: loadData });
+const remove = (organisation) =>
+  confirm(
+    'Voulez-vous vraiment supprimer cette organisation ?',
+    "Attention, la suppression d'une organisation est irréversible ! Tous les transferts de cette organisations seront perdues !",
+  )
+    .then(() => OrganisationService.deleteOrganisation(organisation.id))
+    .then(loadData);
 
 const fields = [
   { title: 'Nom', key: 'nom' },
@@ -20,12 +39,24 @@ const fields = [
       <base-card>
         <template #header>
           <h2>Organisations</h2>
+          <button type="button" class="btn btn-outline-primary" @click="create()">Ajouter</button>
         </template>
         <template #body-table>
-          <base-table :fields="fields" :data="organisations">
+          <base-table :loading="loading" :fields="fields" :data="organisations">
             <template #actions="{ rowData }">
-              <button type="button" class="btn btn-outline-primary border-0" @click="edit(rowData)">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary border-0"
+                @click="update(rowData)"
+              >
                 <font-awesome-icon :icon="['far', 'edit']" />
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger border-0"
+                @click="remove(rowData)"
+              >
+                <font-awesome-icon :icon="['far', 'trash-alt']" />
               </button>
             </template>
           </base-table>

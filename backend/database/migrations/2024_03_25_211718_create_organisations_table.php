@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Organisation;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -20,9 +21,9 @@ return new class extends Migration {
             $table->enum('type', ['SIS', 'SIS Entreprise', 'Centre de Renfort', 'Autre']);
         });
 
-
         Schema::table('users', function (Blueprint $table) {
             $table->boolean('admin')->default(false);
+            $table->foreignIdFor(Organisation::class)->nullable()->cascadeOnDelete();
         });
     }
 

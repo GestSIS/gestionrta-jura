@@ -23,27 +23,27 @@ const router = createRouter({
       component: () => import('../views/AboutView.vue'),
     },
     {
-      paht: '/fichiers',
+      path: '/fichiers',
       name: 'fichiers',
       component: () => import('../views/FichiersView.vue')
     },
     {
-      paht: '/transferts',
+      path: '/transferts',
       name: 'transferts',
       component: () => import('../views/TransfertsView.vue')
     },
     {
-      paht: '/organisations',
+      path: '/organisations',
       name: 'organisations',
       component: () => import('../views/OrganisationsView.vue')
     },
     {
-      paht: '/utilisateurs',
+      path: '/utilisateurs',
       name: 'utilisateurs',
       component: () => import('../views/UtilisateursView.vue')
     },
     {
-      paht: '/contact',
+      path: '/contact',
       name: 'contact',
       component: () => import('../views/ContactView.vue')
     },
@@ -65,7 +65,7 @@ router.beforeEach((to, from, next) => {
       query: { redirect: to.fullPath }, // Store the full path to redirect the user to after login
     });
   }
-  console.log(authenticated)
+
   // Do not allow user to visit login page or register page if they are logged in
   if (authenticated.value && onlyWhenLoggedOut) {
     console.log("Redirect to dashboard")

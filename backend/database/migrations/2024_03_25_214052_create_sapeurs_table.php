@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->id();
             $table->timestamps();
 
-            $table->foreignIdFor(Demande::class);
+            $table->foreignIdFor(Demande::class)->cascadeOnDelete();
 
             $table->string('uuid', length: 50);
             $table->string('nom', length: 100);

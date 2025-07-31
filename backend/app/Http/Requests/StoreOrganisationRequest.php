@@ -11,7 +11,7 @@ class StoreOrganisationRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true; // TODO: Manage permission
     }
 
     /**
@@ -22,7 +22,8 @@ class StoreOrganisationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'nom' => 'string|min:2',
+            'type' => 'required|in:SIS,SIS Entreprise,Centre de Renfort,Autre',
         ];
     }
 }

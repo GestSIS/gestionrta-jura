@@ -36,9 +36,7 @@ const parametres = () => {
 const auth = useAuth();
 const logout = async () => {
   await auth.logout();
-  console.log(auth.authenticated.value);
   await nextTick();
-  console.log(auth.authenticated.value);
   router.push({ name: 'login' });
 };
 </script>

@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->id();
             $table->timestamps();
 
-            $table->foreignIdFor(Organisation::class)->nullable();
+            $table->foreignIdFor(Organisation::class)->nullable()->cascadeOnDelete();
             $table->string('nom', length: 50);
             $table->string('uri', length: 100);
 

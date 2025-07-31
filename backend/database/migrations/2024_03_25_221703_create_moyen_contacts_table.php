@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Demande;
+use App\Models\Sapeur;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->id();
             $table->timestamps();
 
-            $table->foreignIdFor(Demande::class)->nullable();
+            $table->foreignIdFor(Sapeur::class)->cascadeOnDelete();
 
             $table->text('numero');
             $table->enum('type', ['Mobile', 'Privé', 'Prof']); // TODO: Utile ???
