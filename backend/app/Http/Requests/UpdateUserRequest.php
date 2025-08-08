@@ -11,7 +11,7 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true; // TODO: Gérer permissions
+        return auth()->user()->admin;
     }
 
     /**

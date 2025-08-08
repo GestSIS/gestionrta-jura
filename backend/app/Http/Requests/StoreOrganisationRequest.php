@@ -11,7 +11,7 @@ class StoreOrganisationRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true; // TODO: Manage permission
+        return auth()->user()->admin;
     }
 
     /**

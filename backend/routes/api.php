@@ -12,7 +12,9 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         return $request->user();
     });
 
+    Route::resource('fichiers', FichierController::class);
+
+    // Admin routes
     Route::resource('organisations', OrganisationController::class);
     Route::resource('users', UserController::class);
-    Route::resource('fichiers', FichierController::class);
 });
