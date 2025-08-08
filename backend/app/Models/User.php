@@ -49,4 +49,9 @@ class User extends Authenticatable
             'organisation_id' => 'integer',
         ];
     }
+
+    public function organisation()
+    {
+        return $this->belongsTo(Organisation::class);
+    }
 }

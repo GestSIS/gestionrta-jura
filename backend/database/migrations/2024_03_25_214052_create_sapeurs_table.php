@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Organisation;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,7 +17,8 @@ return new class extends Migration {
             $table->id();
             $table->timestamps();
 
-            $table->foreignIdFor(Demande::class)->cascadeOnDelete();
+            $table->foreignIdFor(Demande::class)->nullable()->cascadeOnDelete();
+            $table->foreignIdFor(Organisation::class)->nullable()->cascadeOnDelete();
 
             $table->string('uuid', length: 50);
             $table->string('nom', length: 100);
@@ -25,10 +27,8 @@ return new class extends Migration {
             $table->string('email', length: 100);
             $table->string('npa', length: 10);
             $table->string('localite', length: 50);
-            $table->string('fonction', length: 50); // TODO: Utile ???
+            $table->string('fonction', length: 50);
             $table->dateTime('date_naissance'); // TODO: Utile ???
-
-            $table->boolean('traite')->default(false);
         });
     }
 
