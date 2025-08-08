@@ -17,7 +17,9 @@ return new class extends Migration {
             $table->timestamps();
 
             $table->foreignIdFor(Organisation::class)->cascadeOnDelete();
+            $table->integer('statut');
             $table->timestamp('soumise');
+            $table->string('message', length: 500);
         });
     }
 

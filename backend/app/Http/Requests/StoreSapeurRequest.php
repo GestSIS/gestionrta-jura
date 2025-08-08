@@ -22,7 +22,16 @@ class StoreSapeurRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'demande_id' => 'integer|exists:demande,id',
+            'uuid' => 'string|max:50',
+            'nom' => 'string|max:100',
+            'prenom' => 'string|max:50',
+            'email' => 'string|max:100',
+            'fonction' => 'string|max:50',
+            'adresse' => 'string|max:100',
+            'npa' => 'string|max:10',
+            'localite' => 'string|max:50',
+            'date_naissance' => 'date'
         ];
     }
 }

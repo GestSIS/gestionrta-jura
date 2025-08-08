@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrganisationRequest;
 use App\Http\Requests\UpdateOrganisationRequest;
+use App\Models\Demande;
 use App\Models\Organisation;
 
 class OrganisationController extends Controller
@@ -22,6 +23,7 @@ class OrganisationController extends Controller
     public function store(StoreOrganisationRequest $request)
     {
         $organisation = Organisation::create($request->validated());
+        Demande::create(['organisation_id' => $organisation->id, 'statut' => DemandeStatut::Reference]);
         return ["data" => $organisation];
     }
 

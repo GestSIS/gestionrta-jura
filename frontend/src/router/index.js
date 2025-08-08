@@ -30,7 +30,13 @@ const router = createRouter({
     {
       path: '/demandes',
       name: 'demandes',
-      component: () => import('../views/TravauxView.vue')
+      component: () => import('../views/DemandesView.vue'),
+    },
+    {
+      path: '/demandes/:id',
+      name: 'demande',
+      props: true,
+      component: () => import('../views/DemandeView.vue'),
     },
     {
       path: '/organisations',

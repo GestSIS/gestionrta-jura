@@ -42,7 +42,7 @@ const {
   },
   selectable: {
     type: Boolean,
-    default: () => false,
+    default: () => true,
   },
   selectKey: {
     type: String,

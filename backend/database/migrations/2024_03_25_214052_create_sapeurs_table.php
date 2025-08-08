@@ -17,18 +17,17 @@ return new class extends Migration {
             $table->id();
             $table->timestamps();
 
-            $table->foreignIdFor(Demande::class)->nullable()->cascadeOnDelete();
-            $table->foreignIdFor(Organisation::class)->nullable()->cascadeOnDelete();
+            $table->foreignIdFor(Demande::class)->cascadeOnDelete();
 
             $table->string('uuid', length: 50);
             $table->string('nom', length: 100);
             $table->string('prenom', length: 50);
-            $table->string('adresse', length: 100);
-            $table->string('email', length: 100);
-            $table->string('npa', length: 10);
-            $table->string('localite', length: 50);
-            $table->string('fonction', length: 50);
-            $table->dateTime('date_naissance'); // TODO: Utile ???
+            $table->string('email', length: 100); // Requis -> pour envoyer un email si officier
+            $table->string('fonction', length: 50); // Requis -> pour savoir si c'est un officier // Peut-on simplifier ???
+            $table->string('adresse', length: 100); //TODO: Requis ????
+            $table->string('npa', length: 10); //TODO: Requis ????
+            $table->string('localite', length: 50); //TODO: Requis ????
+            $table->date('date_naissance'); // TODO: Utile ???
         });
     }
 

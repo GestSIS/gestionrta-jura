@@ -17,6 +17,7 @@ return new class extends Migration {
 
             $table->foreignIdFor(Sapeur::class)->cascadeOnDelete();
 
+            $table->integer('tri');
             $table->text('numero');
             $table->enum('type', ['Mobile', 'Privé', 'Prof']); // TODO: Utile ???
         });

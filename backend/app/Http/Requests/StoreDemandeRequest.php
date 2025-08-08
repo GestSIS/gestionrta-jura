@@ -11,7 +11,7 @@ class StoreDemandeRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return auth()->user()->organisation_id !== null;
     }
 
     /**
@@ -22,7 +22,20 @@ class StoreDemandeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'sapeurs' => 'array',
+            'sapeurs.*.uuid' => 'string|max:50',
+            'sapeurs.*.nom' => 'string|max:100',
+            'sapeurs.*.prenom' => 'string|max:50',
+            'sapeurs.*.adresse' => 'string|max:100',
+            'sapeurs.*.email' => 'string|max:100',
+            'sapeurs.*.npa' => 'string|max:10',
+            'sapeurs.*.localite' => 'string|max:50',
+            'sapeurs.*.fonction' => 'string|max:50',
+            'sapeurs.*.date_naissance' => 'string',
+            'sapeurs.*.contacts' => 'required|array',
+            'sapeurs.*.contacts.*.order' => 'required|integer',
+            'sapeurs.*.contacts.*.numero' => 'required|string|max:15',
+            'sapeurs.*.contacts.*.type' => 'required|in:Mobile,Privé,Prof',
         ];
     }
 }

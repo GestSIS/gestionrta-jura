@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSapeurRequest;
 use App\Http\Requests\UpdateSapeurRequest;
+use App\Models\Demande;
 use App\Models\Sapeur;
+use Illuminate\Database\Eloquent\Builder;
 
 class SapeurController extends Controller
 {
@@ -13,7 +15,17 @@ class SapeurController extends Controller
      */
     public function index()
     {
-        //
+        $user = auth()->user();
+        if ($user->organisation_id !== null) {
+            return [
+                "data" => Sapeur::whereHas(Demande::class, function (Builder $query) {
+                    $query->where('statut', '=', DemandeStatut::Reference);
+                })->get()
+            ];
+        } else {
+            // TODO: Require organisation_id param ?
+            // return ["data" => Sapeur::whereHas()->where('statut', '!=', DemandeStatut::Reference)->get()];
+        }
     }
 
     /**
@@ -21,7 +33,11 @@ class SapeurController extends Controller
      */
     public function store(StoreSapeurRequest $request)
     {
-        //
+        $user = auth()->user();
+        if ($user->organisation_id !== null) {
+            // TODO: Check organisation_id
+            Sapeur::create($request->validated());
+        }
     }
 
     /**

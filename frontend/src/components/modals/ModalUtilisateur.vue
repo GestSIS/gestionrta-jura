@@ -24,7 +24,10 @@ const form = reactive({
 const { close } = useModal();
 
 const save = () =>
-  ((form.id || 0) === 0 ? UtilisateurService.createUser : UtilisateurService.updateUser)(form)
+  ((form.id || 0) === 0 ? UtilisateurService.createUser : UtilisateurService.updateUser)({
+    ...form,
+    organisation_id: form.admin ? null : form.organisation_id,
+  })
     .then(close)
     .catch((err) => (errors.value = err));
 </script>
@@ -67,12 +70,13 @@ const save = () =>
         class="mb-3"
       />
       <base-select
+        v-if="!form.admin"
         v-model="form.organisation_id"
         :options="organisations"
-        baseOption="Aucune"
+        :required="true"
         display-key="nom"
         :class="{ 'is-invalid': errors['organisation_id'] }"
-        label="Organisation (optionnel)"
+        label="Organisation"
         class="mb-3"
       />
     </div>
