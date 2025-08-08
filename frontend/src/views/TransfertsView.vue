@@ -1,6 +1,6 @@
 <template>
   <div class="about">
-    <h1>TODO: Transferts</h1>
+    <h1>TODO: Demandes</h1>
   </div>
 </template>
 

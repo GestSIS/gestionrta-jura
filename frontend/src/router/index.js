@@ -28,8 +28,8 @@ const router = createRouter({
       component: () => import('../views/TravauxView.vue')
     },
     {
-      path: '/transferts',
-      name: 'transferts',
+      path: '/demandes',
+      name: 'demandes',
       component: () => import('../views/TravauxView.vue')
     },
     {

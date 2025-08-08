@@ -55,8 +55,8 @@ const logout = async () => {
           >
         </li>
         <li class="nav-item position-relative me-2">
-          <router-link :to="{ name: 'transferts' }" active-class="active" class="nav-link"
-            >Transferts</router-link
+          <router-link :to="{ name: 'demandes' }" active-class="active" class="nav-link"
+            >Demandes</router-link
           >
         </li>
         <li class="nav-item position-relative me-2" v-if="isAdmin">
