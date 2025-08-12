@@ -18,8 +18,8 @@ return new class extends Migration {
 
             $table->foreignIdFor(Organisation::class)->cascadeOnDelete();
             $table->integer('statut');
-            $table->timestamp('soumise');
-            $table->string('message', length: 500);
+            $table->timestamp('soumise')->nullable()->default(null);
+            $table->string('message', length: 500)->default('');
         });
     }
 

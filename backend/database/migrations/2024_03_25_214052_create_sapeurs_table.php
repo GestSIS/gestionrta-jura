@@ -23,11 +23,13 @@ return new class extends Migration {
             $table->string('nom', length: 100);
             $table->string('prenom', length: 50);
             $table->string('email', length: 100); // Requis -> pour envoyer un email si officier
-            $table->string('fonction', length: 50); // Requis -> pour savoir si c'est un officier // Peut-on simplifier ???
-            $table->string('adresse', length: 100); //TODO: Requis ????
-            $table->string('npa', length: 10); //TODO: Requis ????
-            $table->string('localite', length: 50); //TODO: Requis ????
-            $table->date('date_naissance'); // TODO: Utile ???
+            $table->string('fonction', length: 50)->default(''); // Requis -> pour savoir si c'est un officier // Peut-on simplifier ???
+            $table->string('adresse', length: 100);
+            $table->string('npa', length: 10);
+            $table->string('localite', length: 50);
+            $table->date('date_naissance');
+
+            $table->boolean('traite')->default(false);
         });
     }
 

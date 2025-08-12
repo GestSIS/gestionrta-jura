@@ -8,6 +8,19 @@ use Illuminate\Database\Eloquent\Model;
 class Sapeur extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'demande_id',
+        'uuid',
+        'nom',
+        'prenom',
+        'email',
+        'fonction',
+        'adresse',
+        'npa',
+        'localite',
+        'date_naissance',
+        'traite',
+    ];
 
     public function organisation()
     {

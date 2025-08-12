@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Demande;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreSapeurRequest extends FormRequest
@@ -11,7 +12,8 @@ class StoreSapeurRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
+        // return false;
     }
 
     /**

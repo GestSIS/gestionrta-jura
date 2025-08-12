@@ -13,7 +13,7 @@ class SapeurController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Demande $demande)
     {
         $user = auth()->user();
         if ($user->organisation_id !== null) {

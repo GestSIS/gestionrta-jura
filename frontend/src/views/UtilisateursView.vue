@@ -18,7 +18,7 @@ const loadData = async () => {
 };
 loadData();
 
-const { show } = useModal();
+const { confirm, show } = useModal();
 const create = () => show({ component: 'ModalUtilisateur', callback: loadData });
 const update = (user) => show({ component: 'ModalUtilisateur', data: user, callback: loadData });
 const remove = (user) =>

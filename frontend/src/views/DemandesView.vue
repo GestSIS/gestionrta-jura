@@ -1,35 +1,43 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import useModal from '../composables/useModal.js';
 import DemandeService from '../api/DemandeService.js';
 import useAuth from '../composables/useAuth.js';
+import { useRouter } from 'vue-router';
+import OrganisationService from '../api/OrganisationService.js';
 
+const router = useRouter();
 const { isAdmin } = useAuth();
 
 const loading = ref(true);
+OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data));
+
 const demandes = ref([]);
+const organisations = ref([]);
 const loadData = async (reload = true) => {
   if (reload) {
     loading.value = true;
-    demandes.value = (await DemandeService.getDemandes()).data?.data;
-    demandes.value = [
-      { id: 1, statut: 1, date: '2025-02-15', organisation: 'HS' },
-      { id: 2, statut: 2, date: '2025-02-18', organisation: 'HS' },
-    ];
-
-    demandes.value = demandes.value.map((d) => ({
-      ...d,
-      statut_desc: (isAdmin.value
-        ? { 1: 'A traiter', 2: 'Traitée' }
-        : { 0: "En cours d'édition", 1: 'Soumise', 2: 'Traitée' })[d.statut],
-    }));
+    await DemandeService.getDemandes().then(({ data }) => (demandes.value = data.data));
     loading.value = false;
   }
 };
 loadData(true);
 
+const computedDemandes = computed(() =>
+  demandes.value.map((d) => ({
+    ...d,
+    organisation: organisations.value.find((o) => o.id === d.id)?.nom,
+    statut_desc: (isAdmin.value
+      ? { 1: 'A traiter', 2: 'Traitée' }
+      : { 0: "En cours d'édition", 1: 'Soumise', 2: 'Traitée' })[d.statut],
+  })),
+);
+
 // const { confirm, show } = useModal();
-// const create = () => show({ component: 'ModalOrganisation', callback: loadData });
+const create = () =>
+  DemandeService.createDemande({}).then((d) =>
+    router.push({ name: 'demande', params: { id: d.data.data.id } }),
+  );
 // const update = (organisation) =>
 //   show({ component: 'ModalOrganisation', data: organisation, callback: loadData });
 const remove = (organisation) =>
@@ -41,7 +49,7 @@ const remove = (organisation) =>
     .then(loadData);
 
 const fields = [
-  { title: 'Date', key: 'date', type: Date },
+  { title: 'Date', key: 'soumise', type: Date },
   ...(isAdmin ? [{ title: 'Organisation', key: 'organisation' }] : []),
   { title: 'Statut', key: 'statut_desc' },
   { title: 'Actions', key: 'id', slot: 'actions' },
@@ -59,7 +67,7 @@ const fields = [
           </button>
         </template>
         <template #body-table>
-          <base-table :loading="loading" :fields="fields" :data="demandes">
+          <base-table :loading="loading" :fields="fields" :data="computedDemandes">
             <template #actions="{ rowData }">
               <router-link
                 v-slot="{ navigate }"

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DemandeController;
+use App\Http\Controllers\DemandeSapeurController;
 use App\Http\Controllers\FichierController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\SapeurController;
@@ -14,7 +15,8 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         return $request->user();
     });
 
-    Route::resource('demandes', DemandeController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('demandes', DemandeController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
+    Route::resource('demandes.sapeurs', DemandeSapeurController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('sapeurs', SapeurController::class)->only(['index', 'store', 'update', 'destroy']);
 
     // TODO: à implémenter

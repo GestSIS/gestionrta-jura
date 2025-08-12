@@ -10,6 +10,13 @@ class Demande extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'organisation_id',
+        'statut',
+        'soumise',
+        'message'
+    ];
+
     public function organisation()
     {
         return $this->belongsTo(Organisation::class);
@@ -17,6 +24,6 @@ class Demande extends Model
 
     public function sapeurs()
     {
-        return $this->hasMany(Sapeur::class);
+        return $this->hasMany(Sapeur::class)->orderBy('nom')->orderBy('prenom');
     }
 }

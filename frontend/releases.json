@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "12.08.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Création et édition de demandes"
+      ]
+    },
+    {
       "date": "31.07.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",

@@ -19,7 +19,7 @@ return new class extends Migration {
 
             $table->integer('tri');
             $table->text('numero');
-            $table->enum('type', ['Mobile', 'Privé', 'Prof']); // TODO: Utile ???
+            $table->enum('type', ['Mobile', 'Privé', 'Prof']);
         });
     }
 

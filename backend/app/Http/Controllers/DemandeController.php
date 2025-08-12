@@ -44,14 +44,15 @@ class DemandeController extends Controller
         if ($organisationId === null) {
             throw new UnauthorizedException("Vous n'êtes pas authorisé à créer un demande");
         }
-        // TODO:
         $data = $request->validated();
-        Demande::create(['ogranisation_id' => $organisationId, 'statut' => DemandeStatut::Edition]);
         if (count($data['sapeurs'] ?? []) > 0) {
             // TODO: insert sapeurs
+            $demande = [];
         } else {
-            // Load sapeurs from latest demande
+            $demande = Demande::create(['organisation_id' => $organisationId, 'statut' => DemandeStatut::Edition, $data['message'] ?? '']);
+            // TODO: Load sapeurs from latest demande
         }
+        return ["data" => $demande];
     }
 
     /**
@@ -61,8 +62,9 @@ class DemandeController extends Controller
     {
         $user = auth()->user();
         if (!$user->admin && $demande->organisation_id !== $user->organisation_id) {
-            throw UnauthorizedException();
+            throw new UnauthorizedException();
         }
+        $demande = $demande->with('sapeurs')->find($demande->id);
         return ["data" => $demande];
     }
 
