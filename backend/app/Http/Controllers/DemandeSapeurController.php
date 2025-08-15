@@ -27,6 +27,11 @@ class DemandeSapeurController extends Controller
             throw new UnauthorizedException();
         }
         $sapeur = $demande->sapeurs()->create($request->validated());
+
+        $sapeur->groupes()->createMany($request->validated()['groupes']);
+        $sapeur->moyensContact()->createMany($request->validated()['moyens_contact']);
+
+        $sapeur = Sapeur::with(['groupes', 'moyensContact'])->find($sapeur->id);
         return ["data" => $sapeur];
     }
 
@@ -39,6 +44,13 @@ class DemandeSapeurController extends Controller
             throw new UnauthorizedException();
         }
         $sapeur->update($request->validated());
+
+        $sapeur->groupes()->delete();
+        $sapeur->groupes()->createMany($request->validated()['groupes']);
+        $sapeur->moyensContact()->delete();
+        $sapeur->moyensContact()->createMany($request->validated()['moyens_contact']);
+
+        $sapeur = Sapeur::with(['groupes', 'moyensContact'])->find($sapeur->id);
         return ["data" => $sapeur];
     }
 

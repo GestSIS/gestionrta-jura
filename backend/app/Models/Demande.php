@@ -24,6 +24,6 @@ class Demande extends Model
 
     public function sapeurs()
     {
-        return $this->hasMany(Sapeur::class)->orderBy('nom')->orderBy('prenom');
+        return $this->hasMany(Sapeur::class)->with(['groupes', 'moyensContact'])->orderBy('nom')->orderBy('prenom');
     }
 }

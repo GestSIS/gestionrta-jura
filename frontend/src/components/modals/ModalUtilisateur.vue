@@ -60,7 +60,7 @@ const save = () =>
           v-model="form.email"
           type="email"
           class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['name'] }"
+          :class="{ 'is-invalid': errors['email'] }"
         />
       </div>
       <base-checkbox

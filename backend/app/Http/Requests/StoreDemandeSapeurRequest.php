@@ -30,7 +30,13 @@ class StoreDemandeSapeurRequest extends FormRequest
             'adresse' => 'string|max:100',
             'npa' => 'string|max:10',
             'localite' => 'string|max:50',
-            'date_naissance' => 'date'
+            'date_naissance' => 'date',
+            'groupes' => 'required|array|min:1',
+            'groupes.*.numero' => 'required|integer',
+            'moyens_contact' => 'required|array|min:1',
+            'moyens_contact.*.tri' => 'required|integer',
+            'moyens_contact.*.type' => 'required|in:Mobile,Privé,Prof',
+            'moyens_contact.*.numero' => 'required|string',
         ];
     }
 }

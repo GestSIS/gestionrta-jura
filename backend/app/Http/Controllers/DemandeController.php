@@ -64,7 +64,7 @@ class DemandeController extends Controller
         if (!$user->admin && $demande->organisation_id !== $user->organisation_id) {
             throw new UnauthorizedException();
         }
-        $demande = $demande->with('sapeurs')->find($demande->id);
+        $demande = $demande->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])->find($demande->id);
         return ["data" => $demande];
     }
 

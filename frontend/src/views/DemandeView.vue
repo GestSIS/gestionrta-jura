@@ -1,7 +1,8 @@
 <script setup>
-import { computed, nextTick, ref, useTemplateRef } from 'vue';
+import { computed, ref } from 'vue';
 import DemandeService from '../api/DemandeService.js';
 import useAuth from '../composables/useAuth.js';
+import useModal from '../composables/useModal.js';
 
 const { id } = defineProps({
   id: {
@@ -23,51 +24,43 @@ const loadData = async (reload = true) => {
 };
 loadData(true);
 
-const inputSapeurRef = useTemplateRef('inputSapeur');
+const maxNbGroupes = computed(() =>
+  Math.max(0, ...demande.value.sapeurs.map((s) => s.groupes.length)),
+);
+const maxNbTelephones = computed(() =>
+  Math.max(0, ...demande.value.sapeurs.map((s) => s.moyens_contact.length)),
+);
+
 const removeSapeur = async (sapeur) => {
   if (sapeur.id) {
     await DemandeService.removeSapeur(id, sapeur.id);
   }
   demande.value.sapeurs = demande.value.sapeurs.filter((s) => s.uuid !== sapeur.uuid);
 };
-const ajoutSapeur = () => {
-  demande.value.sapeurs.push({
-    uuid: '' + Math.random(),
-    nom: '',
-    prenom: '',
-    email: '',
-    fonction: '',
-    date_naissance: '',
-    npa: '',
-    localite: '',
-    groupes: [{ numero: '' }],
-    telephones: [{ tri: 1, type: 'Privé', numero: '' }],
-  });
-  nextTick(() => {
-    console.log(inputSapeurRef.value.at(-1).focus());
-  });
-};
-const saveSapeur = async (sapeur) => {
-  const requiredFields = [
-    'uuid',
-    'nom',
-    'prenom',
-    'email',
-    'date_naissance',
-    'npa',
-    'localite',
-    'address',
-  ];
 
-  if (requiredFields.every((f) => sapeur[f] !== '')) {
-    const res = await (sapeur.id ? DemandeService.updateSapeur : DemandeService.addSapeur)(
-      id,
-      sapeur,
-    );
-    sapeur.id = res.data.data.id;
-    // TODO: notify saved
-  }
-};
+const { show } = useModal();
+
+const ajoutSapeur = () =>
+  show({
+    component: 'ModalSapeur',
+    data: { demande_id: id },
+    callback: (sapeur) => {
+      if (sapeur) {
+        demande.value.sapeurs.push(sapeur);
+      }
+    },
+  });
+
+const editSapeur = async (sapeur) =>
+  show({
+    component: 'ModalSapeur',
+    data: sapeur,
+    callback: (sapeur) => {
+      if (sapeur) {
+        demande.value.sapeurs = demande.value.sapeurs.map((s) => (s.id === sapeur.id ? sapeur : s));
+      }
+    },
+  });
 </script>
 
 <template>
@@ -99,135 +92,40 @@ const saveSapeur = async (sapeur) => {
                 <th>Adresse</th>
                 <th>NPA</th>
                 <th>Localité</th>
-                <th>Groupes</th>
-                <th>Téléphones</th>
+                <th v-for="i in maxNbGroupes">Groupe {{ i }}</th>
+                <th v-for="i in maxNbTelephones">Tel {{ i }}</th>
                 <th></th>
               </tr>
             </thead>
             <tbody>
               <tr v-if="(demande.sapeurs ?? []).length === 0">
-                <td :colspan="10 + maxNbGroupes">Aucun sapeur</td>
+                <td :colspan="10 + maxNbGroupes + maxNbTelephones">Aucun sapeur</td>
               </tr>
               <tr v-for="(sapeur, index) in demande.sapeurs ?? []" :key="sapeur.uuid">
-                <td>
-                  <input
-                    ref="inputSapeur"
-                    v-model="sapeur.nom"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="text"
-                    aria-label="nom"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': !sapeur.nom }"
-                  />
+                <td>{{ sapeur.nom }}</td>
+                <td>{{ sapeur.prenom }}</td>
+                <td>{{ sapeur.date_naissance }}</td>
+                <td>{{ sapeur.email }}</td>
+                <td>{{ sapeur.fonction || '-' }}</td>
+                <td>{{ sapeur.adresse }}</td>
+                <td>{{ sapeur.npa }}</td>
+                <td>{{ sapeur.localite }}</td>
+                <td v-for="i in maxNbGroupes" :key="i">
+                  <span v-if="sapeur.groupes.length >= i">{{ sapeur.groupes[i - 1].numero }}</span>
+                </td>
+                <td v-for="i in maxNbTelephones" :key="i">
+                  <span v-if="sapeur.moyens_contact.length >= i">{{
+                    sapeur.moyens_contact[i - 1].numero
+                  }}</span>
                 </td>
                 <td>
-                  <input
-                    v-model="sapeur.prenom"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="text"
-                    aria-label="prenom"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': !sapeur.prenom }"
-                  />
-                </td>
-                <td>
-                  <input
-                    v-model="sapeur.date_naissance"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="date"
-                    aria-label="date_naissance"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': !sapeur.date_naissance }"
-                  />
-                </td>
-                <td>
-                  <input
-                    v-model="sapeur.email"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="text"
-                    aria-label="email"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': !sapeur.email }"
-                  />
-                </td>
-                <td>
-                  <input
-                    v-model="sapeur.fonction"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="text"
-                    aria-label="fonction"
-                    class="form-control form-control-sm"
-                  />
-                </td>
-                <td>
-                  <input
-                    v-model="sapeur.adresse"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="text"
-                    aria-label="adresse"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': !sapeur.adresse }"
-                  />
-                </td>
-                <td>
-                  <input
-                    v-model="sapeur.npa"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="text"
-                    aria-label="npa"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': !sapeur.npa }"
-                  />
-                </td>
-                <td>
-                  <input
-                    v-model="sapeur.localite"
-                    required
-                    @blur="saveSapeur(sapeur)"
-                    type="text"
-                    aria-label="localite"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': !sapeur.localite }"
-                  />
-                </td>
-                <td>
-                  <div v-for="index in 3" class="input-group">
-                    <input
-                      required
-                      @blur="saveSapeur(sapeur)"
-                      type="text"
-                      aria-label="localite"
-                      class="form-control form-control-sm"
-                      :class="{ 'is-invalid': !sapeur.localite }"
-                    />
-                    <button class="btn btn-sm btn-outline-danger" type="button" id="button-addon2">
-                      <font-awesome-icon :icon="['far', 'trash-alt']" />
-                    </button>
-                  </div>
-                </td>
-                <td>
-                  <div v-for="index in 3" class="input-group">
-                    <input
-                      required
-                      @blur="saveSapeur(sapeur)"
-                      type="text"
-                      aria-label="localite"
-                      class="form-control form-control-sm"
-                      :class="{ 'is-invalid': !sapeur.localite }"
-                    />
-                    <button class="btn btn-sm btn-outline-danger" type="button" id="button-addon2">
-                      <font-awesome-icon :icon="['far', 'trash-alt']" />
-                    </button>
-                  </div>
-                </td>
-                <td>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary border-0"
+                    @click="editSapeur(sapeur)"
+                  >
+                    <font-awesome-icon :icon="['far', 'edit']" />
+                  </button>
                   <button
                     type="button"
                     class="btn btn-sm btn-outline-danger border-0"
@@ -240,7 +138,7 @@ const saveSapeur = async (sapeur) => {
             </tbody>
             <tfoot>
               <tr>
-                <td :colspan="10 + maxNbGroupes">
+                <td :colspan="10 + maxNbGroupes + maxNbTelephones">
                   <button class="btn btn-sm btn-primary" @click="ajoutSapeur">Ajout sapeur</button>
                 </td>
               </tr>

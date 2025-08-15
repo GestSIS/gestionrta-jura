@@ -31,4 +31,14 @@ class Sapeur extends Model
     {
         return $this->belongsTo(Demande::class);
     }
+
+    public function groupes()
+    {
+        return $this->hasMany(Groupe::class);
+    }
+
+    public function moyensContact()
+    {
+        return $this->hasMany(MoyenContact::class);
+    }
 }
