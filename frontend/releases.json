@@ -1,11 +1,12 @@
 {
   "releases": [
     {
-      "date": "12.08.2025",
+      "date": "15.08.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",
       "changes": [
-        "Création et édition de demandes"
+        "Création et édition de demandes pour SIS",
+        "API JSON et interface de soumission des demandes"
       ]
     },
     {
