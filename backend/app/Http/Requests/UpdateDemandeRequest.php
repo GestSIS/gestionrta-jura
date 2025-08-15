@@ -22,7 +22,8 @@ class UpdateDemandeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'soumettre' => 'required|boolean',
+            'message' => 'nullable|string',
         ];
     }
 }

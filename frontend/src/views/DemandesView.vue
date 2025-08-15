@@ -5,6 +5,7 @@ import DemandeService from '../api/DemandeService.js';
 import useAuth from '../composables/useAuth.js';
 import { useRouter } from 'vue-router';
 import OrganisationService from '../api/OrganisationService.js';
+import useNotification from '../composables/useNotification.js';
 
 const router = useRouter();
 const { isAdmin } = useAuth();
@@ -33,19 +34,27 @@ const computedDemandes = computed(() =>
   })),
 );
 
-// const { confirm, show } = useModal();
-const create = () =>
+const awn = useNotification();
+const { confirm } = useModal();
+const create = () => {
+  if (demandes.value.some((d) => d.statut === 0)) {
+    awn.warning(
+      "Une demande en cours d'édition existe déjà. Veuillez soumettre celle-ci avant d'en créer une nouvelle.",
+    );
+    return;
+  }
   DemandeService.createDemande({}).then((d) =>
     router.push({ name: 'demande', params: { id: d.data.data.id } }),
   );
+};
 // const update = (organisation) =>
 //   show({ component: 'ModalOrganisation', data: organisation, callback: loadData });
-const remove = (organisation) =>
+const remove = (demande) =>
   confirm(
     'Voulez-vous vraiment supprimer cette demande ?',
     "Attention, la suppression d'une demande est irréversible ! Tous les modifications de cette demande seront perdues !",
   )
-    .then(() => DemandeService.deleteOrganisation(organisation.id))
+    .then(() => DemandeService.deleteDemande(demande.id))
     .then(loadData);
 
 const fields = [

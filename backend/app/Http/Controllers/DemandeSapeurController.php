@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreDemandeSapeurRequest;
 use App\Http\Requests\UpdateDemandeSapeurRequest;
 use App\Models\Demande;
+use App\Models\DemandeStatut;
 use App\Models\Sapeur;
 use Illuminate\Validation\UnauthorizedException;
 
@@ -26,6 +27,9 @@ class DemandeSapeurController extends Controller
         if (!auth()->user()->admin && auth()->user()->organisation_id !== $demande->organisation_id) {
             throw new UnauthorizedException();
         }
+        if ($demande->statut !== DemandeStatut::Edition->value && !auth()->user()->admin) {
+            throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
+        }
         $sapeur = $demande->sapeurs()->create($request->validated());
 
         $sapeur->groupes()->createMany($request->validated()['groupes']);
@@ -42,6 +46,9 @@ class DemandeSapeurController extends Controller
     {
         if (!auth()->user()->admin && auth()->user()->organisation_id !== $demande->organisation_id) {
             throw new UnauthorizedException();
+        }
+        if ($demande->statut !== DemandeStatut::Edition->value && !auth()->user()->admin) {
+            throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
         }
         $sapeur->update($request->validated());
 

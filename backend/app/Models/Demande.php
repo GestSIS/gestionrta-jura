@@ -6,6 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 
+enum DemandeStatut: int
+{
+    case Reference = -1;
+    case Edition = 0;
+    case Soumise = 1;
+    case Traite = 2;
+}
+
 class Demande extends Model
 {
     use HasFactory;

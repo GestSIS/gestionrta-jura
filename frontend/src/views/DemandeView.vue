@@ -14,7 +14,9 @@ const { id } = defineProps({
 const { isAdmin } = useAuth();
 
 const loading = ref(true);
-const demande = ref({ sapeurs: [] });
+const demande = ref({ statut: 0, sapeurs: [] });
+const demandePrecedente = ref({ sapeurs: [] });
+
 const loadData = async (reload = true) => {
   if (reload) {
     loading.value = true;
@@ -38,7 +40,7 @@ const removeSapeur = async (sapeur) => {
   demande.value.sapeurs = demande.value.sapeurs.filter((s) => s.uuid !== sapeur.uuid);
 };
 
-const { show } = useModal();
+const { confirm, show } = useModal();
 
 const ajoutSapeur = () =>
   show({
@@ -61,6 +63,14 @@ const editSapeur = async (sapeur) =>
       }
     },
   });
+
+const soumettre = () =>
+  confirm(
+    'Etes-vous prêt à souettre ces modifications ?',
+    'Une fois validés, vous ne pourrez plus faire de changements et devrez recréer une nouvelle demande.',
+  ).then(() => {
+    DemandeService.updateDemande({ ...demande.value, soumettre: true }).then(loadData);
+  });
 </script>
 
 <template>
@@ -69,7 +79,16 @@ const editSapeur = async (sapeur) =>
       <base-card>
         <template #header>
           <h2>Sapeurs</h2>
-          <button v-if="demande.statut === 0" type="button" class="btn btn-outline-primary">
+          <span v-if="demande.statut === 1"
+            >Demande soumise le:
+            <em>{{ new Date(demande.soumise).toLocaleString('fr-CH').slice(0, 16) }}</em></span
+          >
+          <button
+            v-if="demande.statut === 0"
+            type="button"
+            class="btn btn-outline-primary"
+            @click="soumettre"
+          >
             Soumettre
           </button>
           <button
@@ -118,7 +137,7 @@ const editSapeur = async (sapeur) =>
                     sapeur.moyens_contact[i - 1].numero
                   }}</span>
                 </td>
-                <td>
+                <td v-if="demande.statut === 0">
                   <button
                     type="button"
                     class="btn btn-sm btn-outline-primary border-0"
@@ -136,7 +155,7 @@ const editSapeur = async (sapeur) =>
                 </td>
               </tr>
             </tbody>
-            <tfoot>
+            <tfoot v-if="demande.statut === 0">
               <tr>
                 <td :colspan="10 + maxNbGroupes + maxNbTelephones">
                   <button class="btn btn-sm btn-primary" @click="ajoutSapeur">Ajout sapeur</button>
