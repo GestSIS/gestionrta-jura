@@ -8,6 +8,7 @@ use App\Models\Demande;
 use App\Models\DemandeStatut;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Validation\UnauthorizedException;
 
 
@@ -17,17 +18,30 @@ class DemandeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         if ($user->organisation_id !== null) {
-            return [
-                "data" => Demande::where('organisation_id', '=', $user->organisation_id)
-                    ->where('statut', '!=', DemandeStatut::Reference)->get()
-            ];
+            $demandeRequest = Demande::where('organisation_id', '=', $user->organisation_id)
+                ->where('statut', '!=', DemandeStatut::Reference);
         } else {
-            return ["data" => Demande::whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Reference])->get()];
+            $demandeRequest = Demande::whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Reference]);
         }
+
+        if ($request->has('limit')) {
+            $limit = $request->input('limit');
+            $demandeRequest = $demandeRequest->limit($limit);
+        }
+        if ($request->has('before')) {
+            $before = $request->input('before');
+            $demandeRequest = $demandeRequest->where('created_at', '<', $before);
+        }
+
+        return [
+            "data" => $demandeRequest
+                ->orderByDesc('created_at')
+                ->get()
+        ];
     }
 
     /**

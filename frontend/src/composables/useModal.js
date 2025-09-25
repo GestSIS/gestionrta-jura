@@ -24,7 +24,6 @@ export default function useModal() {
     state.visible = true;
   }
   const close = async (res) => {
-    console.log("Called", res)
     await state.callback(res ?? false);
     state.visible = false;
   }

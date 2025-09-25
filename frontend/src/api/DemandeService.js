@@ -1,8 +1,11 @@
 import request from "../http/Request";
 
 export default {
-  getDemandes() {
-    return request.api().get('/api/v2/demandes');
+  getDemandes(limite = null, before = null) {
+    return request.api()
+      .get('/api/v2/demandes',
+        { params: { limite, before } }
+      );
   },
   getDemande(demandeId) {
     return request.api().get(`/api/v2/demandes/${demandeId}`);
