@@ -38,9 +38,7 @@ class WelcomeMessage extends Notification
             ->subject('Bienvenu·e dans GestionRTA-Jura.ch')
             ->line('Un nouveau compte a été créé pour vous.')
             ->action('Réinitialiser votre email', url(config('app.frontend_url', '') . '/#/mdp-oublie'))
-            ->line('Si vous n\'avez pas demandé la création d\'un compte, merci de le signaler.')
-            ->line('Cordialement,')
-            ->line('GestionRTA-Jura');
+            ->line('Si vous n\'avez pas demandé la création d\'un compte, merci de le signaler.');
     }
 
     /**
