@@ -44,14 +44,14 @@ services:
     tty: true
     working_dir: /app
     ports:
-      - 9090:9080
+      - 9090:9090
     volumes:
       - ./frontend/:/app
     networks:
       - rta
     depends_on:
       - db
-    command: sh -c "yarn install && yarn dev --host --port=9080"
+    command: sh -c "yarn install && yarn dev --host --port=9090"
 
   db:
     image: mysql:8.3
