@@ -31,7 +31,6 @@ export default function useAuth() {
   }
 
   const changePassword = async (credentials) => {
-
     try {
       await request.api().put('/user/password', credentials)
       await request.api().post('/login', {
@@ -40,6 +39,31 @@ export default function useAuth() {
       })
       return attempt()
     } catch (e) {
+      return Promise.reject(e.response.data.errors)
+    }
+  }
+
+  const resetPassword = async (credentials) => {
+    await request.api().get('/sanctum/csrf-cookie')
+    try {
+      let response = await request.api().post('/reset-password', credentials)
+      console.log(response)
+      attempt();
+      return response;
+    } catch (e) {
+      return Promise.reject(e.response.data.errors)
+    }
+  }
+
+  const requestResetPasswordLink = async (email) => {
+    await request.api().get('/sanctum/csrf-cookie')
+
+    try {
+      let response = await request.api().post('/forgot-password', { email })
+      console.log(response)
+      return response;
+    } catch (e) {
+      console.log(e)
       return Promise.reject(e.response.data.errors)
     }
   }
@@ -68,6 +92,8 @@ export default function useAuth() {
     user,
     login,
     changePassword,
+    resetPassword,
+    requestResetPasswordLink,
     logout,
     attempt,
     isAdmin

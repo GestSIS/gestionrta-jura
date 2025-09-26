@@ -4,9 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
-use App\Mail\UserCreatedInvitation;
 use App\Models\User;
-use Mail;
+use App\Notifications\WelcomeMessage;
 use Str;
 
 class UserController extends Controller
@@ -30,8 +29,8 @@ class UserController extends Controller
             ...$request->validated(),
             'password' => Str::password(),
         ]);
-        // TODO: Generate reset password token
-        Mail::to($user)->send(new UserCreatedInvitation($user));
+
+        $user->notify(new WelcomeMessage());
         return ["data" => $user];
     }
 

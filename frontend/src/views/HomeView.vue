@@ -3,7 +3,7 @@ import useAuth from '../composables/useAuth';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
-const { authenticated, user, login } = useAuth();
+const { authenticated, login } = useAuth();
 
 const form = reactive({
   email: '',
@@ -61,12 +61,13 @@ const submitLogin = async () => {
       </div>
       <div v-if="error" class="invalid-feedback">Informations de connexion invalides</div>
       <button class="btn btn-lg btn-primary w-100 py-2 mt-4" type="submit">Se connecter</button>
-      <p class="mt-5 mb-3 text-body-secondary">©GestionRTA-Jura {{ new Date().getFullYear() }}</p>
+      <p class="mt-5 mb-3 text-body-secondary text-center">
+        ©GestionRTA-Jura {{ new Date().getFullYear() }}
+      </p>
 
-      <!-- <router-link
-        :to="{ name: 'forgotten-password' }"
-        class="btn btn-link is-active"
-      >Mot de passe oublié</router-link> -->
+      <router-link :to="{ name: 'forgotten-password' }" class="btn btn-link w-100 text-center"
+        >Mot de passe oublié</router-link
+      >
     </form>
   </main>
 </template>

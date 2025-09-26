@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "26.09.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Affichage et mise en évidence des changements"
+      ]
+    },
+    {
       "date": "15.08.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",

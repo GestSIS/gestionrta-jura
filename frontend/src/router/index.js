@@ -12,6 +12,18 @@ const router = createRouter({
       meta: { layout: 'empty', public: true, onlyWhenLoggedOut: true },
     },
     {
+      path: '/reset-mdp',
+      name: 'reset-password',
+      meta: { layout: 'empty', public: true, onlyWhenLoggedOut: true },
+      component: () => import('../views/ResetPasswordView.vue'),
+    },
+    {
+      path: '/mdp-oublie',
+      name: 'forgotten-password',
+      meta: { layout: 'empty', public: true, onlyWhenLoggedOut: true },
+      component: () => import('../views/ForgottenPasswordView.vue'),
+    },
+    {
       path: '/dashboard',
       name: 'dashboard',
       component: () => import('../views/DashboardView.vue'),
