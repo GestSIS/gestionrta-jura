@@ -63,21 +63,6 @@ if (latestReadIndex < 0) {
           <p>Auteur : Bastien Wermeille</p>
         </template>
       </base-card>
-      <base-card>
-        <template #header>
-          <h3>Support</h3>
-        </template>
-        <template #body>
-          <!-- TODO: Ajout sujet par défault - Nom SIS -->
-          <p>Contacter par <a href="mailto:support@gestsis.ch">email</a></p>
-          <p>
-            Télécharger
-            <a target="_blank" href="https://anydesk.com/fr/downloads/thank-you?dv=win_exe"
-              >anydesk</a
-            >
-          </p>
-        </template>
-      </base-card>
     </div>
   </div>
 </template>

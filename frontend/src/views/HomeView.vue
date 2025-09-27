@@ -2,6 +2,7 @@
 import useAuth from '../composables/useAuth';
 import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import useNotification from '../composables/useNotification';
 
 const { authenticated, login } = useAuth();
 
@@ -12,6 +13,7 @@ const form = reactive({
 const error = ref();
 
 const router = useRouter();
+const awn = useNotification();
 
 if (authenticated === true) {
   router.push({ name: 'dashboard' });
@@ -22,15 +24,14 @@ const submitLogin = async () => {
     await login(form);
     router.push({ name: 'about' });
   } catch (e) {
-    // TODO: Proper error management
-    console.log('hum ... ', e);
+    awn.alert(e?.message ?? 'Identifiants invalides');
   }
 };
 </script>
 
 <template>
   <img class="fixed-top m-3" src="/logo_ECA.png" alt="Logo ECA Jura" />
-  <main class="d-flex align-items-center form-signin w-100 h-100 m-auto">
+  <main class="d-flex align-items-center form-signin w-100 h-100 m-auto p-3">
     <form @submit.prevent="submitLogin" class="w-100">
       <h1>GestionRTA-Jura</h1>
       <div class="form-floating">
@@ -75,6 +76,5 @@ const submitLogin = async () => {
 <style scoped>
 .form-signin {
   max-width: 330px;
-  padding: 1rem;
 }
 </style>

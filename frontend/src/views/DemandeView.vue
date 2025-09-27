@@ -253,7 +253,7 @@ const soumettre = () =>
                   </button>
                 </td>
                 <!-- <td v-if="demande.statut === 1">
-                  TODO: Marquée changements effectés et reporté dans saga/autre
+                  TODO: Marquée changements effectués et reporté dans saga/autre
                   <button
                     type="button"
                     class="btn btn-sm btn-outline-primary border-0"

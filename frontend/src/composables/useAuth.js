@@ -36,8 +36,8 @@ export default function useAuth() {
       await request.api().post('/login', {
         username: state.user.email,
         password: credentials.password
-      })
-      return attempt()
+      });
+      return attempt();
     } catch (e) {
       return Promise.reject(e.response.data.errors)
     }

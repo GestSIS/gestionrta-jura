@@ -5,7 +5,9 @@
       "version": "1.0",
       "app": "GestionRTA-Jura",
       "changes": [
-        "Affichage et mise en évidence des changements"
+        "Affichage et mise en évidence des changements",
+        "Réinitialisation de mots de passes",
+        "Email d'invitation lors de la création d'un compte"
       ]
     },
     {
