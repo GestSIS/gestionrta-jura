@@ -22,7 +22,8 @@ class StoreFichierRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'organisation_id' => 'nullable|integer',
+            'fichier' => 'required|file|mimes:pdf,xlsx|max:10240',
         ];
     }
 }

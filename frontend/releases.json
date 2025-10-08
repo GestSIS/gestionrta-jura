@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "07.10.2025",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "Gestion des fichiers"
+      ]
+    },
+    {
       "date": "26.09.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",

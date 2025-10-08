@@ -37,7 +37,7 @@ const router = createRouter({
     {
       path: '/fichiers',
       name: 'fichiers',
-      component: () => import('../views/TravauxView.vue')
+      component: () => import('../views/FichiersView.vue')
     },
     {
       path: '/demandes',

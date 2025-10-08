@@ -56,7 +56,8 @@ import {
   faCommentSms,
   faIdCardClip,
   faKey,
-  faMagnifyingGlass
+  faMagnifyingGlass,
+  faFileArrowDown
 } from '@fortawesome/free-solid-svg-icons';
 
 import { faGripfire } from '@fortawesome/free-brands-svg-icons';
@@ -75,9 +76,14 @@ import {
   faAddressBook,
   faClipboard,
   faHandshake,
+  faFolderOpen,
+  faFile
 } from '@fortawesome/free-regular-svg-icons';
 
 library.add(
+  faFileArrowDown,
+  faFolderOpen,
+  faFile,
   faKey,
   faMagnifyingGlass,
   faBuildingColumns,
