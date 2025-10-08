@@ -49,14 +49,19 @@ const logout = async () => {
     <div class="container-fluid">
       <a class="navbar-brand" href="#">GestionRTA-Jura</a>
       <ul class="navbar-nav">
-        <li class="nav-item position-relative me-2 ms-4">
-          <router-link :to="{ name: 'fichiers' }" active-class="active" class="nav-link"
-            >Fichiers</router-link
+        <li class="nav-item position-relative me-2" v-if="isAdmin">
+          <router-link :to="{ name: 'dashboard' }" active-class="active" class="nav-link"
+            >Tableau de bord</router-link
           >
         </li>
         <li class="nav-item position-relative me-2">
           <router-link :to="{ name: 'demandes' }" active-class="active" class="nav-link"
             >Demandes</router-link
+          >
+        </li>
+        <li class="nav-item position-relative me-2">
+          <router-link :to="{ name: 'fichiers' }" active-class="active" class="nav-link"
+            >Fichiers</router-link
           >
         </li>
         <li class="nav-item position-relative me-2" v-if="isAdmin">

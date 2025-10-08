@@ -86,8 +86,8 @@ class DemandeController extends Controller
             // Import data from latest demande
             $latestDemande = Demande::where('organisation_id', '=', $organisationId)
                 ->where('statut', '!=', DemandeStatut::Edition)
-                ->orderBy('created_at', 'desc')
                 ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
+                ->orderBy('created_at', 'desc')
                 ->first();
             if ($latestDemande !== null) {
                 foreach ($latestDemande->sapeurs as $sap) {

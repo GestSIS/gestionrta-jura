@@ -44,7 +44,7 @@ const create = () => {
     return;
   }
   DemandeService.createDemande({}).then((d) =>
-    router.push({ name: 'demande', params: { id: d.data.data.id } }),
+    router.push({ name: 'demandes', params: { id: d.data.data.id } }),
   );
 };
 // const update = (organisation) =>

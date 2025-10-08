@@ -27,7 +27,7 @@ const router = createRouter({
       path: '/dashboard',
       name: 'dashboard',
       component: () => import('../views/DashboardView.vue'),
-      meta: { public: true },
+      meta: { admin: true },
     },
     {
       path: '/about',
@@ -73,16 +73,16 @@ const router = createRouter({
   ],
 })
 
-const { authenticated } = useAuth();
+const { authenticated, isAdmin } = useAuth();
 
 router.beforeEach((to, from, next) => {
   const isPublic = to.matched.some((record) => record.meta.public);
+  const admin = to.matched.some((record) => record.meta.admin);
   const onlyWhenLoggedOut = to.matched.some(
     (record) => record.meta.onlyWhenLoggedOut
   );
 
   if (!isPublic && !authenticated.value) {
-    console.log("Redirect to login page")
     return next({
       name: 'login',
       query: { redirect: to.fullPath }, // Store the full path to redirect the user to after login
@@ -91,9 +91,14 @@ router.beforeEach((to, from, next) => {
 
   // Do not allow user to visit login page or register page if they are logged in
   if (authenticated.value && onlyWhenLoggedOut) {
-    console.log("Redirect to dashboard")
     return next({
-      name: 'dashboard',
+      name: isAdmin.value ? 'dashboard' : 'demandes',
+    });
+  }
+
+  if (authenticated.value && admin && !isAdmin.value) {
+    return next({
+      name: 'demandes',
     });
   }
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreSapeurRequest;
 use App\Http\Requests\UpdateSapeurRequest;
 use App\Models\Demande;
+use App\Models\DemandeStatut;
 use App\Models\Sapeur;
 use Illuminate\Database\Eloquent\Builder;
 

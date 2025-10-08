@@ -4,7 +4,7 @@ import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import useNotification from '../composables/useNotification';
 
-const { authenticated, login } = useAuth();
+const { authenticated, login, isAdmin } = useAuth();
 
 const form = reactive({
   email: '',
@@ -16,7 +16,7 @@ const router = useRouter();
 const awn = useNotification();
 
 if (authenticated === true) {
-  router.push({ name: 'dashboard' });
+  router.push({ name: isAdmin() ? 'dashboard' : 'demandes' });
 }
 
 const submitLogin = async () => {

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOrganisationRequest;
 use App\Http\Requests\UpdateOrganisationRequest;
 use App\Models\Demande;
+use App\Models\DemandeStatut;
 use App\Models\Organisation;
 
 class OrganisationController extends Controller
