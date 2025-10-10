@@ -20,9 +20,6 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
 
     Route::resource('demandes', DemandeController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
     Route::resource('demandes.sapeurs', DemandeSapeurController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::resource('sapeurs', SapeurController::class)->only(['index', 'store', 'update', 'destroy']);
-
-    // TODO: à implémenter
     Route::resource('fichiers', FichierController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
 
     // Admin routes

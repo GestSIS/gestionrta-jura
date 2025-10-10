@@ -10,6 +10,7 @@ use Illuminate\Validation\UnauthorizedException;
 
 class FichierController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      */
@@ -30,11 +31,15 @@ class FichierController extends Controller
 
         $file = $request->file('fichier');
         $originalName = $file->getClientOriginalName();
-        $path = $file->store($folder);
+        $extension = $file->getClientOriginalExtension();
+        $baseName = pathinfo($originalName, PATHINFO_FILENAME);
+
+        $finalUri = self::generateUniqueName($baseName, $extension, $folder);
+        $path = $file->storeAs($folder, $finalUri);
 
         $fichier = Fichier::create([
-            'nom' => $originalName,
-            'uri' => $path,
+            'nom' => $originalName, // nom original conservé
+            'uri' => $path,         // uri unique
             'organisation_id' => $validated['organisation_id'] === '' ? null : $validated['organisation_id'],
             'type' => '',
         ]);
@@ -43,6 +48,20 @@ class FichierController extends Controller
             'message' => 'Fichier uploadé avec succès.',
             'fichier' => $fichier,
         ]);
+    }
+
+    /**
+     * Génère un nom de fichier unique dans le dossier donné
+     */
+    private static function generateUniqueName(string $base, string $ext, string $folder): string
+    {
+        $i = 1;
+        $candidate = "$base.$ext";
+        while (Storage::exists("$folder/$candidate")) {
+            $candidate = "$base" . '_' . $i . ".$ext";
+            $i++;
+        }
+        return $candidate;
     }
 
     /**
@@ -84,18 +103,21 @@ class FichierController extends Controller
             throw new UnauthorizedException();
         }
 
-        // Supprimer l'ancien fichier s'il existe
         if (Storage::exists($fichier->uri)) {
             Storage::delete($fichier->uri);
         }
 
         $newFile = $request->file('fichier');
+
         $originalName = $newFile->getClientOriginalName();
+        $extension = $newFile->getClientOriginalExtension();
+        $baseName = pathinfo($originalName, PATHINFO_FILENAME);
 
         $organisationId = $validated['organisation_id'] ?? $fichier->organisation_id ?? 'sans_organisation';
         $folder = 'fichiers/' . $organisationId;
 
-        $newPath = $newFile->store($folder);
+        $finalUri = self::generateUniqueName($baseName, $extension, $folder);
+        $newPath = $newFile->storeAs($folder, $finalUri);
 
         $fichier->update([
             'nom' => $originalName,

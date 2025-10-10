@@ -51,6 +51,6 @@ class OrganisationController extends Controller
     public function destroy(Organisation $organisation)
     {
         $organisation->delete();
-        return ["data" => true];
+        return ["data" => true, 'message' => 'Organisation supprimée avec succès.'];
     }
 }

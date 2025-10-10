@@ -11,7 +11,7 @@ class StoreUserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->user()->admin;
+        return auth()->user()?->admin ?? false;
     }
 
     /**
