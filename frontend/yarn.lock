@@ -677,17 +677,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-project/runtime@npm:=0.81.0":
-  version: 0.81.0
-  resolution: "@oxc-project/runtime@npm:0.81.0"
-  checksum: 10c0/735d9f29499ef613d3ad45dc81616c627c9f0cf827f2dbe7fabcfbce7006d49bd6e79fd008dc5b9eba4a8a65fdd510eb7e6c07ee839721bf6e381cd97f092343
+"@oxc-project/runtime@npm:=0.87.0":
+  version: 0.87.0
+  resolution: "@oxc-project/runtime@npm:0.87.0"
+  checksum: 10c0/68cfa6c5514181ce45bf5da421a4872b28472b457cd093eb06cbc35f05b70ed7fadf8270616623a7115ee1501ad587141d9114fbf67a3dfbfb6bd31edbeb5be5
   languageName: node
   linkType: hard
 
-"@oxc-project/types@npm:=0.81.0":
-  version: 0.81.0
-  resolution: "@oxc-project/types@npm:0.81.0"
-  checksum: 10c0/10a96658d007c16e0b65b5f058f2a4affee29511330ca6abcb7d542aa381b2c2aa313fa34dec246816303836ed30f812418f732de836cd8d7beacf326f898ab4
+"@oxc-project/types@npm:=0.87.0":
+  version: 0.87.0
+  resolution: "@oxc-project/types@npm:0.87.0"
+  checksum: 10c0/5488baedf6c4c8864a700321fa0d59f89e1ac492addbd7583cd73a8cd824ed8564eb06a78fc0b79593fb61eb40c6c688920e8674bca313423f4f71b384559766
   languageName: node
   linkType: hard
 
@@ -712,102 +712,102 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/binding-android-arm64@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-android-arm64@npm:1.0.0-beta.32"
+"@rolldown/binding-android-arm64@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-android-arm64@npm:1.0.0-beta.37"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-arm64@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.0.0-beta.32"
+"@rolldown/binding-darwin-arm64@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-darwin-arm64@npm:1.0.0-beta.37"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-darwin-x64@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-darwin-x64@npm:1.0.0-beta.32"
+"@rolldown/binding-darwin-x64@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-darwin-x64@npm:1.0.0-beta.37"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-freebsd-x64@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.0.0-beta.32"
+"@rolldown/binding-freebsd-x64@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-freebsd-x64@npm:1.0.0-beta.37"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.0.0-beta.32"
+"@rolldown/binding-linux-arm-gnueabihf@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.0.0-beta.37"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-gnu@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.0.0-beta.32"
+"@rolldown/binding-linux-arm64-gnu@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.0.0-beta.37"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-arm64-musl@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.0.0-beta.32"
+"@rolldown/binding-linux-arm64-musl@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.0.0-beta.37"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-gnu@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.0.0-beta.32"
+"@rolldown/binding-linux-x64-gnu@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.0.0-beta.37"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@rolldown/binding-linux-x64-musl@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-linux-x64-musl@npm:1.0.0-beta.32"
+"@rolldown/binding-linux-x64-musl@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-linux-x64-musl@npm:1.0.0-beta.37"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@rolldown/binding-openharmony-arm64@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-openharmony-arm64@npm:1.0.0-beta.32"
+"@rolldown/binding-openharmony-arm64@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-openharmony-arm64@npm:1.0.0-beta.37"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-wasm32-wasi@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-wasm32-wasi@npm:1.0.0-beta.32"
+"@rolldown/binding-wasm32-wasi@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-wasm32-wasi@npm:1.0.0-beta.37"
   dependencies:
     "@napi-rs/wasm-runtime": "npm:^1.0.3"
   conditions: cpu=wasm32
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-arm64-msvc@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.0.0-beta.32"
+"@rolldown/binding-win32-arm64-msvc@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-win32-arm64-msvc@npm:1.0.0-beta.37"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-ia32-msvc@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-win32-ia32-msvc@npm:1.0.0-beta.32"
+"@rolldown/binding-win32-ia32-msvc@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-win32-ia32-msvc@npm:1.0.0-beta.37"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
 
-"@rolldown/binding-win32-x64-msvc@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.0.0-beta.32"
+"@rolldown/binding-win32-x64-msvc@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/binding-win32-x64-msvc@npm:1.0.0-beta.37"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -819,10 +819,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/pluginutils@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "@rolldown/pluginutils@npm:1.0.0-beta.32"
-  checksum: 10c0/ba3582fc3c35c8eb57b0df2d22d0733b1be83d37edcc258203364773f094f58fc0cb7a056d604603573a69dd0105a466506cad467f59074e1e53d0dc26191f06
+"@rolldown/pluginutils@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "@rolldown/pluginutils@npm:1.0.0-beta.37"
+  checksum: 10c0/6e0f48e0c7b8fe78e998326e906fa90fed8a9a4928ba0e920cfd328d30bbfe545752d8092bf678848a53094201c5756736e9b1ecd6d51d2d80b4201c34693c0c
   languageName: node
   linkType: hard
 
@@ -1873,7 +1873,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fdir@npm:^6.4.4, fdir@npm:^6.4.6":
+"fdir@npm:^6.4.4, fdir@npm:^6.5.0":
   version: 6.5.0
   resolution: "fdir@npm:6.5.0"
   peerDependencies:
@@ -2024,7 +2024,7 @@ __metadata:
     eslint-plugin-vue: "npm:^10.5.0"
     globals: "npm:^16.4.0"
     prettier: "npm:^3.6.2"
-    vite: "npm:rolldown-vite@7.1.2"
+    vite: "npm:rolldown-vite@7.1.9"
     vite-plugin-vue-devtools: "npm:^8.0.2"
     vue: "npm:^3.5.22"
     vue-router: "npm:^4.5.1"
@@ -3087,27 +3087,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:1.0.0-beta.32":
-  version: 1.0.0-beta.32
-  resolution: "rolldown@npm:1.0.0-beta.32"
+"rolldown@npm:1.0.0-beta.37":
+  version: 1.0.0-beta.37
+  resolution: "rolldown@npm:1.0.0-beta.37"
   dependencies:
-    "@oxc-project/runtime": "npm:=0.81.0"
-    "@oxc-project/types": "npm:=0.81.0"
-    "@rolldown/binding-android-arm64": "npm:1.0.0-beta.32"
-    "@rolldown/binding-darwin-arm64": "npm:1.0.0-beta.32"
-    "@rolldown/binding-darwin-x64": "npm:1.0.0-beta.32"
-    "@rolldown/binding-freebsd-x64": "npm:1.0.0-beta.32"
-    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.0.0-beta.32"
-    "@rolldown/binding-linux-arm64-gnu": "npm:1.0.0-beta.32"
-    "@rolldown/binding-linux-arm64-musl": "npm:1.0.0-beta.32"
-    "@rolldown/binding-linux-x64-gnu": "npm:1.0.0-beta.32"
-    "@rolldown/binding-linux-x64-musl": "npm:1.0.0-beta.32"
-    "@rolldown/binding-openharmony-arm64": "npm:1.0.0-beta.32"
-    "@rolldown/binding-wasm32-wasi": "npm:1.0.0-beta.32"
-    "@rolldown/binding-win32-arm64-msvc": "npm:1.0.0-beta.32"
-    "@rolldown/binding-win32-ia32-msvc": "npm:1.0.0-beta.32"
-    "@rolldown/binding-win32-x64-msvc": "npm:1.0.0-beta.32"
-    "@rolldown/pluginutils": "npm:1.0.0-beta.32"
+    "@oxc-project/runtime": "npm:=0.87.0"
+    "@oxc-project/types": "npm:=0.87.0"
+    "@rolldown/binding-android-arm64": "npm:1.0.0-beta.37"
+    "@rolldown/binding-darwin-arm64": "npm:1.0.0-beta.37"
+    "@rolldown/binding-darwin-x64": "npm:1.0.0-beta.37"
+    "@rolldown/binding-freebsd-x64": "npm:1.0.0-beta.37"
+    "@rolldown/binding-linux-arm-gnueabihf": "npm:1.0.0-beta.37"
+    "@rolldown/binding-linux-arm64-gnu": "npm:1.0.0-beta.37"
+    "@rolldown/binding-linux-arm64-musl": "npm:1.0.0-beta.37"
+    "@rolldown/binding-linux-x64-gnu": "npm:1.0.0-beta.37"
+    "@rolldown/binding-linux-x64-musl": "npm:1.0.0-beta.37"
+    "@rolldown/binding-openharmony-arm64": "npm:1.0.0-beta.37"
+    "@rolldown/binding-wasm32-wasi": "npm:1.0.0-beta.37"
+    "@rolldown/binding-win32-arm64-msvc": "npm:1.0.0-beta.37"
+    "@rolldown/binding-win32-ia32-msvc": "npm:1.0.0-beta.37"
+    "@rolldown/binding-win32-x64-msvc": "npm:1.0.0-beta.37"
+    "@rolldown/pluginutils": "npm:1.0.0-beta.37"
     ansis: "npm:^4.0.0"
   dependenciesMeta:
     "@rolldown/binding-android-arm64":
@@ -3140,7 +3140,7 @@ __metadata:
       optional: true
   bin:
     rolldown: bin/cli.mjs
-  checksum: 10c0/a83d983f76cb5d192256cd581ad18323e0fe75d9dacd498fd75523490499bc352c7d685c62960d6d440ef2292efdc6ce0a3d1bfb5be13609b45cb74248a8ae49
+  checksum: 10c0/7865da6f1a5293dac61bf707b440cc97997d97855935e2496e4cc4a7223155f078f6b039954a7460554a3ef2479a953397256752d07d3443fc0f6929dd5ddfb4
   languageName: node
   linkType: hard
 
@@ -3367,13 +3367,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinyglobby@npm:^0.2.12, tinyglobby@npm:^0.2.14":
+"tinyglobby@npm:^0.2.12":
   version: 0.2.14
   resolution: "tinyglobby@npm:0.2.14"
   dependencies:
     fdir: "npm:^6.4.4"
     picomatch: "npm:^4.0.2"
   checksum: 10c0/f789ed6c924287a9b7d3612056ed0cda67306cd2c80c249fd280cf1504742b12583a2089b61f4abbd24605f390809017240e250241f09938054c9b363e51c0a6
+  languageName: node
+  linkType: hard
+
+"tinyglobby@npm:^0.2.15":
+  version: 0.2.15
+  resolution: "tinyglobby@npm:0.2.15"
+  dependencies:
+    fdir: "npm:^6.5.0"
+    picomatch: "npm:^4.0.3"
+  checksum: 10c0/869c31490d0d88eedb8305d178d4c75e7463e820df5a9b9d388291daf93e8b1eb5de1dad1c1e139767e4269fe75f3b10d5009b2cc14db96ff98986920a186844
   languageName: node
   linkType: hard
 
@@ -3544,17 +3554,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:rolldown-vite@7.1.2":
-  version: 7.1.2
-  resolution: "rolldown-vite@npm:7.1.2"
+"vite@npm:rolldown-vite@7.1.9":
+  version: 7.1.9
+  resolution: "rolldown-vite@npm:7.1.9"
   dependencies:
-    fdir: "npm:^6.4.6"
+    fdir: "npm:^6.5.0"
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.30.1"
     picomatch: "npm:^4.0.3"
     postcss: "npm:^8.5.6"
-    rolldown: "npm:1.0.0-beta.32"
-    tinyglobby: "npm:^0.2.14"
+    rolldown: "npm:1.0.0-beta.37"
+    tinyglobby: "npm:^0.2.15"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
     esbuild: ^0.25.0
@@ -3595,7 +3605,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10c0/9a899c415524bce5f4ff3913897dd06b6516bfc79d7ffd183350f094558bdbb501231df253d31ea2b98a5df5c447b3578a2ac244a6339f64711853db90eadc9c
+  checksum: 10c0/4353bce408971d381aa0bd4e9e740b8f250082a5ff3dcee60ed844dce38af5fc22a0a26b5b0a0490823f595e63439bc701589403aa8603bddf581ae794d12bf9
   languageName: node
   linkType: hard
 
