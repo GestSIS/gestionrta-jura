@@ -2,10 +2,15 @@
 import { ref } from 'vue';
 import ReferenceService from '../api/ReferenceService';
 import useNotification from '../composables/useNotification';
+import OrganisationService from '../api/OrganisationService';
 
 const file = ref(null);
 const error = ref(null);
 const data = ref(null);
+
+const loading = ref(true);
+const organisations = ref([]);
+OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data));
 
 const awn = useNotification();
 const handleFileChange = (event) => {
@@ -32,10 +37,12 @@ const uploadReference = async () => {
     <div class="col-8">
       <base-card>
         <template #header>
-          <h2>Tableau de board</h2>
+          <h2>Tableau de bord</h2>
         </template>
         <template #body>
-          {{ data }}
+          <div v-for="o in organisations" :key="o.id">
+            <h6>{{ o.nom }}</h6>
+          </div>
         </template>
       </base-card>
     </div>

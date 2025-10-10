@@ -1,0 +1,68 @@
+
+const fields = [
+    { designation: 'Nom', key: 'nom' },
+    { designation: 'Prénom', key: 'prenom' },
+    { designation: 'Date de naissance', key: 'date_naissance' },
+    { designation: 'Email', key: 'email' },
+    { designation: 'Fonction', key: 'fonction' },
+    { designation: 'NPA', key: 'npa' },
+    { designation: 'Localité', key: 'localite' },
+    { designation: 'Adresse', key: 'adresse' },
+];
+
+export const compare = (previous, next) => {
+    const indexedNext = Object.fromEntries(next.sapeurs.map((s) => [s.uuid, s]));
+    const indexedPrevious = Object.fromEntries(
+        previous.sapeurs.map((s) => [s.uuid, s]),
+    );
+
+    const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
+    const diffSapeur = (s1, s2) => {
+        const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
+
+        const nextGroupes = new Set(s1.groupes.map((g) => g.numero));
+        const previousGroupes = new Set(s2.groupes.map((g) => g.numero));
+        const groupes = [...new Set([...nextGroupes, ...previousGroupes])];
+        groupes.sort();
+        const diffGroupes = groupes.map((g) => ({
+            numero: g,
+            added: nextGroupes.has(g) && !previousGroupes.has(g),
+            removed: !nextGroupes.has(g) && previousGroupes.has(g),
+        }));
+
+        const indexes = [0, 1, 2];
+        s2.moyens_contact.sort();
+        const previousNumbers = indexes.map((i) => s2.moyens_contact[i]?.numero ?? null);
+        const nextNumbers = indexes.map((i) => s1.moyens_contact[i]?.numero ?? null);
+        const diffContacts = indexes.map((i) => ({
+            added: nextNumbers[i] !== null && previousNumbers[i] === null,
+            updated:
+                nextNumbers[i] !== null &&
+                previousNumbers[i] !== null &&
+                previousNumbers[i] !== nextNumbers[i],
+            removed: nextNumbers[i] === null && previousNumbers[i] !== null,
+        }));
+
+        return Object.fromEntries([
+            ...diffBasicFields,
+            ['groupes', diffGroupes],
+            ['moyens_contact', diffContacts],
+            ['previous_moyens_contact', previousNumbers],
+        ]);
+    };
+
+    let added = next.sapeurs
+        .filter((s) => !indexedPrevious.hasOwnProperty(s.uuid))
+        .map((s) => ({ ...s, added: true, computedGroupes: s.groupes }));
+    let updated = next.sapeurs
+        .filter((s) => indexedNext.hasOwnProperty(s.uuid) && indexedPrevious.hasOwnProperty(s.uuid))
+        .map((s) => ({
+            ...s,
+            computedGroupes: s.groupes,
+            diff: diffSapeur(s, indexedPrevious[s.uuid]),
+        }));
+    let removed = previous.sapeurs
+        .filter((s) => !indexedNext.hasOwnProperty(s.uuid))
+        .map((s) => ({ ...s, removed: true, computedGroupes: s.groupes }));
+    return [...added, ...updated, ...removed];
+}

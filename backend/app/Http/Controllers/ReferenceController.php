@@ -103,11 +103,11 @@ class ReferenceController extends Controller
                         'fonction' => $items->first()['Fonction'] ?? '',
                         'groupes' => $items->pluck('Groupe')->unique()->values(),
                         'moyens' => $items
-                            ->filter(fn($i) => $i['TypeMoyen'] !== 'Courriel')
+                            ->filter(fn($i) => $i['TypeMoyen'] !== 'Courriel' && $i['TypeMoyen'] !== '3')
                             ->map(fn($m) => [
                                 'tri' => 0,
-                                'numero' => ($m['TypeMoyen'] !== '3' ? '+' : '') . $m['Moyens'],
-                                'type' => $m['TypeMoyen'] === 'Téléphone' ? 'Privé' : ($m['TypeMoyen'] === 'Natel' ? 'Mobile' : 'ZUT' . $m['TypeMoyen'])
+                                'numero' => '+' . $m['Moyens'],
+                                'type' => $m['TypeMoyen'] === 'Bureau' ? 'Professionnel' : ($m['TypeMoyen'] === 'Téléphone' ? 'Privé' : 'Mobile')
                             ]),
                         'email' => $items->filter(fn($i) => $i['TypeMoyen'] === 'Courriel')->first()['Moyens'] ?? '',
                     ])
@@ -133,22 +133,17 @@ class ReferenceController extends Controller
             // Suppression des anciens sapeurs
             $demande->sapeurs()->delete();
 
-            $saps = [];
             foreach ($sapeurs as $sapeur) {
                 $sap = $demande->sapeurs()->create($sapeur);
                 $sap->groupes()->insert($sapeur['groupes']->map(fn($g) => ['numero' => $g, 'sapeur_id' => $sap->id])->toArray());
                 $sap->moyensContact()->insert($sapeur['moyens']->map(fn($g) => [...$g, 'sapeur_id' => $sap->id])->toArray());
-                $sap = $sap->with(['moyensContact', 'groupes'])->find($sap->id);
-                $saps[] = $sap;
-            }
 
-            return response()->json([
-                'data' => $saps
-            ]);
+                $sap->with(['moyensContact', 'groupes'])->find($sap->id);
+            }
         }
 
         return response()->json([
-            'data' => $sisGrouped
+            'message' => 'Référence importée avec succès.'
         ]);
     }
 

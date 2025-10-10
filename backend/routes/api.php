@@ -5,7 +5,6 @@ use App\Http\Controllers\DemandeSapeurController;
 use App\Http\Controllers\FichierController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\ReferenceController;
-use App\Http\Controllers\SapeurController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;

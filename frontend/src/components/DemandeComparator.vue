@@ -1,0 +1,102 @@
+<script setup>
+import { computed } from 'vue';
+import { compare } from '../composables/useComparator.js';
+
+const props = defineProps({
+  next: {
+    type: Object,
+    required: true,
+  },
+  previous: {
+    type: Object,
+    required: true,
+  },
+});
+
+const computedDemande = computed(() => compare(props.previous, props.next));
+
+const maxNbGroupes = computed(() =>
+  Math.max(0, ...computedDemande.value.map((s) => s.diff?.groupes?.length ?? s.groupes.length)),
+);
+const maxNbTelephones = computed(() =>
+  Math.max(0, ...props.next.sapeurs.map((s) => s.moyens_contact.length)),
+);
+</script>
+
+<template>
+  <table class="table table-sm mb-0">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Date de naissance</th>
+        <th>Email</th>
+        <th>Fonction</th>
+        <th>NPA</th>
+        <th>Localité</th>
+        <th>Adresse</th>
+        <th v-for="i in maxNbGroupes">Groupe {{ i }}</th>
+        <th v-for="i in maxNbTelephones">Tel {{ i }}</th>
+        <th v-if="next.statut === 0"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-if="(computedDemande ?? []).length === 0">
+        <td :colspan="10 + maxNbGroupes + maxNbTelephones">Aucun sapeur</td>
+      </tr>
+      <tr
+        v-for="sapeur in computedDemande ?? []"
+        :key="sapeur.uuid"
+        :class="{ 'table-success': sapeur.added, 'table-danger': sapeur.removed }"
+      >
+        <td :class="{ 'text-warning': sapeur.diff?.nom }">{{ sapeur.nom }}</td>
+        <td :class="{ 'text-warning': sapeur.diff?.prenom }">{{ sapeur.prenom }}</td>
+        <td :class="{ 'text-warning': sapeur.diff?.date_naissance }">
+          {{ sapeur.date_naissance }}
+        </td>
+        <td :class="{ 'text-warning': sapeur.diff?.email }">{{ sapeur.email }}</td>
+        <td :class="{ 'text-warning': sapeur.diff?.fonction }">
+          {{ sapeur.fonction || '-' }}
+        </td>
+        <td :class="{ 'text-warning': sapeur.diff?.npa }">{{ sapeur.npa }}</td>
+        <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
+        <td :class="{ 'text-warning': sapeur.diff?.adresse }">{{ sapeur.adresse }}</td>
+        <td v-for="i in maxNbGroupes" :key="i">
+          <span
+            :class="{
+              'text-success': (sapeur.diff?.groupes ?? {})[i - 1]?.added,
+              'text-warning': (sapeur.diff?.groupes ?? {})[i - 1]?.updated,
+              'text-danger text-decoration-line-through': (sapeur.diff?.groupes ?? {})[i - 1]
+                ?.removed,
+            }"
+            >{{ ((sapeur.diff?.groupes ?? sapeur.groupes)[i - 1] ?? {})?.numero }}</span
+          >
+        </td>
+        <td v-for="i in maxNbTelephones" :key="i">
+          <span
+            :class="{
+              'text-success': (sapeur.diff?.moyens_contact ?? {})[i - 1]?.added,
+              'text-warning': (sapeur.diff?.moyens_contact ?? {})[i - 1]?.updated,
+              'text-danger text-decoration-line-through': (sapeur.diff?.moyens_contact ?? {})[i - 1]
+                ?.removed,
+            }"
+            >{{
+              (sapeur.moyens_contact[i - 1] ?? {})?.numero ??
+              sapeur.diff?.previous_moyens_contact[i - 1]
+            }}</span
+          >
+        </td>
+        <td v-if="next.statut === 0">
+          <slot name="actions"></slot>
+        </td>
+      </tr>
+    </tbody>
+    <!-- <tfoot v-if="next.statut === 0">
+      <tr>
+        <td :colspan="10 + maxNbGroupes + maxNbTelephones">
+          <button class="btn btn-sm btn-primary" @click="ajoutSapeur">Ajout sapeur</button>
+        </td>
+      </tr>
+    </tfoot> -->
+  </table>
+</template>
