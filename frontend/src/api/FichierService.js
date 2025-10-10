@@ -5,7 +5,7 @@ export default {
     return request.api().get('/api/v2/fichiers');
   },
   getFichier(fichierId) {
-    return request.api().get(`/api/v2/fichiers/${fichierId}`);
+    return request.apiFileDownload().get(`/api/v2/fichiers/${fichierId}`);
   },
   createFichier({ fichier, organisation_id }) {
     const formData = new FormData();

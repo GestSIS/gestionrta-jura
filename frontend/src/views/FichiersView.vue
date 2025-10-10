@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { groupedByData } from '../tools/index.js';
 import useModal from '../composables/useModal.js';
 import DemandeService from '../api/DemandeService.js';
@@ -8,6 +8,7 @@ import OrganisationService from '../api/OrganisationService.js';
 import useNotification from '../composables/useNotification.js';
 import EditableTree from '../components/tree/EditableTree.vue';
 import FichierService from '../api/FichierService.js';
+import PdfViewer from '../components/pdf/PdfViewer.vue';
 
 const { isAdmin, user } = useAuth();
 
@@ -44,6 +45,20 @@ const computedFichiers = computed(() => {
     })),
   }));
 });
+
+const selectedFichier = reactive({ metadata: null, content: null });
+
+const selected = (node) => {
+  if (node && node.data.type === 'file') {
+    FichierService.getFichier(node.data.id).then(({ data }) => {
+      selectedFichier.metadata = node.data;
+      selectedFichier.content = data;
+    });
+  } else {
+    selectedFichier.metadata = null;
+    selectedFichier.content = null;
+  }
+};
 
 const awn = useNotification();
 const { confirm, show } = useModal();
@@ -131,6 +146,21 @@ const types = {
               </button>
             </template>
           </editable-tree>
+        </template>
+      </base-card>
+    </div>
+    <div class="col-8">
+      <base-card>
+        <template #header v-if="selectedFichier.metadata">
+          <h3>{{ selectedFichier.metadata?.nom }}</h3>
+        </template>
+        <template #body>
+          <div v-if="!selectedFichier.metadata">Sélectionnez un fichier</div>
+          <pdf-viewer
+            v-else-if="selectedFichier.metadata?.nom?.endsWith('.pdf')"
+            :pdfData="selectedFichier.content"
+          />
+          <div v-else>Rendu non disponible pour ce type de fichier</div>
         </template>
       </base-card>
     </div>
