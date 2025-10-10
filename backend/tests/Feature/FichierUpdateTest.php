@@ -28,7 +28,7 @@ class FichierUpdateTest extends TestCase
 
         $newFile = UploadedFile::fake()->create('nouveau.pdf', 100, 'application/pdf');
 
-        $response = $this->putJson(route('fichiers.update', $fichier), [
+        $response = $this->postJson(route('fichiers.update', $fichier), [
             'fichier' => $newFile,
             'organisation_id' => null,
         ]);
@@ -51,7 +51,7 @@ class FichierUpdateTest extends TestCase
             'type' => ''
         ]);
 
-        $response = $this->putJson(route('fichiers.update', $fichier), [
+        $response = $this->postJson(route('fichiers.update', $fichier), [
             // pas de fichier
         ]);
 
