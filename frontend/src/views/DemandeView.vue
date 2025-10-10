@@ -68,7 +68,7 @@ const editSapeur = async (sapeur) =>
 
 const soumettre = () =>
   confirm(
-    'Etes-vous prêt à souettre ces modifications ?',
+    'Etes-vous prêt à soumettre ces modifications ?',
     'Une fois validés, vous ne pourrez plus faire de changements et devrez recréer une nouvelle demande.',
   ).then(() => {
     DemandeService.updateDemande({ ...demande.value, soumettre: true }).then(loadData);

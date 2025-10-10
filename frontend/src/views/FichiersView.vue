@@ -9,6 +9,7 @@ import useNotification from '../composables/useNotification.js';
 import EditableTree from '../components/tree/EditableTree.vue';
 import FichierService from '../api/FichierService.js';
 import PdfViewer from '../components/pdf/PdfViewer.vue';
+import ExcelViewer from '../components/excel/ExcelViewer.vue';
 
 const { isAdmin, user } = useAuth();
 
@@ -47,12 +48,15 @@ const computedFichiers = computed(() => {
 });
 
 const selectedFichier = reactive({ metadata: null, content: null });
+const previewLoading = ref(false);
 
 const selected = (node) => {
   if (node && node.data.type === 'file') {
+    previewLoading.value = true;
     FichierService.getFichier(node.data.id).then(({ data }) => {
       selectedFichier.metadata = node.data;
       selectedFichier.content = data;
+      previewLoading.value = false;
     });
   }
 };
@@ -65,7 +69,7 @@ const replaceFichier = (fichier) =>
   show({ component: 'ModalFichier', data: fichier, callback: loadData });
 const removeFichier = (fichierId) =>
   confirm(
-    'Etes-vous prêt à souettre ces modifications ?',
+    'Etes-vous prêt à soumettre ces modifications ?',
     'Une fois validés, vous ne pourrez plus faire de changements et devrez recréer une nouvelle demande.',
   ).then(() => FichierService.deleteFichier(fichierId).then(loadData));
 const downloadFichier = (fichier) => FichierService.downloadFichier(fichier.id, fichier.nom);
@@ -113,7 +117,6 @@ const types = {
             :tree="computedFichiers"
             :types="types"
             :selectable="true"
-            :active="active"
             @selected="selected"
           >
             <template #default="{ node }">
@@ -155,14 +158,19 @@ const types = {
             class="btn btn-sm btn-primary"
             @click="downloadFichier(selectedFichier.metadata)"
           >
-            Télécharger>
+            Télécharger
           </button>
         </template>
         <template #body>
           <div v-if="!selectedFichier.metadata">Sélectionnez un fichier</div>
+          <div v-else-if="previewLoading">Chargement...</div>
           <pdf-viewer
             v-else-if="selectedFichier.metadata?.nom?.endsWith('.pdf')"
             :pdfData="selectedFichier.content"
+          />
+          <excel-viewer
+            v-else-if="selectedFichier.metadata?.nom?.endsWith('.xlsx')"
+            :excelData="selectedFichier.content"
           />
           <div v-else>Rendu non disponible pour ce type de fichier</div>
         </template>
