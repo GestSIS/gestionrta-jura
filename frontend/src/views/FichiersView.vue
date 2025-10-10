@@ -54,9 +54,6 @@ const selected = (node) => {
       selectedFichier.metadata = node.data;
       selectedFichier.content = data;
     });
-  } else {
-    selectedFichier.metadata = null;
-    selectedFichier.content = null;
   }
 };
 
@@ -153,6 +150,13 @@ const types = {
       <base-card>
         <template #header v-if="selectedFichier.metadata">
           <h3>{{ selectedFichier.metadata?.nom }}</h3>
+          <button
+            v-if="selectedFichier.metadata"
+            class="btn btn-sm btn-primary"
+            @click="downloadFichier(selectedFichier.metadata)"
+          >
+            Télécharger>
+          </button>
         </template>
         <template #body>
           <div v-if="!selectedFichier.metadata">Sélectionnez un fichier</div>
