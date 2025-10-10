@@ -56,7 +56,7 @@ const removeFichier = (fichierId) =>
     'Etes-vous prêt à souettre ces modifications ?',
     'Une fois validés, vous ne pourrez plus faire de changements et devrez recréer une nouvelle demande.',
   ).then(() => FichierService.deleteFichier(fichierId).then(loadData));
-const downloadFichier = (fichierId) => FichierService.downloadFichier(fichierId);
+const downloadFichier = (fichier) => FichierService.downloadFichier(fichier.id, fichier.nom);
 
 // const update = (organisation) =>
 //   show({ component: 'ModalOrganisation', data: organisation, callback: loadData });
@@ -109,7 +109,7 @@ const types = {
                 v-if="node.data.type === 'file'"
                 class="btn btn-sm btn-outline-primary border-0 ms-auto ps-1 pe-1"
                 type="button"
-                @click="downloadFichier(node.data.id)"
+                @click="downloadFichier(node.data)"
               >
                 <font-awesome-icon :icon="['fas ', 'file-arrow-down']" />
               </button>

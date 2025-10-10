@@ -28,4 +28,4 @@ export default {
   removeSapeur(demandeId, sapeurId) {
     return request.api().delete(`api/v2/demandes/${demandeId}/sapeurs/${sapeurId}`);
   }
-}
+} 
