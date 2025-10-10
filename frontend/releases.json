@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "10.10.2025",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "Aperçu des fichiers"
+      ]
+    },
+    {
       "date": "07.10.2025",
       "version": "1.0",
       "app": "GestSIS APP",
