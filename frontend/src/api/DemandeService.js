@@ -27,5 +27,8 @@ export default {
   },
   removeSapeur(demandeId, sapeurId) {
     return request.api().delete(`api/v2/demandes/${demandeId}/sapeurs/${sapeurId}`);
+  },
+  validateSapeur(sapeurId, traite) {
+    return request.api().put(`api/v2/sapeurs/${sapeurId}/traite`, { traite });
   }
 } 

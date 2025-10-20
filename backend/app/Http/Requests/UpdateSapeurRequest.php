@@ -11,7 +11,7 @@ class UpdateSapeurRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return auth()->user()?->admin ?? false;
     }
 
     /**
@@ -22,7 +22,7 @@ class UpdateSapeurRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'traite' => 'required|boolean',
         ];
     }
 }

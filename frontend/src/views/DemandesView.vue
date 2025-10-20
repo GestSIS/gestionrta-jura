@@ -27,7 +27,7 @@ loadData(true);
 const computedDemandes = computed(() =>
   demandes.value.map((d) => ({
     ...d,
-    organisation: organisations.value.find((o) => o.id === d.id)?.nom,
+    organisation: organisations.value.find((o) => o.id === d.organisation_id)?.nom,
     statut_desc: (isAdmin.value
       ? { 1: 'A traiter', 2: 'Traitée' }
       : { 0: "En cours d'édition", 1: 'Soumise', 2: 'Traitée' })[d.statut],
@@ -44,11 +44,9 @@ const create = () => {
     return;
   }
   DemandeService.createDemande({}).then((d) =>
-    router.push({ name: 'demandes', params: { id: d.data.data.id } }),
+    router.push({ name: 'demande', params: { id: d.data.data.id } }),
   );
 };
-// const update = (organisation) =>
-//   show({ component: 'ModalOrganisation', data: organisation, callback: loadData });
 const remove = (demande) =>
   confirm(
     'Voulez-vous vraiment supprimer cette demande ?',

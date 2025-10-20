@@ -44,6 +44,9 @@ export const compare = (previous, next) => {
         }));
 
         return Object.fromEntries([
+            ['updated', diffBasicFields.some(k => k[1] === true) ||
+                diffContacts.some(c => c.added || c.updated || c.removed) ||
+                diffGroupes.some(g => g.added || g.removed)],
             ...diffBasicFields,
             ['groupes', diffGroupes],
             ['moyens_contact', diffContacts],

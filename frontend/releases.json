@@ -3,7 +3,7 @@
     {
       "date": "10.10.2025",
       "version": "1.0",
-      "app": "GestSIS APP",
+      "app": "GestionRTA-Jura",
       "changes": [
         "Aperçu des fichiers"
       ]
@@ -11,7 +11,7 @@
     {
       "date": "07.10.2025",
       "version": "1.0",
-      "app": "GestSIS APP",
+      "app": "GestionRTA-Jura",
       "changes": [
         "Gestion des fichiers"
       ]

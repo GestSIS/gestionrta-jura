@@ -32,7 +32,6 @@ const loadData = async (reload = true) => {
   }
 };
 loadData(true);
-const computedDemande = computed(() => compare(demandePrecedente.value, demande.value));
 
 const removeSapeur = async (sapeur) => {
   if (sapeur.id) {
@@ -43,7 +42,6 @@ const removeSapeur = async (sapeur) => {
 
 const { confirm, show } = useModal();
 
-// TODO: Ajout bouton dans le tableau
 const ajoutSapeur = () =>
   show({
     component: 'ModalSapeur',
@@ -65,6 +63,11 @@ const editSapeur = async (sapeur) =>
       }
     },
   });
+
+const validateSapeur = async (sapeur) => {
+  const sap = await DemandeService.validateSapeur(sapeur.id, true);
+  demande.value.sapeurs = demande.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
+};
 
 const soumettre = () =>
   confirm(
@@ -103,23 +106,36 @@ const soumettre = () =>
         </template>
         <template #body-table v-if="!loading">
           <demande-comparator :previous="demandePrecedente" :next="demande">
-            <template #actions>
+            <template #actions="{ rowData }">
               <button
+                v-if="!isAdmin && next.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
-                @click="editSapeur(sapeur)"
+                @click="editSapeur(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
               </button>
               <button
+                v-if="!isAdmin && next.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0"
-                @click="removeSapeur(sapeur)"
+                @click="removeSapeur(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
               </button>
+              <button
+                v-if="isAdmin && next.statut >= 1"
+                type="button"
+                class="btn btn-sm btn-outline-primary border-0"
+                @click="validateSapeur(rowData)"
+              >
+                <font-awesome-icon :icon="['fas', 'check']" />
+              </button>
             </template>
           </demande-comparator>
+          <button type="button" class="btn btn-sm btn-outline-primary m-2" @click="ajoutSapeur()">
+            <font-awesome-icon :icon="['fas', 'plus']" />Ajouter un sapeur
+          </button>
         </template>
       </base-card>
     </div>

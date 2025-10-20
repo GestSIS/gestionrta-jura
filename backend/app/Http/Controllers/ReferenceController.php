@@ -2,17 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreDemandeRequest;
 use App\Http\Requests\StoreReferenceRequest;
-use App\Http\Requests\UpdateDemandeRequest;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
 use App\Models\Organisation;
 use Carbon\Carbon;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\UnauthorizedException;
-use Mockery\Undefined;
 use Str;
 
 
@@ -100,8 +96,8 @@ class ReferenceController extends Controller
                         'adresse' => ($items->first()['Rue'] ?? '') . ' ' . ($items->first()['No'] ?? ''),
                         'localite' => $items->first()['Localité'] ?? '',
                         'npa' => $items->first()['Npa'] ?? '',
-                        'fonction' => $items->first()['Fonction'] ?? '',
-                        'groupes' => $items->pluck('Groupe')->unique()->values(),
+                        'fonction' => substr($items->first()['Fonction'] ?? '', 0, 50),
+                        'groupes' => $items->pluck('Groupe')->filter(fn($g) => is_numeric($g) && (int) $g == $g)->unique()->values(),
                         'moyens' => $items
                             ->filter(fn($i) => $i['TypeMoyen'] !== 'Courriel' && $i['TypeMoyen'] !== '3')
                             ->map(fn($m) => [
@@ -117,8 +113,13 @@ class ReferenceController extends Controller
         $organisations = Organisation::all();
 
         foreach ($sisGrouped as $sis => $sapeurs) {
-            $sis = explode(",", $sis)[0];
-            $organisationId = $organisations->first(fn($o) => str_contains($o->nom, $sis))->id;
+            $sis = strtolower(explode(",", $sis)[0]);
+            try {
+                $organisationId = $organisations->first(fn($o) => str_contains(strtolower($o->nom), $sis))->id;
+            } catch (\Exception $e) {
+                $organisationId = null;
+                dd($sis);
+            }
 
             if ($organisationId == null) {
                 return response()->json([
@@ -157,8 +158,25 @@ class ReferenceController extends Controller
             throw new UnauthorizedException();
         }
         $demande = $demande->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
-            ->where('statut', '=', DemandeStatut::Reference)
             ->find($demande->id);
+
+        return ["data" => $demande];
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function showByOrganisation(int $organisationId)
+    {
+        $user = auth()->user();
+        if (!$user->admin && $organisationId !== $user->organisation_id) {
+            throw new UnauthorizedException();
+        }
+        $demande = Demande::with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
+            ->where('statut', '=', DemandeStatut::Reference)
+            ->where('organisation_id', '=', $organisationId)
+            ->first();
+
         return ["data" => $demande];
     }
 }

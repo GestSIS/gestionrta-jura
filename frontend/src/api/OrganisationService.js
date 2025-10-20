@@ -4,6 +4,12 @@ export default {
   getOrganisations() {
     return request.api().get('/api/v2/organisations');
   },
+  getReference(organisationId) {
+    return request.api().get(`/api/v2/organisations/${organisationId}/reference`);
+  },
+  getLatestDemande(organisationId) {
+    return request.api().get(`/api/v2/organisations/${organisationId}/latest-demande`);
+  },
   createOrganisation(organisation) {
     return request.api().post('/api/v2/organisations', organisation);
   },

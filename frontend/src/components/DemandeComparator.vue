@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 import { compare } from '../composables/useComparator.js';
+import useAuth from '../composables/useAuth.js';
 
 const props = defineProps({
   next: {
@@ -11,9 +12,19 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  minify: {
+    type: Boolean,
+    default: () => false,
+  },
 });
 
-const computedDemande = computed(() => compare(props.previous, props.next));
+const { isAdmin } = useAuth();
+
+const computedDemande = computed(() =>
+  compare(props.previous, props.next).filter(
+    (s) => !props.minify || (!s.traite && (s.added || s.removed || s.diff?.updated)),
+  ),
+);
 
 const maxNbGroupes = computed(() =>
   Math.max(0, ...computedDemande.value.map((s) => s.diff?.groupes?.length ?? s.groupes.length)),
@@ -37,7 +48,7 @@ const maxNbTelephones = computed(() =>
         <th>Adresse</th>
         <th v-for="i in maxNbGroupes">Groupe {{ i }}</th>
         <th v-for="i in maxNbTelephones">Tel {{ i }}</th>
-        <th v-if="next.statut === 0"></th>
+        <th v-if="(next.statut === 0 && !isAdmin) || (isAdmin && next.statut >= 1)"></th>
       </tr>
     </thead>
     <tbody>
@@ -86,8 +97,8 @@ const maxNbTelephones = computed(() =>
             }}</span
           >
         </td>
-        <td v-if="next.statut === 0">
-          <slot name="actions"></slot>
+        <td v-if="(next.statut === 0 && !isAdmin) || (isAdmin && next.statut >= 1)">
+          <slot name="actions" :rowData="sapeur"></slot>
         </td>
       </tr>
     </tbody>

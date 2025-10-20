@@ -6,6 +6,7 @@ use App\Http\Requests\StoreDemandeRequest;
 use App\Http\Requests\UpdateDemandeRequest;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
+use App\Models\Organisation;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -23,9 +24,9 @@ class DemandeController extends Controller
         $user = auth()->user();
         if ($user->organisation_id !== null) {
             $demandeRequest = Demande::where('organisation_id', '=', $user->organisation_id)
-                ->where('statut', '!=', DemandeStatut::Reference);
+                ->whereNot('statut', '=', DemandeStatut::Reference->value);
         } else {
-            $demandeRequest = Demande::whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Reference]);
+            $demandeRequest = Demande::whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Traite]);
         }
 
         if ($request->has('limit')) {
@@ -111,6 +112,25 @@ class DemandeController extends Controller
             throw new UnauthorizedException();
         }
         $demande = $demande->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])->find($demande->id);
+        return ["data" => $demande];
+    }
+
+    /**
+     * Display the latest submitted specified resource.
+     */
+    public function latest(int $organisationId)
+    {
+        $user = auth()->user();
+        if (!$user->admin && $organisationId !== $user->organisation_id) {
+            throw new UnauthorizedException();
+        }
+
+        $demande = Demande::with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
+            ->where('organisation_id', '=', $organisationId)
+            ->whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Traite])
+            ->orderBy('created_at', 'desc')
+            ->first();
+
         return ["data" => $demande];
     }
 

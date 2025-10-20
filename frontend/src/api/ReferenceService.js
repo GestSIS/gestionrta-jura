@@ -7,7 +7,10 @@ export default {
   getReference(referenceId) {
     return request.api().get(`/api/v2/references/${referenceId}`);
   },
-  uploadeReference(file) {
+  getReference(referenceId) {
+    return request.api().get(`/api/v2/references/${referenceId}`);
+  },
+  uploadReference(file) {
     const formData = new FormData();
     formData.append('file', file);
     return request.api().post('/api/v2/references', formData, {

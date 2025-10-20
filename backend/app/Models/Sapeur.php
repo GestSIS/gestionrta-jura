@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Sapeur extends Model
 {
     use HasFactory;
+
+    protected $casts = [
+        'date_naissance' => 'date',
+        'traite' => 'boolean',
+    ];
+
     protected $fillable = [
         'demande_id',
         'uuid',
