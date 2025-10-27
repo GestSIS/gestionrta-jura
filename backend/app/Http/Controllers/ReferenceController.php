@@ -6,6 +6,7 @@ use App\Http\Requests\StoreReferenceRequest;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
 use App\Models\Organisation;
+use App\Models\Sapeur;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\UnauthorizedException;
@@ -111,6 +112,8 @@ class ReferenceController extends Controller
             );
 
         $organisations = Organisation::all();
+
+        Sapeur::where('traite', '=', true)->update(['traite' => false]);
 
         foreach ($sisGrouped as $sis => $sapeurs) {
             $sis = strtolower(explode(",", $sis)[0]);
