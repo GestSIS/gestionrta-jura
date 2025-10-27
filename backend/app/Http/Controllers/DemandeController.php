@@ -71,7 +71,7 @@ class DemandeController extends Controller
                 $data['message'] ?? ''
             ]);
             foreach ($data['sapeurs'] as $sapeur) {
-                $sapeur = $demande->sapeurs()->create($sapeur);
+                $sapeur = $demande->sapeurs()->create([...$sapeur, 'traite' => false]);
 
                 $sapeur->groupes()->createMany($sapeur['groupes']);
                 $sapeur->moyensContact()->createMany($sapeur['moyens_contact']);
@@ -92,7 +92,7 @@ class DemandeController extends Controller
                 ->first();
             if ($latestDemande !== null) {
                 foreach ($latestDemande->sapeurs as $sap) {
-                    $sapeur = $demande->sapeurs()->create($sap->toArray());
+                    $sapeur = $demande->sapeurs()->create([...$sap->toArray(), 'traite' => false]);
 
                     $sapeur->groupes()->createMany($sap->groupes->toArray());
                     $sapeur->moyensContact()->createMany($sap->moyensContact->toArray());

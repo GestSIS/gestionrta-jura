@@ -10,7 +10,6 @@ class Sapeur extends Model
     use HasFactory;
 
     protected $casts = [
-        'date_naissance' => 'date',
         'traite' => 'boolean',
     ];
 

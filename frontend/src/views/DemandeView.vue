@@ -1,9 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import DemandeService from '../api/DemandeService.js';
 import useAuth from '../composables/useAuth.js';
 import useModal from '../composables/useModal.js';
-import { compare } from '../composables/useComparator.js';
 import DemandeComparator from '../components/DemandeComparator.vue';
 
 const { id } = defineProps({
@@ -108,7 +107,7 @@ const soumettre = () =>
           <demande-comparator :previous="demandePrecedente" :next="demande">
             <template #actions="{ rowData }">
               <button
-                v-if="!isAdmin && next.statut === 0"
+                v-if="!isAdmin && demande.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
                 @click="editSapeur(rowData)"
@@ -116,7 +115,7 @@ const soumettre = () =>
                 <font-awesome-icon :icon="['far', 'edit']" />
               </button>
               <button
-                v-if="!isAdmin && next.statut === 0"
+                v-if="!isAdmin && demande.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0"
                 @click="removeSapeur(rowData)"
@@ -124,7 +123,7 @@ const soumettre = () =>
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
               </button>
               <button
-                v-if="isAdmin && next.statut >= 1"
+                v-if="isAdmin && demande.statut >= 1"
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
                 @click="validateSapeur(rowData)"

@@ -54,7 +54,7 @@ const logout = async () => {
             >Tableau de bord</router-link
           >
         </li>
-        <li class="nav-item position-relative me-2">
+        <li class="nav-item position-relative me-2" v-else>
           <router-link :to="{ name: 'demandes' }" active-class="active" class="nav-link"
             >Demandes</router-link
           >

@@ -17,8 +17,9 @@ const demande = ref(null);
 
 const validateSapeur = async (sapeur) => {
   console.log(sapeur);
-  const sap = await DemandeService.validateSapeur(sapeur.id, true);
+  const sap = (await DemandeService.validateSapeur(sapeur.id, true))?.data?.data;
   demande.value.sapeurs = demande.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
+  reference.value.sapeurs = reference.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
 };
 
 watchEffect(async () => {

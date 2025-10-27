@@ -20,11 +20,12 @@ const props = defineProps({
 
 const { isAdmin } = useAuth();
 
-const computedDemande = computed(() =>
-  compare(props.previous, props.next).filter(
+const computedDemande = computed(() => {
+  const res = compare(props.previous, props.next).filter(
     (s) => !props.minify || (!s.traite && (s.added || s.removed || s.diff?.updated)),
-  ),
-);
+  );
+  return res;
+});
 
 const maxNbGroupes = computed(() =>
   Math.max(0, ...computedDemande.value.map((s) => s.diff?.groupes?.length ?? s.groupes.length)),
@@ -41,14 +42,16 @@ const maxNbTelephones = computed(() =>
         <th>Nom</th>
         <th>Prénom</th>
         <th>Date de naissance</th>
-        <th>Email</th>
+        <!-- <th>Email</th> -->
         <th>Fonction</th>
         <th>NPA</th>
         <th>Localité</th>
         <th>Adresse</th>
         <th v-for="i in maxNbGroupes">Groupe {{ i }}</th>
         <th v-for="i in maxNbTelephones">Tel {{ i }}</th>
-        <th v-if="(next.statut === 0 && !isAdmin) || (isAdmin && next.statut >= 1)"></th>
+        <th
+          v-if="(props.next.statut === 0 && !isAdmin) || (isAdmin && props.next.statut >= 1)"
+        ></th>
       </tr>
     </thead>
     <tbody>
@@ -60,16 +63,17 @@ const maxNbTelephones = computed(() =>
         :key="sapeur.uuid"
         :class="{ 'table-success': sapeur.added, 'table-danger': sapeur.removed }"
       >
+        <td :class="{ 'text-warning': sapeur.diff?.nom }">{{ sapeur.uuid }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.nom }">{{ sapeur.nom }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.prenom }">{{ sapeur.prenom }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.date_naissance }">
-          {{ sapeur.date_naissance }}
+          {{ new Date(sapeur.date_naissance).toLocaleDateString('fr-CH').slice(0, 10) ?? '' }}
         </td>
-        <td :class="{ 'text-warning': sapeur.diff?.email }">{{ sapeur.email }}</td>
+        <!-- <td :class="{ 'text-warning': sapeur.diff?.email }">{{ sapeur.email }}</td> -->
         <td :class="{ 'text-warning': sapeur.diff?.fonction }">
           {{ sapeur.fonction || '-' }}
         </td>
-        <td :class="{ 'text-warning': sapeur.diff?.npa }">{{ sapeur.npa }}</td>
+        <td>{{ sapeur.npa }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.adresse }">{{ sapeur.adresse }}</td>
         <td v-for="i in maxNbGroupes" :key="i">
@@ -97,7 +101,7 @@ const maxNbTelephones = computed(() =>
             }}</span
           >
         </td>
-        <td v-if="(next.statut === 0 && !isAdmin) || (isAdmin && next.statut >= 1)">
+        <td v-if="(props.next.statut === 0 && !isAdmin) || (isAdmin && props.next.statut >= 1)">
           <slot name="actions" :rowData="sapeur"></slot>
         </td>
       </tr>

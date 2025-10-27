@@ -3,7 +3,7 @@ import { reactive, ref } from 'vue';
 import useModal from '../../composables/useModal.js';
 import DemandeService from '../../api/DemandeService.js';
 
-const { data, callback } = defineProps({
+const { data } = defineProps({
   data: {
     type: Object,
     default: () => {},
@@ -87,17 +87,16 @@ const types = [
           :class="{ 'is-invalid': errors['date_naissance'] }"
         />
       </div>
-      <div class="mb-3">
+      <!-- <div class="mb-3">
         <label for="email">Email</label>
         <input
-          required
           id="email"
           v-model="form.email"
           type="email"
           class="form-control form-control-sm"
           :class="{ 'is-invalid': errors['email'] }"
         />
-      </div>
+      </div> -->
       <div class="mb-3">
         <label for="fonction">Fonction</label>
         <input
