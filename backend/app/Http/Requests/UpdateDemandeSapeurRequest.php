@@ -27,7 +27,6 @@ class UpdateDemandeSapeurRequest extends FormRequest
             'prenom' => 'string|max:50',
             'email' => 'string|max:100',
             'fonction' => 'string|max:50',
-            'npa' => 'string|max:10',
             'localite' => 'string|max:50',
             'adresse' => 'string|max:100',
             'date_naissance' => 'date',

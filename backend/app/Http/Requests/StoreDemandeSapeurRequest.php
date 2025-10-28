@@ -28,7 +28,6 @@ class StoreDemandeSapeurRequest extends FormRequest
             'email' => 'string|max:100',
             'fonction' => 'string|max:50',
             'adresse' => 'string|max:100',
-            'npa' => 'string|max:10',
             'localite' => 'string|max:50',
             'date_naissance' => 'date',
             'groupes' => 'required|array|min:1',

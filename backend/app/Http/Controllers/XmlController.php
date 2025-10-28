@@ -5,11 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreXmlRequest;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
-use App\Models\Groupe;
-use App\Models\MoyenContact;
-use App\Models\Sapeur;
 use Carbon\Carbon;
 use SimpleXMLElement;
+use Str;
 
 class XmlController extends Controller
 {
@@ -50,7 +48,7 @@ class XmlController extends Controller
             // Extract phone numbers
             if (!empty((string) $sapeurXml->TelNatel)) {
                 $sapeurData['numeros'][] = [
-                    'type' => 'Natel',
+                    'type' => 'Mobile',
                     'numero' => (string) $sapeurXml->TelNatel
                 ];
             }
@@ -62,7 +60,7 @@ class XmlController extends Controller
             }
             if (!empty((string) $sapeurXml->TelProf)) {
                 $sapeurData['numeros'][] = [
-                    'type' => 'Professionnel',
+                    'type' => 'Prof',
                     'numero' => (string) $sapeurXml->TelProf
                 ];
             }
@@ -80,30 +78,40 @@ class XmlController extends Controller
             $data['sapeurs'][] = $sapeurData;
         }
 
-        // TODO: Charger mutations depuis dernière demande
-
         $demande = Demande::create([
             'organisation_id' => auth()->user()->organisation_id,
             'statut' => DemandeStatut::Soumise,
             'soumise' => Carbon::now(),
-            $request->validated()['message'] ?? ''
+            'message' => (string) $xml->Info,
         ]);
-        foreach ($data['sapeurs'] as $sapeur) {
-            $sapeur = $demande->sapeurs()->create([...$sapeur, 'traite' => false]);
 
-            $sapeur->groupes()->createMany($sapeur['groupes']);
-            $sapeur->moyensContact()->createMany($sapeur['moyens_contact']);
+        // Import data from latest demande
+        $latestDemande = Demande::where('organisation_id', '=', auth()->user()->organisation_id)
+            ->where('statut', '!=', DemandeStatut::Edition)
+            ->where('statut', '!=', DemandeStatut::Reference)
+            ->where('id', '!=', $demande->id)
+            ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
+            ->orderBy('created_at', 'desc')
+            ->first();
+        if ($latestDemande !== null) {
+            foreach ($latestDemande->sapeurs as $sap) {
+                $sapeur = $demande->sapeurs()->create([...$sap->toArray(), 'traite' => false]);
+
+                $sapeur->groupes()->createMany($sap->groupes->toArray());
+                $sapeur->moyensContact()->createMany($sap->moyensContact->toArray());
+            }
         }
 
-        // TODO: Appliquer les changements
-
-        // Here you can save the data to your database
-        // Example:
-
         foreach ($data['sapeurs'] as $sapeurData) {
+            // Convertir la date de naissance de Carbon en format Y-m-d pour comparaison
+            $sapeurData['date_naissance'] = $sapeurData['date_naissance']->format('Y-m-d');
+
             switch ($sapeurData['mutation']) {
                 case 1: // Ajouté
+                    $uuid = Str::slug("{$sapeurData['nom']}_{$sapeurData['prenom']}_{$sapeurData['date_naissance']}", '_');
+
                     $sapeur = $demande->sapeurs()->create([
+                        'uuid' => $uuid,
                         'nom' => $sapeurData['nom'],
                         'prenom' => $sapeurData['prenom'],
                         'fonction' => $sapeurData['fonction'],
@@ -115,6 +123,7 @@ class XmlController extends Controller
 
                     $sapeur->moyensContact()->insert(
                         collect($sapeurData['numeros'])->map(fn($numero) => [
+                            'sapeur_id' => $sapeur->id,
                             'type' => $numero['type'],
                             'numero' => $numero['numero'],
                             'tri' => 0
@@ -123,26 +132,27 @@ class XmlController extends Controller
 
                     $sapeur->groupes()->insert(
                         collect($sapeurData['groupes'])->map(fn($groupe) => [
+                            'sapeur_id' => $sapeur->id,
                             'numero' => $groupe['no']
                         ])->toArray()
                     );
                     break;
                 case 2: // Modifié
                     $sapeur = $demande->sapeurs()
-                        ->where('nom', $sapeurData['nom'])
-                        ->where('prenom', $sapeurData['prenom'])
-                        ->where('date_naissance', $sapeurData['date_naissance'])
+                        ->where('nom', '=', $sapeurData['nom'])
+                        ->where('prenom', '=', $sapeurData['prenom'])
+                        ->where('date_naissance', '=', $sapeurData['date_naissance'])
                         ->first();
                     if ($sapeur === null) {
                         $sapeur = $demande->sapeurs()
-                            ->where('nom', $sapeurData['nom'])
-                            ->where('prenom', $sapeurData['prenom'])
+                            ->where('nom', '=', $sapeurData['nom'])
+                            ->where('prenom', '=', $sapeurData['prenom'])
                             ->first();
                     }
                     if ($sapeur === null) {
                         $sapeur = $demande->sapeurs()
-                            ->where('prenom', $sapeurData['prenom'])
-                            ->where('date_naissance', $sapeurData['date_naissance'])
+                            ->where('prenom', '=', $sapeurData['prenom'])
+                            ->where('date_naissance', '=', $sapeurData['date_naissance'])
                             ->first();
                     }
 
@@ -175,20 +185,20 @@ class XmlController extends Controller
                     break;
                 case 3: // Supprimé
                     $sapeur = $demande->sapeurs()
-                        ->where('nom', $sapeurData['nom'])
-                        ->where('prenom', $sapeurData['prenom'])
-                        ->where('date_naissance', $sapeurData['date_naissance'])
+                        ->where('nom', '=', $sapeurData['nom'])
+                        ->where('prenom', '=', $sapeurData['prenom'])
+                        ->where('date_naissance', '=', $sapeurData['date_naissance'])
                         ->first();
                     if ($sapeur === null) {
                         $sapeur = $demande->sapeurs()
-                            ->where('nom', $sapeurData['nom'])
-                            ->where('prenom', $sapeurData['prenom'])
+                            ->where('nom', '=', $sapeurData['nom'])
+                            ->where('prenom', '=', $sapeurData['prenom'])
                             ->first();
                     }
                     if ($sapeur === null) {
                         $sapeur = $demande->sapeurs()
-                            ->where('prenom', $sapeurData['prenom'])
-                            ->where('date_naissance', $sapeurData['date_naissance'])
+                            ->where('prenom', '=', $sapeurData['prenom'])
+                            ->where('date_naissance', '=', $sapeurData['date_naissance'])
                             ->first();
                     }
 

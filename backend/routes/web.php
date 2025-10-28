@@ -8,5 +8,5 @@ Route::get('/', function () {
 
 // V1 API
 Route::group(['prefix' => 'gestionRtaJura/interfaceXML', 'middleware' => ['auth.basic']], function () {
-    Route::post('transfert.php', [App\Http\Controllers\XmlController::class, 'store']);
+    Route::post('transfert.php', [App\Http\Controllers\XmlController::class, 'store'])->name('xml.store');
 });

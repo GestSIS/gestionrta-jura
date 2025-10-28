@@ -21,7 +21,6 @@ class Sapeur extends Model
         'email',
         'fonction',
         'adresse',
-        'npa',
         'localite',
         'date_naissance',
         'traite',

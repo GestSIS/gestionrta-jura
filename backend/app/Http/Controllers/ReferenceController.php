@@ -96,7 +96,6 @@ class ReferenceController extends Controller
                         'date_naissance' => $items->first()['date_naissance'],
                         'adresse' => ($items->first()['Rue'] ?? '') . ' ' . ($items->first()['No'] ?? ''),
                         'localite' => $items->first()['Localité'] ?? '',
-                        'npa' => $items->first()['Npa'] ?? '',
                         'fonction' => substr($items->first()['Fonction'] ?? '', 0, 50),
                         'groupes' => $items->pluck('Groupe')->filter(fn($g) => is_numeric($g) && (int) $g == $g)->unique()->values(),
                         'moyens' => $items

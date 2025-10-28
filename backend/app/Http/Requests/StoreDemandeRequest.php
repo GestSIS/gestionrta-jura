@@ -30,7 +30,6 @@ class StoreDemandeRequest extends FormRequest
             'sapeurs.*.prenom' => 'string|max:50',
             'sapeurs.*.adresse' => 'string|max:100',
             'sapeurs.*.email' => 'string|max:100',
-            'sapeurs.*.npa' => 'string|max:10',
             'sapeurs.*.localite' => 'string|max:50',
             'sapeurs.*.fonction' => 'string|max:50',
             'sapeurs.*.date_naissance' => 'string',
