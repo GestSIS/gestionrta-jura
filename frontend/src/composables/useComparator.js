@@ -30,7 +30,8 @@ export const compare = (previous, next) => {
             removed: !nextGroupes.has(g) && previousGroupes.has(g),
         }));
 
-        const indexes = [0, 1, 2];
+        const nb = Math.max(s2.moyens_contact.length, s1.moyens_contact.length);
+        const indexes = [0, 1, 2].filter(i => i < nb);
         s2.moyens_contact.sort();
         const previousNumbers = indexes.map((i) => s2.moyens_contact[i]?.numero ?? null);
         const nextNumbers = indexes.map((i) => s1.moyens_contact[i]?.numero ?? null);

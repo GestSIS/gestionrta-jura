@@ -28,10 +28,22 @@ const computedDemande = computed(() => {
 });
 
 const maxNbGroupes = computed(() =>
-  Math.max(0, ...computedDemande.value.map((s) => s.diff?.groupes?.length ?? s.groupes.length)),
+  Math.max(
+    0,
+    ...computedDemande.value.map((s) => s.diff?.groupes?.length ?? s.groupes?.length ?? 0),
+  ),
 );
 const maxNbTelephones = computed(() =>
-  Math.max(0, ...props.next.sapeurs.map((s) => s.moyens_contact.length)),
+  Math.max(
+    0,
+    ...computedDemande.value.map((s) =>
+      Math.max(
+        s.moyens_contact?.length ?? 0,
+        s.diff?.moyens_contact?.length ?? 0,
+        s.diff?.previous_moyens_contact?.length ?? 0,
+      ),
+    ),
+  ),
 );
 </script>
 
