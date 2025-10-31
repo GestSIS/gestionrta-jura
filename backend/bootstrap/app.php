@@ -27,6 +27,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->statefulApi();
 
+        // Exclure la route XML de la protection CSRF (API externe avec auth basique)
+        $middleware->validateCsrfTokens(except: [
+            'gestionRtaJura/interfaceXML/*',
+        ]);
+
         $middleware->redirectUsersTo(function (Request $request) {
             if ($request->expectsJson()) {
                 throw new AlreadyAuthenticatedException();
