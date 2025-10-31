@@ -1,5 +1,5 @@
 services:
-  doc:
+  rta-doc:
     image: retypeapp/retype:3.2-ubuntu
     container_name: rta-doc
     restart: unless-stopped
@@ -12,9 +12,10 @@ services:
       - /app/node_modules
     networks:
       - rta
+      - gestsis
     command: retype start --port=9092
 
-  api:
+  rta-api:
     build:
       context: .
       dockerfile: ./backend/Dockerfile
@@ -29,12 +30,13 @@ services:
       - ./backend/:/app
     networks:
       - rta
+      - gestsis
     depends_on:
-      - db
+      - rta-db
     # command: bash -c "yes | cp .env.docker .env &> /dev/null && composer install && php artisan migrate:fresh && php artisan db:seed && php artisan serve --host=0.0.0.0 --port=9091"
     command: bash -c "yes | cp .env.docker .env &> /dev/null && composer install && php artisan serve --host=0.0.0.0 --port=9091"
 
-  app:
+  rta-app:
     build:
       context: .
       dockerfile: ./frontend/Dockerfile
@@ -49,11 +51,10 @@ services:
       - ./frontend/:/app
     networks:
       - rta
-    depends_on:
-      - db
+      - gestsis
     command: sh -c "yarn install && yarn dev --host --port=9090"
 
-  db:
+  rta-db:
     image: mysql:8.3
     container_name: rta-db
     restart: unless-stopped
@@ -67,7 +68,11 @@ services:
       SERVICE_NAME: mysql
     networks:
       - rta
+      - gestsis
 
 networks:
   rta:
     driver: bridge
+  gestsis:
+    name: gestsis
+    external: true
