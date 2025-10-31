@@ -155,9 +155,18 @@ class XmlController extends Controller
                             ->where('date_naissance', '=', $sapeurData['date_naissance'])
                             ->first();
                     }
+                    if ($sapeur === null) {
+                        $sapeur = $demande->sapeurs()
+                            ->where('nom', '=', $sapeurData['nom'])
+                            ->where('date_naissance', '=', $sapeurData['date_naissance'])
+                            ->first();
+                    }
 
                     if ($sapeur) {
                         $sapeur->update([
+                            'nom' => $sapeurData['nom'],
+                            'prenom' => $sapeurData['prenom'],
+                            'date_naissance' => $sapeurData['date_naissance'],
                             'fonction' => $sapeurData['fonction'],
                             'adresse' => $sapeurData['adresse'],
                             'localite' => $sapeurData['localite'],
@@ -198,6 +207,12 @@ class XmlController extends Controller
                     if ($sapeur === null) {
                         $sapeur = $demande->sapeurs()
                             ->where('prenom', '=', $sapeurData['prenom'])
+                            ->where('date_naissance', '=', $sapeurData['date_naissance'])
+                            ->first();
+                    }
+                    if ($sapeur === null) {
+                        $sapeur = $demande->sapeurs()
+                            ->where('nom', '=', $sapeurData['nom'])
                             ->where('date_naissance', '=', $sapeurData['date_naissance'])
                             ->first();
                     }

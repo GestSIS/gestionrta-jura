@@ -186,7 +186,7 @@ XML;
     <Sapeurs>
         <Sapeur>
             <Mutation>2</Mutation>
-            <Nom>Martin</Nom>
+            <Nom>Dupond</Nom>
             <Prenom>Pierre</Prenom>
             <Suffixe></Suffixe>
             <Fonction>Lieutenant</Fonction>
@@ -202,7 +202,7 @@ XML;
         </Sapeur>
         <Sapeur>
             <Mutation>3</Mutation>
-            <Nom>Durand</Nom>
+            <Nom>Dupond</Nom>
             <Prenom>Alice</Prenom>
             <Suffixe></Suffixe>
             <Fonction>Sergent</Fonction>
@@ -239,11 +239,12 @@ XML;
 
         // Vérifier que le sapeur Martin a été modifié dans la nouvelle demande
         $sapeurModifie = $nouvelleDemande->sapeurs()
-            ->where('nom', 'Martin')
+            ->where('uuid', $sapeurExistant->uuid)
             ->where('prenom', 'Pierre')
             ->first();
 
         $this->assertNotNull($sapeurModifie);
+        $this->assertEquals('Dupond', $sapeurModifie->nom);
         $this->assertEquals('Lieutenant', $sapeurModifie->fonction);
         $this->assertEquals('Nouvelle Rue 20', $sapeurModifie->adresse);
         $this->assertEquals('Neuchâtel', $sapeurModifie->localite);
