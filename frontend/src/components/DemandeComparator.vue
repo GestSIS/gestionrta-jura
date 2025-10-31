@@ -44,7 +44,6 @@ const maxNbTelephones = computed(() =>
         <th>Date de naissance</th>
         <!-- <th>Email</th> -->
         <th>Fonction</th>
-        <th>NPA</th>
         <th>Localité</th>
         <th>Adresse</th>
         <th v-for="i in maxNbGroupes">Groupe {{ i }}</th>
@@ -72,7 +71,6 @@ const maxNbTelephones = computed(() =>
         <td :class="{ 'text-warning': sapeur.diff?.fonction }">
           {{ sapeur.fonction || '-' }}
         </td>
-        <td>{{ sapeur.npa }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.adresse }">{{ sapeur.adresse }}</td>
         <td v-for="i in maxNbGroupes" :key="i">

@@ -108,17 +108,6 @@ const types = [
         />
       </div>
       <div class="row mb-3">
-        <div class="col-3">
-          <label for="npa">Npa</label>
-          <input
-            required
-            id="npa"
-            v-model="form.npa"
-            type="npa"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['npa'] }"
-          />
-        </div>
         <div class="col-9">
           <label for="localite">Localité</label>
           <input
