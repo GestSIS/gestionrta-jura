@@ -63,7 +63,6 @@ const maxNbTelephones = computed(() =>
         :key="sapeur.uuid"
         :class="{ 'table-success': sapeur.added, 'table-danger': sapeur.removed }"
       >
-        <td :class="{ 'text-warning': sapeur.diff?.nom }">{{ sapeur.uuid }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.nom }">{{ sapeur.nom }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.prenom }">{{ sapeur.prenom }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.date_naissance }">

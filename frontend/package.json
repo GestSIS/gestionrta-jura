@@ -31,7 +31,7 @@
     "eslint-plugin-vue": "^10.5.1",
     "globals": "^16.4.0",
     "prettier": "^3.6.2",
-    "vite": "npm:rolldown-vite@7.1.9",
+    "vite": "npm:rolldown-vite@7.1.12",
     "vite-plugin-vue-devtools": "^8.0.3"
   },
   "packageManager": "yarn@4.10.3"
