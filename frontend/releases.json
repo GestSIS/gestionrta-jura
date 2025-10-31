@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "date": "31.10.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Interface XML v1"
+      ]
+    },
+    {
+      "date": "20.10.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Validation des changements"
+      ]
+    },
+    {
       "date": "10.10.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",
