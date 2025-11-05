@@ -28,5 +28,8 @@ class UpdateUserPassword implements UpdatesUserPasswords
         $user->forceFill([
             'password' => Hash::make($input['password']),
         ])->save();
+
+        // Régénérer la session pour garder l'utilisateur connecté
+        request()->session()->regenerate();
     }
 }
