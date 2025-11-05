@@ -28,8 +28,8 @@ const changerMotDePasse = async () => {
       form.password_confirmation = '';
     })
     .catch((e) => {
-      console.log('Error');
-      useNotification().alert(response?.message || 'Mot de passe mis à jour');
+      console.log('Error', e);
+      useNotification().alert(e?.message || 'Erreur lors du changement de mot de passe');
     });
 };
 </script>
