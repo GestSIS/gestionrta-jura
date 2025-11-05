@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApiTokenController;
 use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\DemandeSapeurController;
 use App\Http\Controllers\FichierController;
@@ -13,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
     Route::get('/user', fn(Request $request) => $request->user());
+
+    Route::resource('tokens', ApiTokenController::class)->only(['index', 'store', 'show', 'destroy']);
 
     Route::resource('demandes', DemandeController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
     Route::resource('demandes.sapeurs', DemandeSapeurController::class)->only(['index', 'store', 'update', 'destroy']);
