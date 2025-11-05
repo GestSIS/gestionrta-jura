@@ -17,7 +17,12 @@ class OrganisationFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'nom' => $this->faker->company(),
+            'type' => $this->faker->randomElement([
+                'Centre de Renfort',
+                'SIS',
+                'SIS Entreprise'
+            ]),
         ];
     }
 }
