@@ -11,7 +11,8 @@ class UpdateSapeurRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->user()?->admin ?? false;
+        // Authorization handled by middleware
+        return true;
     }
 
     /**

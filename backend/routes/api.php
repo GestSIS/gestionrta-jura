@@ -13,21 +13,43 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
+
+    // Routes communes (session ou token)
     Route::get('/user', fn(Request $request) => $request->user());
 
-    Route::resource('tokens', ApiTokenController::class)->only(['index', 'store', 'show', 'destroy']);
+    // Routes réservées aux admins (session admin OU token admin sans organisation)
+    Route::group(['middleware' => ['require.admin']], function () {
+        Route::resource('organisations', OrganisationController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('references', ReferenceController::class)->only(['store']);
+        Route::put('sapeurs/{sapeur}/traite', [SapeurController::class, 'traite'])->name('sapeurs.traite');
 
-    Route::resource('demandes', DemandeController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
-    Route::resource('demandes.sapeurs', DemandeSapeurController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::get('organisations/{organisationId}/latest-demande', [DemandeController::class, 'latest'])->name('demandes.latest');
+        // Fichiers - gestion pour admins
+        Route::resource('fichiers', FichierController::class)->only(['store', 'destroy']);
+        Route::post('fichiers/{fichier}', [FichierController::class, 'update'])->name('fichiers.update');
+    });
 
-    Route::resource('references', ReferenceController::class)->only(['index', 'show', 'store']);
-    Route::get('organisations/{organisationId}/reference', [ReferenceController::class, 'showByOrganisation'])->name('organisation.references.show');
+    // Routes nécessitant une organisation (session user OU token avec organisation:{id})
+    Route::group(['middleware' => ['require.org']], function () {
+        Route::resource('demandes', DemandeController::class)->only(['store', 'update', 'destroy']);
+        Route::resource('demandes.sapeurs', DemandeSapeurController::class)->only(['index', 'store', 'update', 'destroy']);
+    });
 
-    Route::post('fichiers/{fichier}', [FichierController::class, 'update'])->name('fichiers.update');
-    Route::resource('fichiers', FichierController::class)->only(['index', 'show', 'store', 'destroy']);
+    // Routes avec organisation optionnelle (admin sans org OU user avec org)
+    Route::group(['middleware' => ['optional.org']], function () {
+        Route::resource('demandes', DemandeController::class)->only(['index', 'show']);
+        Route::resource('fichiers', FichierController::class)->only(['index', 'show']);
+        Route::resource('references', ReferenceController::class)->only(['index', 'show']);
 
-    Route::resource('organisations', OrganisationController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::put('sapeurs/{sapeur}/traite', [SapeurController::class, 'traite'])->name('sapeurs.traite');
+        Route::get('organisations/{organisationId}/latest-demande', [DemandeController::class, 'latest'])->name('demandes.latest');
+        Route::get('organisations/{organisationId}/reference', [ReferenceController::class, 'showByOrganisation'])->name('organisation.references.show');
+    });
+
+    // Routes de gestion des tokens
+    Route::resource('tokens', ApiTokenController::class)->only(['index', 'show', 'destroy']);
+
+    // Création de tokens avec validation spéciale (session uniquement)
+    Route::post('tokens', [ApiTokenController::class, 'store'])
+        ->middleware(['validate.token'])
+        ->name('tokens.store');
 });

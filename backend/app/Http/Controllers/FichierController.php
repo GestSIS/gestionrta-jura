@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreFichierRequest;
 use App\Http\Requests\UpdateFichierRequest;
 use App\Models\Fichier;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\UnauthorizedException;
 
@@ -14,9 +15,20 @@ class FichierController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return ["data" => Fichier::all()];
+        // L'organisation_id est injectée par le middleware RequireOrganisation
+        $organisationId = $request->input('_resolved_organisation_id');
+
+        if ($organisationId === null) {
+            return ["data" => Fichier::all()];
+        } else {
+            return [
+                "data" => Fichier::where('organisation_id', $organisationId)
+                    ->orWhereNull('organisation_id')
+                    ->get()
+            ];
+        }
     }
 
     /**
@@ -26,8 +38,15 @@ class FichierController extends Controller
     {
         $validated = $request->validated();
 
-        $organisationId = $validated['organisation_id'] ?? 'sans_organisation';
-        $folder = 'fichiers/' . $organisationId;
+        // L'organisation_id peut venir du middleware (_resolved_organisation_id) ou des données validées
+        $organisationId = $validated['organisation_id'] ?? null;
+
+        // Convertir chaîne vide en null
+        if ($organisationId === '') {
+            $organisationId = null;
+        }
+
+        $folder = 'fichiers/' . ($organisationId ?? 'sans_organisation');
 
         $file = $request->file('fichier');
         $originalName = $file->getClientOriginalName();
@@ -40,7 +59,7 @@ class FichierController extends Controller
         $fichier = Fichier::create([
             'nom' => $originalName, // nom original conservé
             'uri' => $path,         // uri unique
-            'organisation_id' => $validated['organisation_id'] === '' ? null : $validated['organisation_id'],
+            'organisation_id' => $organisationId,
             'type' => '',
         ]);
 
@@ -67,17 +86,28 @@ class FichierController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Fichier $fichier)
+    public function show(\Illuminate\Http\Request $request, Fichier $fichier)
     {
-        $user = auth()->user();
-        if (
-            !$user->admin &&
-            $fichier->organisation_id !== null &&
-            $fichier->organisation_id !== $user->organisation_id
-        ) {
-            dd($fichier->organisation_id);
-            throw new UnauthorizedException();
+        $user = $request->user();
+
+        // L'organisation_id résolu par le middleware OptionalOrganisation
+        $organisationId = $request->input('_resolved_organisation_id');
+
+        // Si le fichier est lié à une organisation, vérifier l'accès
+        if ($fichier->organisation_id !== null) {
+            // Admin : accès si pas d'organisation spécifiée OU organisation correspondante
+            if ($user->admin) {
+                if ($organisationId !== null && $organisationId !== $fichier->organisation_id) {
+                    throw new UnauthorizedException('Accès refusé à ce fichier.');
+                }
+            }
+            // User normal : vérifier que l'organisation correspond
+            elseif ($fichier->organisation_id !== $user->organisation_id) {
+                throw new UnauthorizedException('Accès refusé à ce fichier.');
+            }
         }
+
+        // Fichier sans organisation : accessible par tous les authentifiés
 
         if (!Storage::exists($fichier->uri)) {
             return response()->json(['message' => 'Fichier introuvable sur le serveur.'], 404);

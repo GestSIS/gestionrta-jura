@@ -11,8 +11,8 @@ class StoreApiTokenRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        // TODO: Décider si les users peuvent créer un token
-        return auth()->user()?->admin ?? false;
+        // Authorization handled by middleware
+        return true;
     }
 
     /**
@@ -24,8 +24,7 @@ class StoreApiTokenRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'abilities' => 'nullable|array',
-            'abilities.*' => 'string',
+            'organisation_id' => 'nullable|integer|exists:organisations,id',
         ];
     }
 }

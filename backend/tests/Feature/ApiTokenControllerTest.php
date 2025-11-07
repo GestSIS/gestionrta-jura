@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Organisation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -22,7 +23,7 @@ class ApiTokenControllerTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'data' => [
-                    '*' => ['id', 'name', 'abilities', 'last_used_at', 'created_at', 'updated_at']
+                    '*' => ['id', 'name', 'last_used_at', 'created_at', 'updated_at']
                 ]
             ])
             ->assertJsonFragment(['name' => 'test-token']);
@@ -32,6 +33,9 @@ class ApiTokenControllerTest extends TestCase
     public function test_user_can_create_a_token()
     {
         $user = User::factory()->create();
+        $organisation = Organisation::factory()->create();
+        $user->organisation_id = $organisation->id;
+        $user->save();
 
         $this->actingAs($user);
         $response = $this->postJson(route('tokens.store'), [
@@ -40,7 +44,7 @@ class ApiTokenControllerTest extends TestCase
 
         $response->assertStatus(200)
             ->assertJsonStructure([
-                'data' => ['token', 'id', 'name', 'abilities', 'created_at']
+                'data' => ['token', 'id', 'name', 'created_at']
             ])
             ->assertJsonFragment(['name' => 'my-api-token']);
 
@@ -51,20 +55,23 @@ class ApiTokenControllerTest extends TestCase
     }
 
     /** @test */
-    public function test_user_can_create_token_with_specific_abilities()
+    public function test_user_can_create_token_with_organisation()
     {
         $user = User::factory()->create();
+        $organisation = Organisation::factory()->create();
+        $user->organisation_id = $organisation->id;
+        $user->save();
 
         $this->actingAs($user);
         $response = $this->postJson(route('tokens.store'), [
-            'name' => 'limited-token',
-            'abilities' => ['read', 'write'],
+            'name' => 'org-token',
+            'organisation_id' => $organisation->id,
         ]);
 
         $response->assertStatus(200)
             ->assertJsonFragment([
-                'name' => 'limited-token',
-                'abilities' => ['read', 'write']
+                'name' => 'org-token',
+                'organisation_id' => $organisation->id
             ]);
     }
 
@@ -72,6 +79,9 @@ class ApiTokenControllerTest extends TestCase
     public function test_token_creation_requires_name()
     {
         $user = User::factory()->create();
+        $organisation = Organisation::factory()->create();
+        $user->organisation_id = $organisation->id;
+        $user->save();
 
         $this->actingAs($user);
         $response = $this->postJson(route('tokens.store'), []);
@@ -91,7 +101,7 @@ class ApiTokenControllerTest extends TestCase
 
         $response->assertStatus(200)
             ->assertJsonStructure([
-                'data' => ['id', 'name', 'abilities', 'last_used_at', 'created_at', 'updated_at']
+                'data' => ['id', 'name', 'last_used_at', 'created_at', 'updated_at']
             ])
             ->assertJsonFragment(['name' => 'view-token']);
     }
@@ -146,6 +156,9 @@ class ApiTokenControllerTest extends TestCase
     public function test_created_token_is_returned_only_once()
     {
         $user = User::factory()->create();
+        $organisation = Organisation::factory()->create();
+        $user->organisation_id = $organisation->id;
+        $user->save();
 
         $this->actingAs($user);
         $response = $this->postJson(route('tokens.store'), [
@@ -161,4 +174,115 @@ class ApiTokenControllerTest extends TestCase
         $viewResponse->assertStatus(200)
             ->assertJsonMissing(['token' => $token]);
     }
+
+    /** @test */
+    public function test_token_without_organisation_has_null_organisation_id()
+    {
+        // Admin peut créer un token sans organisation
+        $user = User::factory()->create(['admin' => true, 'organisation_id' => null]);
+
+        $this->actingAs($user);
+        $response = $this->postJson(route('tokens.store'), [
+            'name' => 'no-org-token',
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonFragment([
+                'name' => 'no-org-token',
+                'organisation_id' => null
+            ]);
+    }
+
+    /** @test */
+    public function test_token_with_organisation_has_correct_abilities()
+    {
+        $organisation = Organisation::factory()->create();
+        // User avec organisation - on spécifie explicitement l'organisation dans la requête
+        $user = User::factory()->create(['organisation_id' => $organisation->id]);
+
+        $this->actingAs($user);
+        $response = $this->postJson(route('tokens.store'), [
+            'name' => 'org-token',
+            'organisation_id' => $organisation->id, // Spécifié explicitement
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonFragment(['organisation_id' => $organisation->id]);
+
+        // Vérifier que le token a l'ability 'organisation:{id}'
+        $tokenId = $response->json('data.id');
+        $token = \Laravel\Sanctum\PersonalAccessToken::find($tokenId);
+        $this->assertContains("organisation:{$organisation->id}", $token->abilities);
+    }
+
+    /** @test */
+    public function test_token_with_invalid_organisation_fails()
+    {
+        // Admin peut essayer de spécifier une organisation invalide
+        $user = User::factory()->create(['admin' => true]);
+
+        $this->actingAs($user);
+        $response = $this->postJson(route('tokens.store'), [
+            'name' => 'invalid-org-token',
+            'organisation_id' => 99999, // ID qui n'existe pas
+        ]);
+
+        $response->assertStatus(422)
+            ->assertJsonValidationErrors('organisation_id');
+    }
+
+    /** @test */
+    public function test_admin_can_create_token_with_any_organisation()
+    {
+        $admin = User::factory()->create(['admin' => true, 'organisation_id' => null]);
+        $organisation1 = Organisation::factory()->create();
+        $organisation2 = Organisation::factory()->create();
+
+        $this->actingAs($admin);
+
+        // Admin peut créer un token pour l'organisation 1
+        $response1 = $this->postJson(route('tokens.store'), [
+            'name' => 'admin-token-org1',
+            'organisation_id' => $organisation1->id,
+        ]);
+        $response1->assertStatus(200)
+            ->assertJsonFragment(['organisation_id' => $organisation1->id]);
+
+        // Admin peut créer un token pour l'organisation 2
+        $response2 = $this->postJson(route('tokens.store'), [
+            'name' => 'admin-token-org2',
+            'organisation_id' => $organisation2->id,
+        ]);
+        $response2->assertStatus(200)
+            ->assertJsonFragment(['organisation_id' => $organisation2->id]);
+
+        // Admin peut créer un token sans organisation
+        $response3 = $this->postJson(route('tokens.store'), [
+            'name' => 'admin-token-no-org',
+        ]);
+        $response3->assertStatus(200)
+            ->assertJsonFragment(['organisation_id' => null]);
+    }
+
+    /** @test */
+    public function test_user_with_organisation_can_create_token()
+    {
+        $organisation = Organisation::factory()->create();
+        $user = User::factory()->create(['organisation_id' => $organisation->id]);
+
+        $this->actingAs($user);
+        $response = $this->postJson(route('tokens.store'), [
+            'name' => 'user-org-token',
+            'organisation_id' => $organisation->id,
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonFragment(['organisation_id' => $organisation->id]);
+
+        // Vérifier que le token a l'ability organisation
+        $tokenId = $response->json('data.id');
+        $token = \Laravel\Sanctum\PersonalAccessToken::find($tokenId);
+        $this->assertContains("organisation:{$organisation->id}", $token->abilities);
+    }
 }
+

@@ -24,10 +24,14 @@ class DemandeSapeurController extends Controller
      */
     public function store(StoreDemandeSapeurRequest $request, Demande $demande)
     {
-        if (!auth()->user()->admin && auth()->user()->organisation_id !== $demande->organisation_id) {
+        // Vérifier que la demande appartient à l'organisation
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId !== $demande->organisation_id) {
             throw new UnauthorizedException();
         }
-        if ($demande->statut !== DemandeStatut::Edition->value && !auth()->user()->admin) {
+        
+        // Seules les demandes en édition peuvent être modifiées
+        if ($demande->statut !== DemandeStatut::Edition->value) {
             throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
         }
         $sapeur = $demande->sapeurs()->create($request->validated());
@@ -44,10 +48,14 @@ class DemandeSapeurController extends Controller
      */
     public function update(UpdateDemandeSapeurRequest $request, Demande $demande, Sapeur $sapeur)
     {
-        if (!auth()->user()->admin && auth()->user()->organisation_id !== $demande->organisation_id) {
+        // Vérifier que la demande appartient à l'organisation
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId !== $demande->organisation_id) {
             throw new UnauthorizedException();
         }
-        if ($demande->statut !== DemandeStatut::Edition->value && !auth()->user()->admin) {
+        
+        // Seules les demandes en édition peuvent être modifiées
+        if ($demande->statut !== DemandeStatut::Edition->value) {
             throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
         }
         $sapeur->update($request->validated());
@@ -64,9 +72,11 @@ class DemandeSapeurController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Demande $demande, Sapeur $sapeur)
+    public function destroy(\Illuminate\Http\Request $request, Demande $demande, Sapeur $sapeur)
     {
-        if (!auth()->user()->admin && auth()->user()->organisation_id !== $demande->organisation_id) {
+        // Vérifier que la demande appartient à l'organisation
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId !== $demande->organisation_id) {
             throw new UnauthorizedException();
         }
         $sapeur->delete();

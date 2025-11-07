@@ -11,7 +11,8 @@ class StoreDemandeRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return auth()->user()->organisation_id !== null;
+        // Authorization handled by middleware
+        return true;
     }
 
     /**

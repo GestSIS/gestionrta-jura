@@ -21,13 +21,23 @@ class DemandeController extends Controller
      */
     public function index(Request $request)
     {
-        $user = auth()->user();
-        if ($user->organisation_id !== null) {
-            $demandeRequest = Demande::where('organisation_id', '=', $user->organisation_id)
-                ->whereNot('statut', '=', DemandeStatut::Reference->value);
+        // L'organisation_id est injectée par le middleware OptionalOrganisation
+        $organisationId = $request->input('_resolved_organisation_id');
+
+        $demandeRequest = Demande::query();
+
+        // Si organisation_id est null (admin sans org), retourner toutes les demandes soumises/traitées
+        if ($organisationId !== null) {
+            $demandeRequest->where('organisation_id', '=', $organisationId);
         } else {
-            $demandeRequest = Demande::whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Traite]);
+            // Admin sans organisation : voir uniquement les demandes soumises/traitées
+            $demandeRequest->whereIn('statut', [
+                DemandeStatut::Soumise->value,
+                DemandeStatut::Traite->value
+            ]);
         }
+
+        $demandeRequest->whereNot('statut', '=', DemandeStatut::Reference->value);
 
         if ($request->has('limit')) {
             $limit = $request->input('limit');
@@ -50,10 +60,11 @@ class DemandeController extends Controller
      */
     public function store(StoreDemandeRequest $request)
     {
-        $user = auth()->user();
-        $organisationId = $user->organisation_id;
+        // L'organisation_id est injectée par le middleware RequireOrganisation
+        $organisationId = $request->input('_resolved_organisation_id');
+
         if ($organisationId === null) {
-            throw new UnauthorizedException("Vous n'êtes pas authorisé à créer un demande");
+            throw new UnauthorizedException("Vous n'êtes pas authorisé à créer une demande");
         }
 
         $existingEditingDemande = Demande::where('organisation_id', '=', $organisationId)->where('statut', '=', DemandeStatut::Edition)->first();
@@ -105,12 +116,14 @@ class DemandeController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Demande $demande)
+    public function show(Request $request, Demande $demande)
     {
-        $user = auth()->user();
-        if (!$user->admin && $demande->organisation_id !== $user->organisation_id) {
+        // Vérifier que la demande appartient à l'organisation (si pas admin)
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId && $demande->organisation_id !== $organisationId) {
             throw new UnauthorizedException();
         }
+
         $demande = $demande->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])->find($demande->id);
         return ["data" => $demande];
     }
@@ -118,10 +131,11 @@ class DemandeController extends Controller
     /**
      * Display the latest submitted specified resource.
      */
-    public function latest(int $organisationId)
+    public function latest(Request $request, int $organisationId)
     {
-        $user = auth()->user();
-        if (!$user->admin && $organisationId !== $user->organisation_id) {
+        // Vérifier que l'organisation demandée correspond à celle du token/user
+        $resolvedOrganisationId = $request->input('_resolved_organisation_id');
+        if ($resolvedOrganisationId && $organisationId !== $resolvedOrganisationId) {
             throw new UnauthorizedException();
         }
 
@@ -139,13 +153,14 @@ class DemandeController extends Controller
      */
     public function update(UpdateDemandeRequest $request, Demande $demande)
     {
-        $user = auth()->user();
-        $organisationId = $user->organisation_id;
+        // L'organisation_id est injectée par le middleware RequireOrganisation
+        $organisationId = $request->input('_resolved_organisation_id');
+
         if ($organisationId !== $demande->organisation_id) {
             throw new UnauthorizedException("Vous n'êtes pas authorisé à modifier cette demande");
         }
 
-        if ($demande->statut !== DemandeStatut::Edition->value && !auth()->user()->admin) {
+        if ($demande->statut !== DemandeStatut::Edition->value) {
             throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
         }
 
@@ -166,15 +181,13 @@ class DemandeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Demande $demande)
+    public function destroy(Request $request, Demande $demande)
     {
-        $user = auth()->user();
-        if (
-            !($user->admin || (
-                $user->organisation_id === $demande->organisation_id
-                && $demande->statut === DemandeStatut::Edition->value
-            ))
-        ) {
+        // L'organisation_id est injectée par le middleware RequireOrganisation
+        $organisationId = $request->input('_resolved_organisation_id');
+
+        // Seules les demandes en édition de son organisation peuvent être supprimées
+        if ($organisationId !== $demande->organisation_id || $demande->statut !== DemandeStatut::Edition->value) {
             throw new UnauthorizedException("Vous n'êtes pas autorisé à supprimer cette demande");
         }
 

@@ -21,27 +21,15 @@ class ReferenceController extends Controller
      */
     public function index(Request $request)
     {
-        $user = auth()->user();
-        if ($user->organisation_id !== null) {
-            $demandeRequest = Demande::where('organisation_id', '=', $user->organisation_id)
-                ->where('statut', '=', DemandeStatut::Reference);
-        } else {
-            $demandeRequest = Demande::whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Reference]);
-        }
+        // L'organisation_id est injectée par le middleware RequireOrganisation
+        // FIXME: optionnal organisationId
+        $organisationId = $request->input('_resolved_organisation_id');
 
-        if ($request->has('limit')) {
-            $limit = $request->input('limit');
-            $demandeRequest = $demandeRequest->limit($limit);
-        }
-        if ($request->has('before')) {
-            $before = $request->input('before');
-            $demandeRequest = $demandeRequest->where('created_at', '<', $before);
-        }
+        $demandeRequest = Demande::where('organisation_id', '=', $organisationId)
+            ->where('statut', '=', DemandeStatut::Reference);
 
         return [
-            "data" => $demandeRequest
-                ->orderByDesc('created_at')
-                ->get()
+            "data" => $demandeRequest->get()
         ];
     }
 
@@ -50,11 +38,8 @@ class ReferenceController extends Controller
      */
     public function store(StoreReferenceRequest $request)
     {
-        $user = auth()->user();
-        $organisationId = $user->organisation_id;
-        if ($organisationId !== null) {
-            throw new UnauthorizedException("Vous n'êtes pas authorisé à uploadé des références");
-        }
+        // Cette route doit être accessible uniquement aux admins (middleware require.admin)
+        // Pas besoin de vérifier _resolved_organisation_id car les admins n'en ont pas
 
         $file = $request->file('file');
 
@@ -153,10 +138,11 @@ class ReferenceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Demande $demande)
+    public function show(Request $request, Demande $demande)
     {
-        $user = auth()->user();
-        if (!$user->admin && $demande->organisation_id !== $user->organisation_id) {
+        // Vérifier que la demande appartient à l'organisation (si pas admin)
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId && $demande->organisation_id !== $organisationId) {
             throw new UnauthorizedException();
         }
         $demande = $demande->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
@@ -168,10 +154,11 @@ class ReferenceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function showByOrganisation(int $organisationId)
+    public function showByOrganisation(Request $request, int $organisationId)
     {
-        $user = auth()->user();
-        if (!$user->admin && $organisationId !== $user->organisation_id) {
+        // Vérifier que l'organisation demandée correspond à celle du token/user (si pas admin)
+        $resolvedOrganisationId = $request->input('_resolved_organisation_id');
+        if ($resolvedOrganisationId && $organisationId !== $resolvedOrganisationId) {
             throw new UnauthorizedException();
         }
         $demande = Demande::with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])

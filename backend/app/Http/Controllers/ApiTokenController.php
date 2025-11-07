@@ -19,7 +19,6 @@ class ApiTokenController extends Controller
                 return [
                     'id' => $token->id,
                     'name' => $token->name,
-                    'abilities' => $token->abilities,
                     'last_used_at' => $token->last_used_at,
                     'created_at' => $token->created_at,
                     'updated_at' => $token->updated_at,
@@ -34,7 +33,15 @@ class ApiTokenController extends Controller
     public function store(StoreApiTokenRequest $request)
     {
         $user = $request->user();
-        $abilities = $request->input('abilities', ['*']);
+
+        // Récupérer l'organisation_id depuis la requête (peut être mergé par le middleware)
+        $organisationId = $request->input('organisation_id');
+
+        // Définir les abilities automatiquement en fonction de l'organisation
+        $abilities = ['*'];
+        if ($organisationId !== null && $organisationId !== '') {
+            $abilities[] = "organisation:{$organisationId}";
+        }
 
         $token = $user->createToken($request->name, $abilities);
 
@@ -43,7 +50,7 @@ class ApiTokenController extends Controller
                 'token' => $token->plainTextToken,
                 'id' => $token->accessToken->id,
                 'name' => $token->accessToken->name,
-                'abilities' => $token->accessToken->abilities,
+                'organisation_id' => $organisationId !== '' ? $organisationId : null,
                 'created_at' => $token->accessToken->created_at,
             ]
         ];
@@ -61,7 +68,6 @@ class ApiTokenController extends Controller
             'data' => [
                 'id' => $tokenModel->id,
                 'name' => $tokenModel->name,
-                'abilities' => $tokenModel->abilities,
                 'last_used_at' => $tokenModel->last_used_at,
                 'created_at' => $tokenModel->created_at,
                 'updated_at' => $tokenModel->updated_at,

@@ -27,6 +27,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->statefulApi();
 
+        // Enregistrer les middlewares personnalisés
+        $middleware->alias([
+            'require.admin' => \App\Http\Middleware\RequireAdmin::class,
+            'require.org' => \App\Http\Middleware\RequireOrganisation::class,
+            'optional.org' => \App\Http\Middleware\OptionalOrganisation::class,
+            'validate.token' => \App\Http\Middleware\ValidateTokenCreation::class,
+        ]);
+
         // Exclure la route XML de la protection CSRF (API externe avec auth basique)
         $middleware->validateCsrfTokens(except: [
             'gestionRtaJura/interfaceXML/*',
