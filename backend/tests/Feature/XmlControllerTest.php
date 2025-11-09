@@ -98,7 +98,7 @@ XML;
         ]);
 
         $response->assertStatus(200);
-        $response->assertJson(['message' => '[TRS]OK']);
+        $response->assertJson(['message' => '[CNX]OK \n [TRS]OK']);
 
         $this->assertDatabaseHas('demandes', [
             'organisation_id' => $this->organisation->id,
@@ -226,7 +226,7 @@ XML;
         ]);
 
         $response->assertStatus(200);
-        $response->assertJson(['message' => '[TRS]OK']);
+        $response->assertJson(['message' => '[CNX]OK \n [TRS]OK']);
 
         // Récupérer la nouvelle demande créée
         $nouvelleDemande = Demande::where('organisation_id', $this->organisation->id)

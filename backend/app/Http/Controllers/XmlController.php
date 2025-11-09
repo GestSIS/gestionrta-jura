@@ -225,7 +225,7 @@ class XmlController extends Controller
         }
 
         return response()->json([
-            'message' => '[TRS]OK',
+            'message' => '[CNX]OK \n [TRS]OK',
             'data' => $data
         ]);
     }
