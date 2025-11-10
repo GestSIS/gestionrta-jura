@@ -196,14 +196,7 @@ class XmlController extends Controller
                     $sapeur = $demande->sapeurs()
                         ->where('nom', '=', $sapeurData['nom'])
                         ->where('prenom', '=', $sapeurData['prenom'])
-                        ->where('date_naissance', '=', $sapeurData['date_naissance'])
                         ->first();
-                    if ($sapeur === null) {
-                        $sapeur = $demande->sapeurs()
-                            ->where('nom', '=', $sapeurData['nom'])
-                            ->where('prenom', '=', $sapeurData['prenom'])
-                            ->first();
-                    }
                     if ($sapeur === null) {
                         $sapeur = $demande->sapeurs()
                             ->where('prenom', '=', $sapeurData['prenom'])
