@@ -99,6 +99,8 @@ class ReferenceController extends Controller
 
         Sapeur::where('traite', '=', true)->update(['traite' => false]);
 
+        // TODO: Mapper UUID avec organisation
+
         foreach ($sisGrouped as $sis => $sapeurs) {
             $sis = strtolower(explode(",", $sis)[0]);
             try {
