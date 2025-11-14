@@ -9,4 +9,9 @@ class Organisation extends Model
 {
     use HasFactory;
     protected $fillable = ['nom', 'type'];
+
+    public function demandes()
+    {
+        return $this->hasMany(Demande::class);
+    }
 }

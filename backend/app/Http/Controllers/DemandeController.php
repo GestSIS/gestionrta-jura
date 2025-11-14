@@ -129,26 +129,6 @@ class DemandeController extends Controller
     }
 
     /**
-     * Display the latest submitted specified resource.
-     */
-    public function latest(Request $request, int $organisationId)
-    {
-        // Vérifier que l'organisation demandée correspond à celle du token/user
-        $resolvedOrganisationId = $request->input('_resolved_organisation_id');
-        if ($resolvedOrganisationId && $organisationId !== $resolvedOrganisationId) {
-            throw new UnauthorizedException();
-        }
-
-        $demande = Demande::with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
-            ->where('organisation_id', '=', $organisationId)
-            ->whereIn('statut', [DemandeStatut::Soumise, DemandeStatut::Traite])
-            ->orderBy('created_at', 'desc')
-            ->first();
-
-        return ["data" => $demande];
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(UpdateDemandeRequest $request, Demande $demande)

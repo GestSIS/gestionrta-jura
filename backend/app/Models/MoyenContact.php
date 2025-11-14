@@ -10,7 +10,10 @@ class MoyenContact extends Model
     use HasFactory;
 
     protected $fillable = ['tri', 'numero', 'type'];
-    protected $cast = [
-        'tri' => 'integer'
-    ];
+    protected $cast = ['tri' => 'integer'];
+
+    public function sapeur()
+    {
+        return $this->belongsTo(Sapeur::class);
+    }
 }

@@ -25,8 +25,10 @@ class ReferenceController extends Controller
         // FIXME: optionnal organisationId
         $organisationId = $request->input('_resolved_organisation_id');
 
-        $demandeRequest = Demande::where('organisation_id', '=', $organisationId)
-            ->where('statut', '=', DemandeStatut::Reference);
+        $demandeRequest = Demande::where('statut', '=', DemandeStatut::Reference);
+        if ($organisationId !== null) {
+            $demandeRequest = $demandeRequest->where('organisation_id', '=', $organisationId);
+        }
 
         return [
             "data" => $demandeRequest->get()

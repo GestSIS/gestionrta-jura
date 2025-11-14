@@ -1,0 +1,173 @@
+<script setup>
+import { computed, ref, watchEffect } from 'vue';
+import OrganisationService from '../api/OrganisationService';
+import DemandeService from '../api/DemandeService';
+import DemandeComparator from '../components/DemandeComparator.vue';
+
+const { organisationId } = defineProps({
+  organisationId: {
+    type: String,
+    required: true,
+  },
+});
+
+const tab = ref('modifications');
+const afficherAll = ref(false);
+
+const loading = ref(true);
+const reference = ref(null);
+const demande = ref(null);
+const demandes = ref([]);
+const organisation = ref(null);
+
+const validateSapeur = async (sapeur) => {
+  const sap = (await DemandeService.validateSapeur(sapeur.id, true))?.data?.data;
+  demande.value.sapeurs = demande.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
+  reference.value.sapeurs = reference.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
+};
+
+watchEffect(async () => {
+  loading.value = true;
+  organisation.value = (await OrganisationService.getOrganisation(organisationId))?.data?.data;
+  reference.value = (await OrganisationService.getReference(organisationId))?.data?.data;
+  demande.value = (await OrganisationService.getLatestDemande(organisationId))?.data?.data;
+  demandes.value = (await OrganisationService.getDemandes(organisationId))?.data?.data;
+  loading.value = false;
+});
+
+const computedDemandes = computed(() => {
+  return demandes.value.map((d) => ({
+    ...d,
+    statut_desc: { 1: 'A traiter', 2: 'Traitée' }[d.statut],
+  }));
+});
+const fields = [
+  { title: 'Date', key: 'soumise', type: 'datetime' },
+  { title: 'Statut', key: 'statut_desc' },
+  // { title: 'Actions', slot: 'actions' },
+];
+</script>
+
+<template>
+  <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        :class="{ active: tab === 'modifications' }"
+        id="modifications-tab"
+        type="button"
+        role="tab"
+        aria-controls="modifications"
+        aria-selected="true"
+        @click="tab = 'modifications'"
+      >
+        Modifications
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        :class="{ active: tab === 'historique' }"
+        id="historique-tab"
+        type="button"
+        role="tab"
+        aria-controls="historique"
+        aria-selected="false"
+        @click="tab = 'historique'"
+      >
+        Historique des demandes
+      </button>
+    </li>
+  </ul>
+  <div class="tab-content" id="myTabContent">
+    <div
+      class="tab-pane fade show"
+      :class="{ 'show active': tab === 'modifications' }"
+      id="home"
+      role="tabpanel"
+      aria-labelledby="home-tab"
+    >
+      <base-card>
+        <template #header>
+          <h5>{{ organisation?.nom }}</h5>
+          <span v-if="latestDemande"
+            >Demande soumise le:
+            <em>{{ new Date(demande.soumise).toLocaleString('fr-CH').slice(0, 16) }}</em></span
+          >
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="switchCheckChecked"
+              v-model="afficherAll"
+            />
+            <label class="form-check-label" for="switchCheckChecked"
+              >Afficher les modifications traitées</label
+            >
+          </div>
+        </template>
+        <template #body-table>
+          <div v-if="loading" class="d-flex justify-content-center">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Chargement...</span>
+            </div>
+          </div>
+          <div v-if="!loading && reference === null">Aucune référence pour l'instant</div>
+          <div v-else-if="!loading && demande === null">Aucune demande pour l'instant</div>
+          <demande-comparator
+            v-else-if="!loading"
+            :next="demande"
+            :previous="reference"
+            :minify="afficherAll"
+          >
+            <template #actions="{ rowData }">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary border-0"
+                @click="validateSapeur(rowData)"
+              >
+                <font-awesome-icon :icon="['fas', 'check']" />
+              </button>
+            </template>
+          </demande-comparator>
+        </template>
+      </base-card>
+    </div>
+    <div
+      class="tab-pane fade"
+      :class="{ 'show active': tab === 'historique' }"
+      id="historique"
+      role="tabpanel"
+      aria-labelledby="historique-tab"
+    >
+      <base-card>
+        <template #header>
+          <h5>{{ organisation?.nom }}</h5>
+        </template>
+        <template #body-table>
+          <base-table :fields="fields" :data="computedDemandes" no-data="Aucune demande">
+            <template #actions="{ rowData }">
+              <router-link
+                v-slot="{ navigate }"
+                :to="{ name: 'demande', params: { id: rowData.id } }"
+              >
+                <button class="btn btn-sm btn-outline-primary border-0" @click="navigate">
+                  <font-awesome-icon :icon="['far', rowData.statut === 0 ? 'edit' : 'eye']" />
+                </button>
+              </router-link>
+              <button
+                v-if="isAdmin || rowData.statut === 0"
+                type="button"
+                class="btn btn-sm btn-outline-danger border-0"
+                @click="remove(rowData)"
+              >
+                <font-awesome-icon :icon="['far', 'trash-alt']" />
+              </button>
+            </template>
+          </base-table>
+        </template>
+      </base-card>
+    </div>
+  </div>
+</template>

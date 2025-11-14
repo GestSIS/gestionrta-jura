@@ -9,9 +9,7 @@ class Sapeur extends Model
 {
     use HasFactory;
 
-    protected $casts = [
-        'traite' => 'boolean',
-    ];
+    protected $casts = ['traite' => 'boolean'];
 
     protected $fillable = [
         'demande_id',

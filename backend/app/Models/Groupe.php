@@ -10,4 +10,9 @@ class Groupe extends Model
     use HasFactory;
 
     protected $fillable = ['numero'];
+
+    public function sapeur()
+    {
+        return $this->belongsTo(Sapeur::class);
+    }
 }

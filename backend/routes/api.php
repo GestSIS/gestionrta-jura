@@ -5,6 +5,7 @@ use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\DemandeSapeurController;
 use App\Http\Controllers\FichierController;
 use App\Http\Controllers\OrganisationController;
+use App\Http\Controllers\OrganisationDemandeController;
 use App\Http\Controllers\ReferenceController;
 use App\Http\Controllers\SapeurController;
 use App\Http\Controllers\UserController;
@@ -19,7 +20,7 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
 
     // Routes réservées aux admins (session admin OU token admin sans organisation)
     Route::group(['middleware' => ['require.admin']], function () {
-        Route::resource('organisations', OrganisationController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('organisations', OrganisationController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
         Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('references', ReferenceController::class)->only(['store']);
         Route::put('sapeurs/{sapeur}/traite', [SapeurController::class, 'traite'])->name('sapeurs.traite');
@@ -27,6 +28,9 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         // Fichiers - gestion pour admins
         Route::resource('fichiers', FichierController::class)->only(['store', 'destroy']);
         Route::post('fichiers/{fichier}', [FichierController::class, 'update'])->name('fichiers.update');
+
+        Route::resource('organisations.demandes', OrganisationDemandeController::class)->only(['index']);
+        Route::get('organisations/{organisationId}/latest-demande', [OrganisationDemandeController::class, 'latest'])->name('demandes.latest');
     });
 
     // Routes nécessitant une organisation (session user OU token avec organisation:{id})
@@ -41,7 +45,6 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         Route::resource('fichiers', FichierController::class)->only(['index', 'show']);
         Route::resource('references', ReferenceController::class)->only(['index', 'show']);
 
-        Route::get('organisations/{organisationId}/latest-demande', [DemandeController::class, 'latest'])->name('demandes.latest');
         Route::get('organisations/{organisationId}/reference', [ReferenceController::class, 'showByOrganisation'])->name('organisation.references.show');
     });
 

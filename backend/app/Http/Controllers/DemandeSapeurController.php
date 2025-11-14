@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateDemandeSapeurRequest;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
 use App\Models\Sapeur;
+use Illuminate\Http\Request;
 use Illuminate\Validation\UnauthorizedException;
 
 class DemandeSapeurController extends Controller
@@ -29,7 +30,7 @@ class DemandeSapeurController extends Controller
         if ($organisationId !== $demande->organisation_id) {
             throw new UnauthorizedException();
         }
-        
+
         // Seules les demandes en édition peuvent être modifiées
         if ($demande->statut !== DemandeStatut::Edition->value) {
             throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
@@ -53,7 +54,7 @@ class DemandeSapeurController extends Controller
         if ($organisationId !== $demande->organisation_id) {
             throw new UnauthorizedException();
         }
-        
+
         // Seules les demandes en édition peuvent être modifiées
         if ($demande->statut !== DemandeStatut::Edition->value) {
             throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
@@ -72,7 +73,7 @@ class DemandeSapeurController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(\Illuminate\Http\Request $request, Demande $demande, Sapeur $sapeur)
+    public function destroy(Request $request, Demande $demande, Sapeur $sapeur)
     {
         // Vérifier que la demande appartient à l'organisation
         $organisationId = $request->input('_resolved_organisation_id');
