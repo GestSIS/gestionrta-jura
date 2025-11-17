@@ -169,8 +169,11 @@ class ReferenceController extends Controller
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
-                array_push($bulkGroups, ...$sapeur['groupes']->map(fn($g) => ['numero' => $g, 'sapeur_id' => $sapeur['uuid']])->toArray());
-                array_push($bulkMoyens, ...$sapeur['moyens']->map(fn($m) => [...$m, 'sapeur_id' => $sapeur['uuid']])->toArray());
+
+                // Clé composite demande_id:uuid pour identifier le sapeur de manière unique
+                $compositeKey = $demande->id . ':' . $sapeur['uuid'];
+                array_push($bulkGroups, ...$sapeur['groupes']->map(fn($g) => ['numero' => $g, 'sapeur_key' => $compositeKey])->toArray());
+                array_push($bulkMoyens, ...$sapeur['moyens']->map(fn($m) => [...$m, 'sapeur_key' => $compositeKey])->toArray());
             }
         }
 
@@ -182,24 +185,34 @@ class ReferenceController extends Controller
         $stats['7_insertion_sapeurs'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
         $stats['7_nombre_sapeurs'] = $sapeursCount;
 
+        // Récupération des sapeurs insérés avec demande_id et uuid pour créer le mapping composite
         $insertedSapeurs = Sapeur::whereHas('demande', function ($query) {
             $query->where('statut', '=', DemandeStatut::Reference);
         })
             ->orderBy('id')
-            ->get(['id', 'uuid']);
-        $uuidToIdMap = $insertedSapeurs->pluck('id', 'uuid')->toArray();
+            ->get(['id', 'demande_id', 'uuid']);
 
+        // Création du mapping avec clé composite demande_id:uuid => sapeur_id
+        $compositeToIdMap = [];
+        foreach ($insertedSapeurs as $sapeur) {
+            $compositeKey = $sapeur->demande_id . ':' . $sapeur->uuid;
+            $compositeToIdMap[$compositeKey] = $sapeur->id;
+        }
+
+        // Remplacement des sapeur_key par les vrais sapeur_id
         foreach ($bulkGroups as $index => $groupe) {
-            $bulkGroups[$index]['sapeur_id'] = $uuidToIdMap[$groupe['sapeur_id']];
+            $bulkGroups[$index]['sapeur_id'] = $compositeToIdMap[$groupe['sapeur_key']];
+            unset($bulkGroups[$index]['sapeur_key']);
         }
         foreach ($bulkMoyens as $index => $moyen) {
-            $bulkMoyens[$index]['sapeur_id'] = $uuidToIdMap[$moyen['sapeur_id']];
+            $bulkMoyens[$index]['sapeur_id'] = $compositeToIdMap[$moyen['sapeur_key']];
+            unset($bulkMoyens[$index]['sapeur_key']);
         }
 
         // Étape 8: Insertion bulk des groupes
         $start = microtime(true);
         if (!empty($bulkGroups)) {
-            \App\Models\Groupe::insert($bulkGroups);
+            Groupe::insert($bulkGroups);
         }
         $stats['8_insertion_groupes'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
         $stats['8_nombre_groupes'] = count($bulkGroups);
@@ -207,7 +220,7 @@ class ReferenceController extends Controller
         // Étape 9: Insertion bulk des moyens de contact
         $start = microtime(true);
         if (!empty($bulkMoyens)) {
-            \App\Models\MoyenContact::insert($bulkMoyens);
+            MoyenContact::insert($bulkMoyens);
         }
         $stats['9_insertion_moyens'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
         $stats['9_nombre_moyens'] = count($bulkMoyens);
