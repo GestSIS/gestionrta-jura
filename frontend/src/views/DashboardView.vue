@@ -49,9 +49,28 @@ const computedDemandes = computed(() => {
   }));
 });
 
+const computedOrganisations = computed(() => {
+  const orgs = organisations.value.map((o) => {
+    const latestDemande = computedDemandes.value.find((d) => d.organisation_id === o.id);
+    return {
+      ...o,
+      date: latestDemande ? latestDemande.soumise : null,
+      statut_desc: latestDemande ? latestDemande.statut_desc : 'En attente',
+    };
+  });
+
+  orgs.sort((a, b) => {
+    const dateA = a.date ? new Date(a.date) : new Date(0);
+    const dateB = b.date ? new Date(b.date) : new Date(0);
+    return dateB - dateA;
+  });
+
+  return orgs;
+});
+
 const fields = [
-  { title: 'Date', key: 'soumise', type: 'datetime' },
-  { title: 'Organisation', key: 'organisation' },
+  { title: 'Organisation', key: 'nom' },
+  { title: 'Dernière demande', key: 'date', type: 'datetime' },
   { title: 'Statut', key: 'statut_desc' },
   { title: 'Actions', slot: 'actions' },
 ];
@@ -62,15 +81,15 @@ const fields = [
     <div class="col-8">
       <base-card>
         <template #header>
-          <h2>Demandes</h2>
+          <h2>Tableau de bord</h2>
         </template>
         <template #body-table>
-          <base-table :loading="loading" :fields="fields" :data="computedDemandes">
+          <base-table :loading="loading" :fields="fields" :data="computedOrganisations">
             <template #actions="{ rowData }">
               <router-link
                 :to="{
                   name: 'dashboard-organisation',
-                  params: { organisationId: rowData.organisation_id },
+                  params: { organisationId: rowData.id },
                 }"
                 class="btn btn-sm btn-outline-primary"
               >
