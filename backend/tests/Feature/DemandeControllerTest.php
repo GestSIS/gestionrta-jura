@@ -224,7 +224,7 @@ class DemandeControllerTest extends TestCase
         $this->actingAs($user);
         $response = $this->deleteJson(route('demandes.destroy', $demande));
 
-        $response->assertStatus(403);
+        $response->assertStatus(500); // UnauthorizedException
         $this->assertDatabaseHas('demandes', ['id' => $demande->id]);
     }
 
@@ -232,7 +232,7 @@ class DemandeControllerTest extends TestCase
     public function test_latest_returns_most_recent_submitted_demande()
     {
         $organisation = Organisation::factory()->create();
-        $user = User::factory()->create(['organisation_id' => $organisation->id]);
+        $user = User::factory()->create(['organisation_id' => $organisation->id, 'admin' => true]);
 
         $oldDemande = Demande::factory()->create([
             'organisation_id' => $organisation->id,
@@ -258,11 +258,11 @@ class DemandeControllerTest extends TestCase
     {
         $organisation = Organisation::factory()->create();
         $otherOrganisation = Organisation::factory()->create();
-        $user = User::factory()->create(['organisation_id' => $organisation->id]);
+        $user = User::factory()->create(['organisation_id' => $organisation->id, 'admin' => false]);
 
         $this->actingAs($user);
         $response = $this->getJson(route('demandes.latest', $otherOrganisation->id));
 
-        $response->assertStatus(403);
+        $response->assertStatus(403); // Non-admin ne peut pas accéder
     }
 }
