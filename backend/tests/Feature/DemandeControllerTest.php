@@ -224,7 +224,7 @@ class DemandeControllerTest extends TestCase
         $this->actingAs($user);
         $response = $this->deleteJson(route('demandes.destroy', $demande));
 
-        $response->assertStatus(500); // UnauthorizedException returns 500
+        $response->assertStatus(403);
         $this->assertDatabaseHas('demandes', ['id' => $demande->id]);
     }
 
@@ -263,6 +263,6 @@ class DemandeControllerTest extends TestCase
         $this->actingAs($user);
         $response = $this->getJson(route('demandes.latest', $otherOrganisation->id));
 
-        $response->assertStatus(500); // UnauthorizedException returns 500
+        $response->assertStatus(403);
     }
 }
