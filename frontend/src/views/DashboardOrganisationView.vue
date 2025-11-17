@@ -35,6 +35,21 @@ watchEffect(async () => {
   loading.value = false;
 });
 
+const computedDemande = computed(() => ({
+  ...demande.value,
+  sapeurs: demande.value.sapeurs.map((s) => ({
+    ...s,
+    uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`,
+  })),
+}));
+const computedReference = computed(() => ({
+  ...reference.value,
+  sapeurs: reference.value.sapeurs.map((s) => ({
+    ...s,
+    uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`,
+  })),
+}));
+
 const computedDemandes = computed(() => {
   return demandes.value.map((d) => ({
     ...d,
@@ -117,8 +132,8 @@ const fields = [
           <div v-else-if="!loading && demande === null">Aucune demande pour l'instant</div>
           <demande-comparator
             v-else-if="!loading"
-            :next="demande"
-            :previous="reference"
+            :next="computedDemande"
+            :previous="computedReference"
             :minify="afficherAll"
           >
             <template #actions="{ rowData }">
