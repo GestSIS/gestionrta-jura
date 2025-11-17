@@ -127,6 +127,9 @@ class ReferenceController extends Controller
         // Étape 7: Insertion des sapeurs
         $start = microtime(true);
         $sapeursCount = 0;
+        $bulkSapeurs = [];
+        $bulkGroups = [];
+        $bulkMoyens = [];
 
         foreach ($sisGrouped as $sis => $sapeurs) {
             $sis = strtolower(explode(",", $sis)[0]);
@@ -150,11 +153,7 @@ class ReferenceController extends Controller
             // Suppression des anciens sapeurs
             $demande->sapeurs()->delete();
 
-            $bulkSapeurs = [];
-            $bulkGroups = [];
-            $bulkMoyens = [];
             foreach ($sapeurs as $sapeur) {
-                // $sap = $demande->sapeurs()->create($sapeur);
                 $sapeursCount++;
                 array_push($bulkSapeurs, [
                     'demande_id' => $demande->id,
@@ -167,13 +166,18 @@ class ReferenceController extends Controller
                     'localite' => $sapeur['localite'],
                     'date_naissance' => $sapeur['date_naissance'],
                     'traite' => false,
+                    'created_at' => now(),
+                    'updated_at' => now(),
                 ]);
                 array_push($bulkGroups, ...$sapeur['groupes']->map(fn($g) => ['numero' => $g, 'sapeur_id' => $sapeur['uuid']])->toArray());
                 array_push($bulkMoyens, ...$sapeur['moyens']->map(fn($m) => [...$m, 'sapeur_id' => $sapeur['uuid']])->toArray());
             }
         }
 
-        Sapeur::insert($bulkSapeurs);
+        // Insertion bulk de tous les sapeurs
+        if (!empty($bulkSapeurs)) {
+            Sapeur::insert($bulkSapeurs);
+        }
 
         $stats['7_insertion_sapeurs'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
         $stats['7_nombre_sapeurs'] = $sapeursCount;
