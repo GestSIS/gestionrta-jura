@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreReferenceRequest;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
+use App\Models\Groupe;
+use App\Models\MoyenContact;
 use App\Models\Organisation;
 use App\Models\Sapeur;
 use Carbon\Carbon;
@@ -43,21 +45,28 @@ class ReferenceController extends Controller
         // Cette route doit être accessible uniquement aux admins (middleware require.admin)
         // Pas besoin de vérifier _resolved_organisation_id car les admins n'en ont pas
 
-        $file = $request->file('file');
+        $startTotal = microtime(true);
+        $stats = [];
 
-        // Read all lines
+        // Étape 1: Lecture du fichier
+        $start = microtime(true);
+        $file = $request->file('file');
         $lines = file($file->getRealPath());
 
-        // Remove BOM from the first line
         if (!empty($lines)) {
             $lines[0] = preg_replace('/^\xEF\xBB\xBF/', '', $lines[0]);
         }
+        $stats['1_lecture_fichier'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
 
-        // Parse CSV with semicolon delimiter
+        // Étape 2: Parsing CSV
+        $start = microtime(true);
         $csv = array_map(fn($line) => str_getcsv($line, ';'), $lines);
-        $csv = array_filter($csv); // remove empty rows
-        $header = array_map('trim', array_shift($csv)); // First row as header
+        $csv = array_filter($csv);
+        $header = array_map('trim', array_shift($csv));
+        $stats['2_parsing_csv'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
 
+        // Étape 3: Transformation des données
+        $start = microtime(true);
         $data = collect($csv)
             ->filter(fn($row) => count($row) === count($header))
             ->map(fn($row) => tap(array_combine($header, $row), function (&$item) {
@@ -69,8 +78,11 @@ class ReferenceController extends Controller
                 $item['Groupe'] = explode(" ", $item['Groupes'])[0];
             }))
             ->values();
+        $stats['3_transformation_donnees'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
+        $stats['3_nombre_lignes'] = $data->count();
 
-        // Groupe by SIS
+        // Étape 4: Groupement par SIS
+        $start = microtime(true);
         $sisGrouped = collect($data)
             ->groupBy('svcTypes_Description')
             ->map(
@@ -98,12 +110,23 @@ class ReferenceController extends Controller
                     ])
                     ->values()
             );
+        $stats['4_groupement_sis'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
+        $stats['4_nombre_organisations'] = $sisGrouped->count();
 
+        // Étape 5: Chargement des organisations
+        $start = microtime(true);
         $organisations = Organisation::all();
+        $stats['5_chargement_organisations'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
 
-        Sapeur::where('traite', '=', true)->update(['traite' => false]);
+        // Étape 6: Reset du flag traité
+        $start = microtime(true);
+        $resetCount = Sapeur::where('traite', '=', true)->update(['traite' => false]);
+        $stats['6_reset_traite'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
+        $stats['6_sapeurs_reset'] = $resetCount;
 
-        // TODO: Mapper UUID avec organisation
+        // Étape 7: Insertion des sapeurs
+        $start = microtime(true);
+        $sapeursCount = 0;
 
         foreach ($sisGrouped as $sis => $sapeurs) {
             $sis = strtolower(explode(",", $sis)[0]);
@@ -127,17 +150,69 @@ class ReferenceController extends Controller
             // Suppression des anciens sapeurs
             $demande->sapeurs()->delete();
 
+            $bulkSapeurs = [];
+            $bulkGroups = [];
+            $bulkMoyens = [];
             foreach ($sapeurs as $sapeur) {
-                $sap = $demande->sapeurs()->create($sapeur);
-                $sap->groupes()->insert($sapeur['groupes']->map(fn($g) => ['numero' => $g, 'sapeur_id' => $sap->id])->toArray());
-                $sap->moyensContact()->insert($sapeur['moyens']->map(fn($g) => [...$g, 'sapeur_id' => $sap->id])->toArray());
-
-                $sap->with(['moyensContact', 'groupes'])->find($sap->id);
+                // $sap = $demande->sapeurs()->create($sapeur);
+                $sapeursCount++;
+                array_push($bulkSapeurs, [
+                    'demande_id' => $demande->id,
+                    'uuid' => $sapeur['uuid'],
+                    'nom' => $sapeur['nom'],
+                    'prenom' => $sapeur['prenom'],
+                    'email' => $sapeur['email'],
+                    'fonction' => $sapeur['fonction'],
+                    'adresse' => $sapeur['adresse'],
+                    'localite' => $sapeur['localite'],
+                    'date_naissance' => $sapeur['date_naissance'],
+                    'traite' => false,
+                ]);
+                array_push($bulkGroups, ...$sapeur['groupes']->map(fn($g) => ['numero' => $g, 'sapeur_id' => $sapeur['uuid']])->toArray());
+                array_push($bulkMoyens, ...$sapeur['moyens']->map(fn($m) => [...$m, 'sapeur_id' => $sapeur['uuid']])->toArray());
             }
         }
 
+        Sapeur::insert($bulkSapeurs);
+
+        $stats['7_insertion_sapeurs'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
+        $stats['7_nombre_sapeurs'] = $sapeursCount;
+
+        $insertedSapeurs = Sapeur::whereHas('demande', function ($query) {
+            $query->where('statut', '=', DemandeStatut::Reference);
+        })
+            ->orderBy('id')
+            ->get(['id', 'uuid']);
+        $uuidToIdMap = $insertedSapeurs->pluck('id', 'uuid')->toArray();
+
+        foreach ($bulkGroups as $index => $groupe) {
+            $bulkGroups[$index]['sapeur_id'] = $uuidToIdMap[$groupe['sapeur_id']];
+        }
+        foreach ($bulkMoyens as $index => $moyen) {
+            $bulkMoyens[$index]['sapeur_id'] = $uuidToIdMap[$moyen['sapeur_id']];
+        }
+
+        // Étape 8: Insertion bulk des groupes
+        $start = microtime(true);
+        if (!empty($bulkGroups)) {
+            \App\Models\Groupe::insert($bulkGroups);
+        }
+        $stats['8_insertion_groupes'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
+        $stats['8_nombre_groupes'] = count($bulkGroups);
+
+        // Étape 9: Insertion bulk des moyens de contact
+        $start = microtime(true);
+        if (!empty($bulkMoyens)) {
+            \App\Models\MoyenContact::insert($bulkMoyens);
+        }
+        $stats['9_insertion_moyens'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
+        $stats['9_nombre_moyens'] = count($bulkMoyens);
+
+        $stats['TOTAL'] = round((microtime(true) - $startTotal) * 1000, 2) . 'ms';
+
         return response()->json([
-            'message' => 'Référence importée avec succès.'
+            'message' => 'Référence importée avec succès.',
+            'stats' => $stats
         ]);
     }
 
