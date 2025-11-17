@@ -9,7 +9,7 @@ class Fichier extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nom', 'uri', 'organisation_id', 'type'];
+    protected $fillable = ['nom', 'uri', 'organisation_id'];
 
     public function organisation()
     {

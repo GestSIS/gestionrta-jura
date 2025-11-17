@@ -38,7 +38,6 @@ class FichierController extends Controller
     {
         $validated = $request->validated();
 
-        // L'organisation_id peut venir du middleware (_resolved_organisation_id) ou des données validées
         $organisationId = $validated['organisation_id'] ?? null;
 
         // Convertir chaîne vide en null
@@ -60,7 +59,6 @@ class FichierController extends Controller
             'nom' => $originalName, // nom original conservé
             'uri' => $path,         // uri unique
             'organisation_id' => $organisationId,
-            'type' => '',
         ]);
 
         return response()->json([
