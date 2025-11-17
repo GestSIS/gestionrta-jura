@@ -91,7 +91,9 @@ class ReferenceController extends Controller
                                 'tri' => 0,
                                 'numero' => '+' . $m['Moyens'],
                                 'type' => $m['TypeMoyen'] === 'Bureau' ? 'Professionnel' : ($m['TypeMoyen'] === 'Téléphone' ? 'Privé' : 'Mobile')
-                            ]),
+                            ])
+                            ->unique('numero')
+                            ->values(),
                         'email' => $items->filter(fn($i) => $i['TypeMoyen'] === 'Courriel')->first()['Moyens'] ?? '',
                     ])
                     ->values()
