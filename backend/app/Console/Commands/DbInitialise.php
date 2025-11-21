@@ -9,7 +9,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
-class Initialise extends Command
+class DbInitialise extends Command
 {
     /**
      * The name and signature of the console command.

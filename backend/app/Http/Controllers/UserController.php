@@ -23,8 +23,7 @@ class UserController extends Controller
      */
     public function store(StoreUserRequest $request)
     {
-        // FIXME: Remove the following line
-        User::where('email', '=', $request->validated()['email'])->delete();
+        // Remove the following line
         $user = User::create([
             ...$request->validated(),
             'password' => Str::password(),
