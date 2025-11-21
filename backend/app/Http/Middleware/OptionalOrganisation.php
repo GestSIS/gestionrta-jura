@@ -41,7 +41,7 @@ class OptionalOrganisation
         // Si admin avec token API ayant une organisation
         $token = $user->currentAccessToken();
 
-        if ($token && $user->admin) {
+        if ($token && $user->admin && hasProperty($token, 'abilities')) {
             foreach ($token->abilities as $ability) {
                 if (str_starts_with($ability, 'organisation:')) {
                     return (int) str_replace('organisation:', '', $ability);
