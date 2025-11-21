@@ -57,7 +57,7 @@ const remove = (demande) =>
 
 const fields = [
   { title: 'Date', key: 'soumise', type: 'datetime' },
-  ...(isAdmin ? [{ title: 'Organisation', key: 'organisation' }] : []),
+  ...(isAdmin.value ? [{ title: 'Organisation', key: 'organisation' }] : []),
   { title: 'Statut', key: 'statut_desc' },
   { title: 'Actions', key: 'id', slot: 'actions' },
 ];
