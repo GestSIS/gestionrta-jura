@@ -134,7 +134,7 @@ const fields = [
             v-else-if="!loading"
             :next="computedDemande"
             :previous="computedReference"
-            :minify="afficherAll"
+            :minify="!afficherAll"
           >
             <template #actions="{ rowData }">
               <button
