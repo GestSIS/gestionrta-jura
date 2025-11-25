@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class OptionalOrganisation
 {
@@ -41,7 +42,7 @@ class OptionalOrganisation
         // Si admin avec token API ayant une organisation
         $token = $user->currentAccessToken();
 
-        if ($token && $user->admin && property_exists($token, 'abilities')) {
+        if ($token && $user->admin && $token instanceof PersonalAccessToken) {
             foreach ($token->abilities as $ability) {
                 if (str_starts_with($ability, 'organisation:')) {
                     return (int) str_replace('organisation:', '', $ability);
