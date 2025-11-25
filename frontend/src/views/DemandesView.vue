@@ -70,7 +70,7 @@ const fields = [
         <template #header>
           <h2>Demandes</h2>
           <button v-if="!isAdmin" type="button" class="btn btn-outline-primary" @click="create()">
-            Ajouter
+            Nouvelle demande
           </button>
         </template>
         <template #body-table>

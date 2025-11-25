@@ -1,6 +1,6 @@
 input: src
 output: .retype
-url: localhost:9081 # Add your website address here
+url: localhost:9092 # Add your website address here
 branding:
   title: GestionRTA-Jura
   label: Docs
