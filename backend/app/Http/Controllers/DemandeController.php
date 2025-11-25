@@ -74,18 +74,19 @@ class DemandeController extends Controller
 
         $data = $request->validated();
         $soumettre = $data['soumettre'] ?? false;
+
         if (count($data['sapeurs'] ?? []) > 0) {
             $demande = Demande::create([
                 'organisation_id' => $organisationId,
-                'statut' => $soumettre ? DemandeStatut::Edition : DemandeStatut::Soumise,
+                'statut' => $soumettre ? DemandeStatut::Soumise : DemandeStatut::Edition,
                 'soumise' => $soumettre ? Carbon::now() : null,
                 $data['message'] ?? ''
             ]);
             foreach ($data['sapeurs'] as $sapeur) {
-                $sapeur = $demande->sapeurs()->create([...$sapeur, 'traite' => false]);
+                $sap = $demande->sapeurs()->create([...$sapeur, 'traite' => false]);
 
-                $sapeur->groupes()->createMany($sapeur['groupes']);
-                $sapeur->moyensContact()->createMany($sapeur['moyens_contact']);
+                $sap->groupes()->createMany($sapeur['groupes']);
+                $sap->moyensContact()->createMany($sapeur['moyens_contact']);
             }
         } else {
             $demande = Demande::create([

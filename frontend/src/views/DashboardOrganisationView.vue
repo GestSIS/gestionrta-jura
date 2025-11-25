@@ -138,6 +138,7 @@ const fields = [
           >
             <template #actions="{ rowData }">
               <button
+                v-if="!rowData.traite"
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
                 @click="validateSapeur(rowData)"

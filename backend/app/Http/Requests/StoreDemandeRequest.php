@@ -38,7 +38,6 @@ class StoreDemandeRequest extends FormRequest
             'sapeurs.*.groupes.*.id' => 'nullable|integer',
             'sapeurs.*.groupes.*.numero' => 'required|integer',
             'sapeurs.*.moyens_contact' => 'required|array|min:1',
-            'sapeurs.*.moyens_contact.*.id' => 'nullable|integer',
             'sapeurs.*.moyens_contact.*.tri' => 'required|integer',
             'sapeurs.*.moyens_contact.*.type' => 'required|in:Mobile,Privé,Prof',
             'sapeurs.*.moyens_contact.*.numero' => 'required|string|max:20',
