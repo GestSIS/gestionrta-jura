@@ -41,7 +41,7 @@ class OrganisationSeeder extends Seeder
             ['nom' => 'SIS Hôpital Delémont', 'type' => 'SIS Entreprise'],
             ['nom' => 'SIS Hôpital Porrentruy', 'type' => 'SIS Entreprise'],
             ['nom' => 'SIS Louis Lang Porrentruy', 'type' => 'SIS Entreprise'],
-            ['nom' => 'SIS Röthlisberger Glovelier', 'type' => 'SIS Entreprise'],
+            ['nom' => 'SIS Groupe Corbat Glovelier', 'type' => 'SIS Entreprise'],
             ['nom' => 'SIS Von Roll Choindez', 'type' => 'SIS Entreprise'],
             ['nom' => 'SIS Von Roll Delémont', 'type' => 'SIS Entreprise'],
         ]);
