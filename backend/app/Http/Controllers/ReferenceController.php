@@ -109,27 +109,15 @@ class ReferenceController extends Controller
         // Étape 3: Transformation des données
         $start = microtime(true);
         $data = collect($csv)
-            ->filter(fn($row) => count($row) === count($header))
             ->map(
-                function ($row) use ($header) {
-                    if (count($row) !== count($header)) {
-                        dd([
-                            "Ligne CSV ignorée car nombre de colonnes incorrect : " . implode(";", $row),
-                            "header" => $header,
-                            "row" => $row
-                        ]);
-
-                    }
-
-                    return tap(array_combine($header, $row), function (&$item) {
-                        $nom = trim($item['Nom'] ?? '');
-                        $prenom = trim($item['Prénom'] ?? '');
-                        $dateNaissance = (($item['Naissance'] ?? '') !== '' && ($item['Naissance'] ?? '')[2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
-                        $item['date_naissance'] = $dateNaissance !== '' ? Carbon::createFromFormat('d.m.Y', $dateNaissance)->format('Y-m-d') : null;
-                        $item['uuid'] = Str::slug("{$nom}_{$prenom}_{$dateNaissance}", '_');
-                        $item['Groupe'] = explode(" ", $item['Groupes'])[0];
-                    });
-                }
+                fn($row) => tap(array_combine($header, $row), function (&$item) {
+                    $nom = trim($item['Nom'] ?? '');
+                    $prenom = trim($item['Prénom'] ?? '');
+                    $dateNaissance = (($item['Naissance'] ?? '') !== '' && ($item['Naissance'] ?? '')[2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
+                    $item['date_naissance'] = $dateNaissance !== '' ? Carbon::createFromFormat('d.m.Y', $dateNaissance)->format('Y-m-d') : null;
+                    $item['uuid'] = Str::slug("{$nom}_{$prenom}_{$dateNaissance}", '_');
+                    $item['Groupe'] = explode(" ", $item['Groupes'])[0];
+                })
             )
             ->values();
         $stats['3_transformation_donnees'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
