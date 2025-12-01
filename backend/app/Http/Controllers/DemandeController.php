@@ -33,7 +33,8 @@ class DemandeController extends Controller
             // Admin sans organisation : voir uniquement les demandes soumises/traitées
             $demandeRequest->whereIn('statut', [
                 DemandeStatut::Soumise->value,
-                DemandeStatut::Traite->value
+                DemandeStatut::EnCours->value,
+                DemandeStatut::Traitee->value
             ]);
         }
 

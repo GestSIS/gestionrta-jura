@@ -50,7 +50,7 @@ class DemandeControllerTest extends TestCase
         $admin = User::factory()->create(['admin' => true, 'organisation_id' => null]);
 
         $demande1 = Demande::factory()->create(['statut' => DemandeStatut::Soumise->value]);
-        $demande2 = Demande::factory()->create(['statut' => DemandeStatut::Traite->value]);
+        $demande2 = Demande::factory()->create(['statut' => DemandeStatut::Traitee->value]);
         Demande::factory()->create(['statut' => DemandeStatut::Edition->value]); // Should not appear
 
         $this->actingAs($admin);
@@ -242,7 +242,7 @@ class DemandeControllerTest extends TestCase
 
         $latestDemande = Demande::factory()->create([
             'organisation_id' => $organisation->id,
-            'statut' => DemandeStatut::Traite->value,
+            'statut' => DemandeStatut::Traitee->value,
             'created_at' => now()->subDay(),
         ]);
 

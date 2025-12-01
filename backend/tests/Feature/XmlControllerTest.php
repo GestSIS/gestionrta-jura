@@ -143,7 +143,7 @@ XML;
         // Créer une demande traitée avec des sapeurs existants
         $demande = Demande::factory()->create([
             'organisation_id' => $this->organisation->id,
-            'statut' => DemandeStatut::Traite->value,
+            'statut' => DemandeStatut::Traitee->value,
         ]);
 
         $sapeurExistant = $demande->sapeurs()->create([
@@ -443,7 +443,7 @@ XML;
         // Créer une demande traitée avec des sapeurs
         $previousDemande = Demande::factory()->create([
             'organisation_id' => $this->organisation->id,
-            'statut' => DemandeStatut::Traite->value,
+            'statut' => DemandeStatut::Traitee->value,
         ]);
 
         $previousDemande->sapeurs()->create([

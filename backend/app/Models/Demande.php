@@ -12,7 +12,7 @@ enum DemandeStatut: int
     case Edition = 0;
     case Soumise = 1;
     case EnCours = 2;
-    case Traite = 3;
+    case Traitee = 3;
 }
 
 class Demande extends Model

@@ -21,7 +21,8 @@ class OrganisationDemandeController extends Controller
             "data" => $organisation->demandes()
                 ->whereIn('statut', [
                     DemandeStatut::Soumise->value,
-                    DemandeStatut::Traite->value
+                    DemandeStatut::EnCours->value,
+                    DemandeStatut::Traitee->value
                 ])
                 ->orderByDesc('created_at')
                 ->get()
@@ -35,7 +36,11 @@ class OrganisationDemandeController extends Controller
     {
         $demande = Demande::with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
             ->where('organisation_id', '=', $organisationId)
-            ->whereIn('statut', [DemandeStatut::Soumise->value, DemandeStatut::Traite->value])
+            ->whereIn('statut', [
+                DemandeStatut::Soumise->value,
+                DemandeStatut::EnCours->value,
+                DemandeStatut::Traitee->value
+            ])
             ->orderBy('created_at', 'desc')
             ->first();
 
