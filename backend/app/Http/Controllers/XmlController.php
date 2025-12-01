@@ -80,15 +80,15 @@ class XmlController extends Controller
 
         $demande = Demande::create([
             'organisation_id' => auth()->user()->organisation_id,
-            'statut' => DemandeStatut::Soumise,
+            'statut' => DemandeStatut::Soumise->value,
             'soumise' => Carbon::now(),
             'message' => (string) $xml->Info,
         ]);
 
         // Import data from latest demande
         $latestDemande = Demande::where('organisation_id', '=', auth()->user()->organisation_id)
-            ->where('statut', '!=', DemandeStatut::Edition)
-            ->where('statut', '!=', DemandeStatut::Reference)
+            ->where('statut', '!=', DemandeStatut::Edition->value)
+            ->where('statut', '!=', DemandeStatut::Reference->value)
             ->where('id', '!=', $demande->id)
             ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
             ->orderBy('created_at', 'desc')

@@ -16,13 +16,13 @@ const router = useRouter();
 const awn = useNotification();
 
 if (authenticated === true) {
-  router.push({ name: isAdmin() ? 'dashboard' : 'demandes' });
+  router.push({ name: isAdmin.value ? 'dashboard' : 'demandes' });
 }
 
 const submitLogin = async () => {
   try {
     await login(form);
-    router.push({ name: 'about' });
+    router.push({ name: isAdmin.value ? 'dashboard' : 'demandes' });
   } catch (e) {
     awn.alert(e?.message ?? 'Identifiants invalides');
   }

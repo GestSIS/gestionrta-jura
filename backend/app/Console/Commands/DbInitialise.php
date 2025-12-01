@@ -36,14 +36,14 @@ class DbInitialise extends Command
         foreach (Organisation::where('type', '=', 'SIS Entreprise')->get() as $organisation) {
             $demande = Demande::create([
                 'organisation_id' => $organisation->id,
-                'statut' => DemandeStatut::Soumise,
+                'statut' => DemandeStatut::Soumise->value,
                 'soumise' => Carbon::now(),
                 'message' => "Demande initiale",
             ]);
 
             // Import data from latest demande
             $latestDemande = Demande::where('organisation_id', '=', $organisation->id)
-                ->where('statut', '!=', DemandeStatut::Edition)
+                ->where('statut', '!=', DemandeStatut::Edition->value)
                 ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
                 ->orderBy('created_at', 'desc')
                 ->first();

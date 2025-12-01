@@ -27,7 +27,7 @@ class ReferenceController extends Controller
         // FIXME: optionnal organisationId
         $organisationId = $request->input('_resolved_organisation_id');
 
-        $demandeRequest = Demande::where('statut', '=', DemandeStatut::Reference);
+        $demandeRequest = Demande::where('statut', '=', DemandeStatut::Reference->value);
         if ($organisationId !== null) {
             $demandeRequest = $demandeRequest->where('organisation_id', '=', $organisationId);
         }
@@ -72,7 +72,7 @@ class ReferenceController extends Controller
             ->map(fn($row) => tap(array_combine($header, $row), function (&$item) {
                 $nom = trim($item['Nom'] ?? '');
                 $prenom = trim($item['Prénom'] ?? '');
-                $dateNaissance = ($item['Naissance'] != '' && $item['Naissance'][2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
+                $dateNaissance = (($item['Naissance'] ?? '') !== '' && ($item['Naissance'] ?? '')[2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
                 $item['date_naissance'] = $dateNaissance !== '' ? Carbon::createFromFormat('d.m.Y', $dateNaissance)->format('Y-m-d') : null;
                 $item['uuid'] = Str::slug("{$nom}_{$prenom}_{$dateNaissance}", '_');
                 $item['Groupe'] = explode(" ", $item['Groupes'])[0];
@@ -146,8 +146,8 @@ class ReferenceController extends Controller
                 ]);
             }
             $demande = Demande::updateOrCreate(
-                ['organisation_id' => $organisationId, 'statut' => DemandeStatut::Reference],
-                ['soumise' => null, 'message' => '']
+                ['organisation_id' => $organisationId, 'statut' => DemandeStatut::Reference->value],
+                ['soumise' => null, 'message' => '', 'updated_at' => now()]
             );
 
             // Suppression des anciens sapeurs
@@ -187,7 +187,7 @@ class ReferenceController extends Controller
 
         // Récupération des sapeurs insérés avec demande_id et uuid pour créer le mapping composite
         $insertedSapeurs = Sapeur::whereHas('demande', function ($query) {
-            $query->where('statut', '=', DemandeStatut::Reference);
+            $query->where('statut', '=', DemandeStatut::Reference->value);
         })
             ->orderBy('id')
             ->get(['id', 'demande_id', 'uuid']);
@@ -260,7 +260,7 @@ class ReferenceController extends Controller
             throw new UnauthorizedException();
         }
         $demande = Demande::with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
-            ->where('statut', '=', DemandeStatut::Reference)
+            ->where('statut', '=', DemandeStatut::Reference->value)
             ->where('organisation_id', '=', $organisationId)
             ->first();
 

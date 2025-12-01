@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StatutDemandeRequest;
 use App\Http\Requests\StoreDemandeRequest;
 use App\Http\Requests\UpdateDemandeRequest;
 use App\Models\Demande;
@@ -67,7 +68,7 @@ class DemandeController extends Controller
             throw new UnauthorizedException("Vous n'êtes pas authorisé à créer une demande");
         }
 
-        $existingEditingDemande = Demande::where('organisation_id', '=', $organisationId)->where('statut', '=', DemandeStatut::Edition)->first();
+        $existingEditingDemande = Demande::where('organisation_id', '=', $organisationId)->where('statut', '=', DemandeStatut::Edition->value)->first();
         if ($existingEditingDemande !== null) {
             return new JsonResponse(["erreur" => "Une demande en cours d'édition existe déjà"], 400);
         }
@@ -78,7 +79,7 @@ class DemandeController extends Controller
         if (count($data['sapeurs'] ?? []) > 0) {
             $demande = Demande::create([
                 'organisation_id' => $organisationId,
-                'statut' => $soumettre ? DemandeStatut::Soumise : DemandeStatut::Edition,
+                'statut' => $soumettre ? DemandeStatut::Soumise->value : DemandeStatut::Edition->value,
                 'soumise' => $soumettre ? Carbon::now() : null,
                 $data['message'] ?? ''
             ]);
@@ -91,14 +92,14 @@ class DemandeController extends Controller
         } else {
             $demande = Demande::create([
                 'organisation_id' => $organisationId,
-                'statut' => $soumettre ? DemandeStatut::Soumise : DemandeStatut::Edition,
+                'statut' => $soumettre ? DemandeStatut::Soumise->value : DemandeStatut::Edition->value,
                 'soumise' => $soumettre ? Carbon::now() : null,
                 'message' => $data['message'] ?? '',
             ]);
 
             // Import data from latest demande
             $latestDemande = Demande::where('organisation_id', '=', $organisationId)
-                ->where('statut', '!=', DemandeStatut::Edition)
+                ->where('statut', '!=', DemandeStatut::Edition->value)
                 ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
                 ->orderBy('created_at', 'desc')
                 ->first();
@@ -152,10 +153,32 @@ class DemandeController extends Controller
         }
 
         $demande->update([
-            'statut' => $soumettre ? DemandeStatut::Soumise : DemandeStatut::Edition,
+            'statut' => $soumettre ? DemandeStatut::Soumise->value : DemandeStatut::Edition->value,
             'soumise' => $soumettre ? Carbon::now() : null,
             'message' => $data['message'] ?? '',
         ]);
+        return ["data" => $demande];
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function statut(StatutDemandeRequest $request, Demande $demande)
+    {
+        if (
+            $demande->statut === DemandeStatut::Reference->value ||
+            $demande->statut === DemandeStatut::Edition->value
+        ) {
+            throw new UnauthorizedException("Vous n'êtes pas authorisé à modifier le statut de cette demande");
+        }
+
+        $data = $request->validated();
+
+        $demande->update([
+            'statut' => $data['statut'],
+            'updated_at' => Carbon::now(),
+        ]);
+        $demande = $demande->refresh();
         return ["data" => $demande];
     }
 

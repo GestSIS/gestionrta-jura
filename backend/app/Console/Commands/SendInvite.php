@@ -43,7 +43,6 @@ class SendInvite extends Command
             ['name' => 'Lapaire Anthony', 'email' => 'Anthony.Lapaire@valiant.ch', 'organisation_id' => 11, 'admin' => false],
             ['name' => 'Brahier Xavier', 'email' => 'xavier.brahier@bluewin.ch', 'organisation_id' => 12, 'admin' => false],
             ['name' => 'Bailat Christophe', 'email' => 'christophe.bailat@ju.educanet2.ch', 'organisation_id' => 12, 'admin' => false],
-            ['name' => 'Froidevaux Thierry', 'email' => '', 'organisation_id' => 13, 'admin' => false],
             ['name' => 'Willemin Sophie', 'email' => 'sisfmc@outlook.com', 'organisation_id' => 13, 'admin' => false],
             ['name' => 'Ruch Séverine', 'email' => 'fourrier@sis-fm-est.ch', 'organisation_id' => 14, 'admin' => false],
             ['name' => 'Zahnd Olivier', 'email' => 'ozahnd@bluewin.ch', 'organisation_id' => 15, 'admin' => false],

@@ -35,6 +35,7 @@ const uploadReference = async () => {
     ReferenceService.getReferences().then(({ data }) => (references.value = data.data));
     close();
     data.value = response.data.data;
+    awn.success('Le fichier a été chargé avec succès.');
   } catch (err) {
     awn.alert(err.response?.data?.message || 'Le chargement a échoué.');
     error.value = err.response?.data?.message || 'Le chargement a échoué.';
@@ -45,7 +46,7 @@ const computedDemandes = computed(() => {
   return demandes.value.map((d) => ({
     ...d,
     organisation: organisations.value.find((o) => o.id === d.organisation_id)?.nom,
-    statut_desc: { 1: 'A traiter', 2: 'Traitée' }[d.statut],
+    statut_desc: { 1: 'A traiter', 2: 'Traitement en cours', 3: 'Traitée' }[d.statut],
   }));
 });
 
@@ -111,7 +112,7 @@ const fields = [
               Dernière chargement:
               <strong>
                 <span v-if="references.length > 0">
-                  {{ new Date(references[0].created_at).toLocaleString('fr-CH').slice(0, 16) }}
+                  {{ new Date(references[0].updated_at).toLocaleString('fr-CH').slice(0, 16) }}
                 </span>
                 <span v-else>Jamais</span>
               </strong>

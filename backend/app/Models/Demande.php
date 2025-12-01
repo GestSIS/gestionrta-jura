@@ -11,7 +11,8 @@ enum DemandeStatut: int
     case Reference = -1;
     case Edition = 0;
     case Soumise = 1;
-    case Traite = 2;
+    case EnCours = 2;
+    case Traite = 3;
 }
 
 class Demande extends Model
@@ -22,7 +23,8 @@ class Demande extends Model
         'organisation_id',
         'statut',
         'soumise',
-        'message'
+        'message',
+        'updated_at',
     ];
 
     public function organisation()

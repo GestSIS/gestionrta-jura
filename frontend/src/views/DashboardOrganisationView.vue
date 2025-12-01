@@ -16,12 +16,13 @@ const afficherAll = ref(false);
 
 const loading = ref(true);
 const reference = ref(null);
-const demande = ref(null);
+const demande = ref({});
 const demandes = ref([]);
 const organisation = ref(null);
 
 const validateSapeur = async (sapeur) => {
   const sap = (await DemandeService.validateSapeur(sapeur.id, true))?.data?.data;
+  // TODO: changer statut de la demande si le statut est à traiter
   demande.value.sapeurs = demande.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
   reference.value.sapeurs = reference.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
 };
@@ -53,13 +54,32 @@ const computedReference = computed(() => ({
 const computedDemandes = computed(() => {
   return demandes.value.map((d) => ({
     ...d,
-    statut_desc: { 1: 'A traiter', 2: 'Traitée' }[d.statut],
+    statut_desc: { 1: 'A traiter', 2: 'Traitement en cours', 3: 'Traitée' }[d.statut],
   }));
 });
+
+const setStatut = async (event) => {
+  const newStatut = parseInt(event.target.value);
+  if (demande.value.statut === newStatut) return;
+
+  demandes.value
+    .filter((d) => d.statut !== 3 && d.id !== demande.value.id)
+    .forEach(async (d) => {
+      await DemandeService.updateDemandeStatut({ id: d.id, statut: newStatut });
+      d.statut = newStatut;
+    });
+
+  await DemandeService.updateDemandeStatut({ id: demande.value.id, statut: newStatut });
+  demande.value.statut = newStatut;
+  demandes.value = demandes.value.map((d) =>
+    d.id === demande.value.id ? { ...d, statut: newStatut } : d,
+  );
+};
+
 const fields = [
   { title: 'Date', key: 'soumise', type: 'datetime' },
   { title: 'Statut', key: 'statut_desc' },
-  // { title: 'Actions', slot: 'actions' },
+  { title: 'Actions', slot: 'actions' },
 ];
 </script>
 
@@ -121,6 +141,22 @@ const fields = [
               >Afficher les modifications traitées</label
             >
           </div>
+          <div>
+            <div class="input-group">
+              <label for="statut" class="input-group-text">Statut</label>
+              <select
+                name="statut"
+                class="form-select"
+                aria-label="Statut de la demande"
+                :value="demande?.statut"
+                @click="setStatut"
+              >
+                <option :value="1">A traiter</option>
+                <option :value="2">Traitement en cours</option>
+                <option :value="3">Traitée</option>
+              </select>
+            </div>
+          </div>
         </template>
         <template #body-table>
           <div v-if="loading" class="d-flex justify-content-center">
@@ -168,18 +204,14 @@ const fields = [
                 v-slot="{ navigate }"
                 :to="{ name: 'demande', params: { id: rowData.id } }"
               >
-                <button class="btn btn-sm btn-outline-primary border-0" @click="navigate">
+                <button
+                  title="Voir la demande"
+                  class="btn btn-sm btn-outline-primary border-0"
+                  @click="navigate"
+                >
                   <font-awesome-icon :icon="['far', rowData.statut === 0 ? 'edit' : 'eye']" />
                 </button>
               </router-link>
-              <button
-                v-if="isAdmin || rowData.statut === 0"
-                type="button"
-                class="btn btn-sm btn-outline-danger border-0"
-                @click="remove(rowData)"
-              >
-                <font-awesome-icon :icon="['far', 'trash-alt']" />
-              </button>
             </template>
           </base-table>
         </template>

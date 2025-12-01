@@ -16,6 +16,9 @@ export default {
   updateDemande(demande) {
     return request.api().put(`/api/v2/demandes/${demande.id}`, demande);
   },
+  updateDemandeStatut(demande) {
+    return request.api().put(`/api/v2/demandes/${demande.id}/statut`, demande);
+  },
   deleteDemande(demandeId) {
     return request.api().delete(`api/v2/demandes/${demandeId}`);
   },

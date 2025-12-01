@@ -102,7 +102,7 @@ XML;
 
         $this->assertDatabaseHas('demandes', [
             'organisation_id' => $this->organisation->id,
-            'statut' => DemandeStatut::Soumise,
+            'statut' => DemandeStatut::Soumise->value,
             'message' => 'Test mutation'
         ]);
 

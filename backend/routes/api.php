@@ -17,10 +17,12 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
 
     // Routes communes (session ou token)
     Route::get('/user', fn(Request $request) => $request->user());
+    Route::resource('organisations', OrganisationController::class)->only(['index']);
 
     // Routes réservées aux admins (session admin OU token admin sans organisation)
     Route::group(['middleware' => ['require.admin']], function () {
-        Route::resource('organisations', OrganisationController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
+        Route::put('demandes/{demande}/statut', [DemandeController::class, 'statut'])->name('demandes.statut');
+        Route::resource('organisations', OrganisationController::class)->only(['show', 'store', 'update', 'destroy']);
         Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('references', ReferenceController::class)->only(['store']);
         Route::put('sapeurs/{sapeur}/traite', [SapeurController::class, 'traite'])->name('sapeurs.traite');

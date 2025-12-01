@@ -29,8 +29,10 @@ const computedDemandes = computed(() =>
     ...d,
     organisation: organisations.value.find((o) => o.id === d.organisation_id)?.nom,
     statut_desc: (isAdmin.value
-      ? { 1: 'A traiter', 2: 'Traitée' }
-      : { 0: "En cours d'édition", 1: 'Soumise', 2: 'Traitée' })[d.statut],
+      ? { 1: 'A traiter', 2: 'Traitement en cours', 3: 'Traitée' }
+      : { 0: "En cours d'édition", 1: 'Soumise', 2: 'Traitement en cours', 3: 'Traitée' })[
+      d.statut
+    ],
   })),
 );
 

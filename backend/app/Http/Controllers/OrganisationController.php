@@ -24,7 +24,7 @@ class OrganisationController extends Controller
     public function store(StoreOrganisationRequest $request)
     {
         $organisation = Organisation::create($request->validated());
-        Demande::create(['organisation_id' => $organisation->id, 'statut' => DemandeStatut::Reference]);
+        Demande::create(['organisation_id' => $organisation->id, 'statut' => DemandeStatut::Reference->value]);
         return ["data" => $organisation];
     }
 
