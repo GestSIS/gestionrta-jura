@@ -65,6 +65,28 @@ class ReferenceController extends Controller
         $header = array_map('trim', array_shift($csv));
         $stats['2_parsing_csv'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
 
+
+        // Etape 2.5 : Vérification des colonnes requises
+        $requiredColumns = [
+            'Nom',
+            'Prénom',
+            'Naissance',
+            'svcTypes_Description',
+            'Rue',
+            'No',
+            'Localité',
+            'Fonction',
+            'Groupes',
+            'TypeMoyen',
+            'Moyens'
+        ];
+        $missingColumns = array_filter($requiredColumns, fn($col) => !in_array($col, $header));
+        if (!empty($missingColumns)) {
+            return response()->json([
+                'message' => 'Structure du fichier invalide, colonnes requises manquantes dans le fichier CSV: ' . implode(', ', $missingColumns)
+            ], 400);
+        }
+
         // Étape 3: Transformation des données
         $start = microtime(true);
         $data = collect($csv)

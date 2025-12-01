@@ -37,6 +37,7 @@ const uploadReference = async () => {
     data.value = response.data.data;
     awn.success('Le fichier a été chargé avec succès.');
   } catch (err) {
+    close();
     awn.alert(err.response?.data?.message || 'Le chargement a échoué.');
     error.value = err.response?.data?.message || 'Le chargement a échoué.';
   }
