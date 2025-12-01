@@ -13,7 +13,8 @@ import {
   faSort,
   faSortUp,
   faSortDown,
-  faFileArrowDown
+  faFileArrowDown,
+  faDownload
 } from '@fortawesome/free-solid-svg-icons';
 
 import {
@@ -24,6 +25,7 @@ import {
 } from '@fortawesome/free-regular-svg-icons';
 
 library.add(
+  faDownload,
   faUser,
   faBell,
   faQuestionCircle,

@@ -153,12 +153,20 @@ const types = {
     <div class="col-8">
       <base-card>
         <template #header v-if="selectedFichier.metadata">
-          <h3>{{ selectedFichier.metadata?.nom }}</h3>
+          <div>
+            <h3>{{ selectedFichier.metadata?.nom }}</h3>
+            <em>{{
+              new Date(selectedFichier.metadata?.updated_at ?? selectedFichier.metadata?.created_at)
+                .toLocaleString()
+                .slice(0, 16)
+            }}</em>
+          </div>
           <button
             v-if="selectedFichier.metadata"
             class="btn btn-sm btn-primary"
             @click="downloadFichier(selectedFichier.metadata)"
           >
+            <FontAwesomeIcon :icon="['fas', 'download']" />
             Télécharger
           </button>
         </template>
