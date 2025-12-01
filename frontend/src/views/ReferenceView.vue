@@ -1,17 +1,8 @@
 <script setup>
 import { ref, computed } from 'vue';
-import DemandeService from '../api/DemandeService.js';
 import useAuth from '../composables/useAuth.js';
-import DemandeComparator from '../components/DemandeComparator.vue';
 import ReferenceService from '../api/ReferenceService.js';
 import OrganisationService from '../api/OrganisationService.js';
-
-const { id } = defineProps({
-  id: {
-    type: String,
-    required: true,
-  },
-});
 
 const { isAdmin, user } = useAuth();
 
@@ -87,6 +78,7 @@ const maxNbMoyensContacts = computed(() => {
             </p>
           </div>
           <base-select
+            v-if="isAdmin"
             label="Organisation"
             valueKey="id"
             displayKey="nom"
