@@ -4,7 +4,7 @@ const fields = [
     { designation: 'Prénom', key: 'prenom' },
     { designation: 'Date de naissance', key: 'date_naissance' },
     // { designation: 'Email', key: 'email' },
-    { designation: 'Fonction', key: 'fonction' },
+    // { designation: 'Fonction', key: 'fonction' },
     // { designation: 'NPA', key: 'npa' },
     { designation: 'Localité', key: 'localite' },
     { designation: 'Adresse', key: 'adresse' },

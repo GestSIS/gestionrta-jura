@@ -55,7 +55,7 @@ const maxNbTelephones = computed(() =>
         <th>Prénom</th>
         <th>Date de naissance</th>
         <!-- <th>Email</th> -->
-        <th>Fonction</th>
+        <!-- <th>Fonction</th> -->
         <th>Localité</th>
         <th>Adresse</th>
         <th v-for="i in maxNbGroupes">Groupe {{ i }}</th>
@@ -80,9 +80,9 @@ const maxNbTelephones = computed(() =>
           {{ new Date(sapeur.date_naissance).toLocaleDateString('fr-CH').slice(0, 10) ?? '' }}
         </td>
         <!-- <td :class="{ 'text-warning': sapeur.diff?.email }">{{ sapeur.email }}</td> -->
-        <td :class="{ 'text-warning': sapeur.diff?.fonction }">
+        <!-- <td :class="{ 'text-warning': sapeur.diff?.fonction }">
           {{ sapeur.fonction || '-' }}
-        </td>
+        </td> -->
         <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.adresse }">{{ sapeur.adresse }}</td>
         <td v-for="i in maxNbGroupes" :key="i">
