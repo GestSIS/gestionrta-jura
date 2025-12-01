@@ -150,6 +150,7 @@ class ReferenceController extends Controller
                             ->values(),
                         'email' => $items->filter(fn($i) => $i['TypeMoyen'] === 'Courriel')->first()['Moyens'] ?? '',
                     ])
+                    ->filter(fn($sapeur) => count($sapeur['moyens']) > 0)
                     ->values()
             );
         $stats['4_groupement_sis'] = round((microtime(true) - $start) * 1000, 2) . 'ms';

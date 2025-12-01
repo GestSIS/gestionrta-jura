@@ -1,6 +1,41 @@
 {
   "releases": [
     {
+      "date": "01.12.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Documents de commandement",
+        "Gestion admin des status des demandes",
+        "Nombreuses améliorations diverses"
+      ]
+    },
+    {
+      "date": "25.11.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Ajout de documentation"
+      ]
+    },
+    {
+      "date": "17.11.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Tableau de bord administrateur",
+        "Diverses améliorations graphiques"
+      ]
+    },
+    {
+      "date": "14.11.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Tableau de bord administrateur v1"
+      ]
+    },
+    {
       "date": "31.10.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",
