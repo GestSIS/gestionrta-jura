@@ -80,7 +80,9 @@ class UserControllerTest extends TestCase
 
         $organisation = Organisation::factory()->create();
         $userData = [
-            'name' => 'John Doe',
+            'name' => 'John',
+            'lastname' => 'Doe',
+            'fonction' => 'Manager',
             'email' => 'john.doe@example.com',
             'admin' => false,
             'organisation_id' => $organisation->id,
@@ -92,7 +94,9 @@ class UserControllerTest extends TestCase
         $response->assertJsonStructure(['data' => ['id', 'name', 'email', 'admin', 'organisation_id']]);
 
         $this->assertDatabaseHas('users', [
-            'name' => 'John Doe',
+            'name' => 'John',
+            'lastname' => 'Doe',
+            'fonction' => 'Manager',
             'email' => 'john.doe@example.com',
             'admin' => false,
             'organisation_id' => $organisation->id,
@@ -109,7 +113,9 @@ class UserControllerTest extends TestCase
         Notification::fake();
 
         $userData = [
-            'name' => 'Admin User',
+            'name' => 'Admin',
+            'lastname' => 'User',
+            'fonction' => 'Administrator',
             'email' => 'admin@example.com',
             'admin' => true,
             'organisation_id' => null,
@@ -120,6 +126,9 @@ class UserControllerTest extends TestCase
         $response->assertStatus(200);
 
         $this->assertDatabaseHas('users', [
+            'name' => 'Admin',
+            'lastname' => 'User',
+            'fonction' => 'Administrator',
             'email' => 'admin@example.com',
             'admin' => true,
             'organisation_id' => null,
@@ -132,6 +141,8 @@ class UserControllerTest extends TestCase
 
         $userData = [
             'name' => 'No Org User',
+            'lastname' => 'Solo',
+            'fonction' => 'Freelancer',
             'email' => 'noorg@example.com',
             'admin' => false,
             'organisation_id' => null,
@@ -142,6 +153,9 @@ class UserControllerTest extends TestCase
         $response->assertStatus(200);
 
         $this->assertDatabaseHas('users', [
+            'name' => 'No Org User',
+            'lastname' => 'Solo',
+            'fonction' => 'Freelancer',
             'email' => 'noorg@example.com',
             'organisation_id' => null,
         ]);
@@ -153,6 +167,8 @@ class UserControllerTest extends TestCase
 
         $userData = [
             'name' => 'Test User',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'test@example.com',
             'admin' => false,
             'organisation_id' => null,
@@ -171,6 +187,8 @@ class UserControllerTest extends TestCase
     {
         $userData = [
             'name' => 'Test User',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'admin' => false,
         ];
 
@@ -184,6 +202,8 @@ class UserControllerTest extends TestCase
     {
         $userData = [
             'name' => 'Test User',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'invalid-email',
             'admin' => false,
         ];
@@ -198,6 +218,8 @@ class UserControllerTest extends TestCase
     {
         $userData = [
             'name' => 'Test User',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'test@example.com',
         ];
 
@@ -211,6 +233,8 @@ class UserControllerTest extends TestCase
     {
         $userData = [
             'name' => 'A',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'test@example.com',
             'admin' => false,
         ];
@@ -227,6 +251,8 @@ class UserControllerTest extends TestCase
 
         $userData = [
             'name' => 'Test User',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'test@example.com',
             'admin' => false,
             'organisation_id' => null,
@@ -246,6 +272,8 @@ class UserControllerTest extends TestCase
     {
         $user = User::factory()->create([
             'name' => 'Original Name',
+            'lastname' => 'Original Lastname',
+            'fonction' => 'Original Fonction',
             'email' => 'original@example.com',
             'admin' => false,
         ]);
@@ -253,6 +281,8 @@ class UserControllerTest extends TestCase
         $organisation = Organisation::factory()->create();
         $updateData = [
             'name' => 'Updated Name',
+            'lastname' => 'Updated Lastname',
+            'fonction' => 'Updated Fonction',
             'email' => 'updated@example.com',
             'admin' => true,
             'organisation_id' => $organisation->id,
@@ -265,6 +295,8 @@ class UserControllerTest extends TestCase
         $this->assertDatabaseHas('users', [
             'id' => $user->id,
             'name' => 'Updated Name',
+            'lastname' => 'Updated Lastname',
+            'fonction' => 'Updated Fonction',
             'email' => 'updated@example.com',
             'admin' => true,
             'organisation_id' => $organisation->id,
@@ -277,6 +309,8 @@ class UserControllerTest extends TestCase
 
         $updateData = [
             'name' => $user->name,
+            'lastname' => $user->lastname,
+            'fonction' => $user->fonction,
             'email' => $user->email,
             'admin' => true,
             'organisation_id' => null,
@@ -299,6 +333,8 @@ class UserControllerTest extends TestCase
 
         $updateData = [
             'name' => $user->name,
+            'lastname' => $user->lastname,
+            'fonction' => $user->fonction,
             'email' => $user->email,
             'admin' => $user->admin,
             'organisation_id' => $org2->id,
@@ -319,6 +355,8 @@ class UserControllerTest extends TestCase
 
         $updateData = [
             'name' => $user->name,
+            'lastname' => $user->lastname,
+            'fonction' => $user->fonction,
             'email' => $user->email,
             'admin' => $user->admin,
             'organisation_id' => null,
@@ -338,6 +376,8 @@ class UserControllerTest extends TestCase
 
         $updateData = [
             'name' => $user->name,
+            'lastname' => $user->lastname,
+            'fonction' => $user->fonction,
             'email' => 'invalid-email',
             'admin' => $user->admin,
         ];
@@ -352,6 +392,8 @@ class UserControllerTest extends TestCase
     {
         $updateData = [
             'name' => 'Test',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'test@example.com',
             'admin' => false,
         ];
@@ -412,6 +454,8 @@ class UserControllerTest extends TestCase
         // store
         $response = $this->postJson(route('users.store'), [
             'name' => 'Test',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'test@example.com',
             'admin' => false,
         ]);
@@ -420,6 +464,8 @@ class UserControllerTest extends TestCase
         // update
         $response = $this->putJson(route('users.update', $user), [
             'name' => 'Updated',
+            'lastname' => 'Updated Lastname',
+            'fonction' => 'Updated Fonction',
             'email' => 'updated@example.com',
             'admin' => false,
         ]);
@@ -441,6 +487,8 @@ class UserControllerTest extends TestCase
 
         $response = $this->postJson(route('users.store'), [
             'name' => 'Test',
+            'lastname' => 'Userlast',
+            'fonction' => 'Tester',
             'email' => 'test@example.com',
             'admin' => false,
         ]);
@@ -448,6 +496,8 @@ class UserControllerTest extends TestCase
 
         $response = $this->putJson(route('users.update', $user), [
             'name' => 'Updated',
+            'lastname' => 'Updated Lastname',
+            'fonction' => 'Updated Fonction',
             'email' => 'updated@example.com',
             'admin' => false,
         ]);

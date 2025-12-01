@@ -1,6 +1,5 @@
 <script setup>
-import { computed, inject, reactive, ref } from 'vue';
-import request from '../http/Request';
+import { computed, reactive, ref } from 'vue';
 import useNotification from '../composables/useNotification';
 import useAuth from '../composables/useAuth';
 

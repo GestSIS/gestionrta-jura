@@ -24,6 +24,8 @@ class UpdateUserRequest extends FormRequest
     {
         return [
             'name' => 'string|min:2',
+            'lastname' => 'string|min:2',
+            'fonction' => 'string|min:2',
             'email' => 'required|email',
             'admin' => 'required|boolean',
             'organisation_id' => 'nullable|integer',

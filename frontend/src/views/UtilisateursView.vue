@@ -30,7 +30,9 @@ const remove = (user) =>
     .then(loadData);
 
 const fields = [
-  { title: 'Nom', key: 'name' },
+  { title: 'Prénom', key: 'name' },
+  { title: 'Nom de famille', key: 'lastname' },
+  { title: 'Fonction', key: 'fonction' },
   { title: 'Email', key: 'email' },
   { title: 'Admin', key: 'admin', type: 'boolean' },
   { title: 'Organisation', key: 'organisation' },

@@ -46,10 +46,32 @@ const save = () =>
         <input
           required
           id="nom"
+          v-model="form.lastname"
+          type="text"
+          class="form-control form-control-sm"
+          :class="{ 'is-invalid': errors['lastname'] }"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="prenom">Prénom</label>
+        <input
+          required
+          id="prenom"
           v-model="form.name"
           type="text"
           class="form-control form-control-sm"
           :class="{ 'is-invalid': errors['name'] }"
+        />
+      </div>
+      <div class="mb-3">
+        <label for="nom">Fonction</label>
+        <input
+          required
+          id="nom"
+          v-model="form.fonction"
+          type="text"
+          class="form-control form-control-sm"
+          :class="{ 'is-invalid': errors['fonction'] }"
         />
       </div>
       <div class="mb-3">
