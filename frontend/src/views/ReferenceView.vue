@@ -100,7 +100,7 @@ const maxNbMoyensContacts = computed(() => {
             <template v-for="groupe in computedReference" :key="groupe.numero">
               <thead>
                 <tr>
-                  <th :colspan="5 + maxNbMoyensContacts" class="table-secondary">
+                  <th :colspan="7 + maxNbMoyensContacts" class="table-secondary">
                     Groupe {{ groupe.numero }}
                   </th>
                 </tr>
@@ -108,8 +108,10 @@ const maxNbMoyensContacts = computed(() => {
                   <th>Nom</th>
                   <th>Prénom</th>
                   <th>Date de naissance</th>
+                  <th>Fonction</th>
                   <th>Localité</th>
                   <th>Adresse</th>
+                  <th>Email</th>
                   <th :colspan="maxNbMoyensContacts">Téléphones</th>
                 </tr>
               </thead>
@@ -120,8 +122,10 @@ const maxNbMoyensContacts = computed(() => {
                   <td>
                     {{ new Date(sapeur.date_naissance).toLocaleDateString('fr-CH').slice(0, 10) }}
                   </td>
+                  <td>{{ sapeur.fonction }}</td>
                   <td>{{ sapeur.localite }}</td>
                   <td>{{ sapeur.adresse }}</td>
+                  <td>{{ sapeur.email }}</td>
                   <td v-for="i in maxNbMoyensContacts" :key="i">
                     {{ sapeur.moyens_contact?.[i - 1]?.numero || '' }}
                   </td>
@@ -129,7 +133,7 @@ const maxNbMoyensContacts = computed(() => {
               </tbody>
               <tbody>
                 <tr>
-                  <td :colspan="5 + maxNbMoyensContacts">
+                  <td :colspan="7 + maxNbMoyensContacts">
                     Nombre sapeurs:
                     <strong>{{ groupe.sapeurs.length }}</strong>
                   </td>
