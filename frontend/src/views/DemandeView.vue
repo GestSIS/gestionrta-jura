@@ -63,11 +63,6 @@ const editSapeur = async (sapeur) =>
     },
   });
 
-const validateSapeur = async (sapeur) => {
-  const sap = await DemandeService.validateSapeur(sapeur.id, true);
-  demande.value.sapeurs = demande.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
-};
-
 const soumettre = () =>
   confirm(
     'Etes-vous prêt à soumettre ces modifications ?',
@@ -121,14 +116,6 @@ const soumettre = () =>
                 @click="removeSapeur(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
-              </button>
-              <button
-                v-if="isAdmin && demande.statut >= 1"
-                type="button"
-                class="btn btn-sm btn-outline-primary border-0"
-                @click="validateSapeur(rowData)"
-              >
-                <font-awesome-icon :icon="['fas', 'check']" />
               </button>
             </template>
           </demande-comparator>

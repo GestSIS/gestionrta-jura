@@ -84,7 +84,7 @@ class FichierController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(\Illuminate\Http\Request $request, Fichier $fichier)
+    public function show(Request $request, Fichier $fichier)
     {
         $user = $request->user();
 
@@ -151,6 +151,7 @@ class FichierController extends Controller
             'nom' => $originalName,
             'uri' => $newPath,
             'organisation_id' => $validated['organisation_id'] === '' ? null : $validated['organisation_id'],
+            'updated_at' => now(),
         ]);
 
         return response()->json([

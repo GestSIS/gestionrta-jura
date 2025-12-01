@@ -7,7 +7,6 @@ use App\Http\Requests\StoreDemandeRequest;
 use App\Http\Requests\UpdateDemandeRequest;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
-use App\Models\Organisation;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

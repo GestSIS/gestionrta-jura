@@ -98,7 +98,11 @@ defineExpose({ expand });
       </svg>
       <div class="tree-node-content w-100">
         <font-awesome-icon :icon="data.icon" class="tree-node-icon" size="L" :color="data.color" />
-        <div class="user-select-none overflow-auto">{{ data.label }}</div>
+        <div class="user-select-none overflow-auto">
+          {{ data.label }}<br v-if="data.description" /><em v-if="data.description">{{
+            data.description ?? ''
+          }}</em>
+        </div>
         <slot
           name:default
           :node="{

@@ -38,10 +38,11 @@ const computedFichiers = computed(() => {
     label: o.nom,
     key: 'd-' + o.id,
     type: 'directory',
-    children: (indexedFichiers[o.id] ?? []).map((d) => ({
-      ...d,
-      label: d.nom,
-      key: 'f-' + d.id,
+    children: (indexedFichiers[o.id] ?? []).map((f) => ({
+      ...f,
+      label: f.nom,
+      description: new Date(f.updated_at ?? f.created_at).toLocaleString().slice(0, 16),
+      key: 'f-' + f.id,
       type: 'file',
     })),
   }));
