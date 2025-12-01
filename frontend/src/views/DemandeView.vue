@@ -90,13 +90,6 @@ const soumettre = () =>
           >
             Soumettre
           </button>
-          <button
-            v-if="isAdmin && demande.statut === 1"
-            type="button"
-            class="btn btn-outline-primary"
-          >
-            Validée
-          </button>
         </template>
         <template #body-table v-if="!loading">
           <demande-comparator :previous="demandePrecedente" :next="demande">
@@ -119,7 +112,12 @@ const soumettre = () =>
               </button>
             </template>
           </demande-comparator>
-          <button type="button" class="btn btn-sm btn-outline-primary m-2" @click="ajoutSapeur()">
+          <button
+            v-if="demande.statut === 0"
+            type="button"
+            class="btn btn-sm btn-outline-primary m-2"
+            @click="ajoutSapeur()"
+          >
             <font-awesome-icon :icon="['fas', 'plus']" />Ajouter un sapeur
           </button>
         </template>

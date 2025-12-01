@@ -141,19 +141,21 @@ const fields = [
               >Afficher les modifications traitées</label
             >
           </div>
-          <div class="input-group">
-            <label for="statut" class="input-group-text">Statut</label>
-            <select
-              name="statut"
-              class="form-select"
-              aria-label="Statut de la demande"
-              :value="demande?.statut"
-              @click="setStatut"
-            >
-              <option :value="1">A traiter</option>
-              <option :value="2">Traitement en cours</option>
-              <option :value="3">Traitée</option>
-            </select>
+          <div>
+            <div class="input-group">
+              <label for="statut" class="input-group-text">Statut</label>
+              <select
+                name="statut"
+                class="form-select"
+                aria-label="Statut de la demande"
+                :value="demande?.statut"
+                @click="setStatut"
+              >
+                <option :value="1">A traiter</option>
+                <option :value="2">Traitement en cours</option>
+                <option :value="3">Traitée</option>
+              </select>
+            </div>
           </div>
         </template>
         <template #body-table>

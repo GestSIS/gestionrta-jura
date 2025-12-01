@@ -140,6 +140,13 @@ const maxNbMoyensContacts = computed(() => {
                 </tr>
               </tbody>
             </template>
+            <tfoot>
+              <tr>
+                <th :colspan="7 + maxNbMoyensContacts">
+                  Effectif total: {{ reference.sapeurs?.length }}
+                </th>
+              </tr>
+            </tfoot>
           </table>
         </template>
       </base-card>
