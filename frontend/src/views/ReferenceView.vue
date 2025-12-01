@@ -26,7 +26,7 @@ const loadData = async (reload = true) => {
   if (reload) {
     loading.value = true;
     OrganisationService.getReference(organisationId.value).then(({ data }) => {
-      reference.value = data.data;
+      reference.value = data.data ?? { sapeurs: [] };
     });
     loading.value = false;
   }
@@ -77,10 +77,10 @@ const maxNbMoyensContacts = computed(() => {
         <template #header>
           <div>
             <h2>Document de commandement</h2>
-            <p>
+            <p v-if="reference.created_at">
               Données d'alarmes au
               <em>{{
-                new Date(reference?.created_at ?? reference?.updated_dat)
+                new Date(reference?.updated_at ?? reference?.created_at)
                   .toLocaleString('fr-CH')
                   .slice(0, 16)
               }}</em>
@@ -96,7 +96,10 @@ const maxNbMoyensContacts = computed(() => {
           />
         </template>
         <template #body-table v-if="!loading">
-          <table class="table table-sm">
+          <p v-if="(reference.sapeurs?.length ?? 0) === 0">
+            Aucune référence pour cette organisation
+          </p>
+          <table class="table table-sm" v-else>
             <template v-for="groupe in computedReference" :key="groupe.numero">
               <thead>
                 <tr>
@@ -140,7 +143,7 @@ const maxNbMoyensContacts = computed(() => {
                 </tr>
               </tbody>
             </template>
-            <tfoot>
+            <tfoot v-if="reference.sapeurs?.length">
               <tr>
                 <th :colspan="7 + maxNbMoyensContacts">
                   Effectif total: {{ reference.sapeurs?.length }}
