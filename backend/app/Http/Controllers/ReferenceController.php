@@ -97,7 +97,8 @@ class ReferenceController extends Controller
             'Fonction',
             'Groupes',
             'TypeMoyen',
-            'Moyens'
+            'Moyens',
+            'Actif'
         ];
         $missingColumns = array_filter($requiredColumns, fn($col) => !in_array($col, $header));
         if (!empty($missingColumns)) {
@@ -126,6 +127,7 @@ class ReferenceController extends Controller
         // Étape 4: Groupement par SIS
         $start = microtime(true);
         $sisGrouped = collect($data)
+            ->filter(fn($item) => strtolower(trim($item['Actif'] ?? '')) === 'vrai')
             ->groupBy('svcTypes_Description')
             ->map(
                 fn($group) =>
