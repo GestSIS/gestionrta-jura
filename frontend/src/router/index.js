@@ -37,6 +37,11 @@ const router = createRouter({
       meta: { admin: true },
     },
     {
+      path: '/document-commandement',
+      name: 'reference',
+      component: () => import('../views/ReferenceView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       component: () => import('../views/AboutView.vue'),

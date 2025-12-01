@@ -51,18 +51,37 @@ class ReferenceController extends Controller
         // Étape 1: Lecture du fichier
         $start = microtime(true);
         $file = $request->file('file');
-        $lines = file($file->getRealPath());
 
-        if (!empty($lines)) {
-            $lines[0] = preg_replace('/^\xEF\xBB\xBF/', '', $lines[0]);
-        }
+        // Lecture complète du fichier pour gérer correctement les champs multi-lignes
+        $content = file_get_contents($file->getRealPath());
+
+        // Suppression du BOM UTF-8 si présent
+        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content);
+
         $stats['1_lecture_fichier'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
 
-        // Étape 2: Parsing CSV
+        // Étape 2: Parsing CSV robuste avec gestion des champs multi-lignes
         $start = microtime(true);
-        $csv = array_map(fn($line) => str_getcsv($line, ';'), $lines);
-        $csv = array_filter($csv);
+
+        // Utilisation de str_getcsv sur le contenu complet pour gérer les guillemets et retours à la ligne
+        $lines = explode("\n", $content);
+        $csv = [];
+        $handle = fopen('php://temp', 'r+');
+        fwrite($handle, $content);
+        rewind($handle);
+
+        while (($row = fgetcsv($handle, 0, ';')) !== false) {
+            // Nettoyer les retours à la ligne dans les cellules
+            $row = array_map(function ($cell) {
+                return str_replace(["\r\n", "\r", "\n"], ' ', trim($cell));
+            }, $row);
+            $csv[] = $row;
+        }
+        fclose($handle);
+
+        $csv = array_filter($csv, fn($row) => !empty(array_filter($row)));
         $header = array_map('trim', array_shift($csv));
+
         $stats['2_parsing_csv'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
 
 
@@ -91,14 +110,27 @@ class ReferenceController extends Controller
         $start = microtime(true);
         $data = collect($csv)
             ->filter(fn($row) => count($row) === count($header))
-            ->map(fn($row) => tap(array_combine($header, $row), function (&$item) {
-                $nom = trim($item['Nom'] ?? '');
-                $prenom = trim($item['Prénom'] ?? '');
-                $dateNaissance = (($item['Naissance'] ?? '') !== '' && ($item['Naissance'] ?? '')[2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
-                $item['date_naissance'] = $dateNaissance !== '' ? Carbon::createFromFormat('d.m.Y', $dateNaissance)->format('Y-m-d') : null;
-                $item['uuid'] = Str::slug("{$nom}_{$prenom}_{$dateNaissance}", '_');
-                $item['Groupe'] = explode(" ", $item['Groupes'])[0];
-            }))
+            ->map(
+                function ($row) use ($header) {
+                    if (count($row) !== count($header)) {
+                        dd([
+                            "Ligne CSV ignorée car nombre de colonnes incorrect : " . implode(";", $row),
+                            "header" => $header,
+                            "row" => $row
+                        ]);
+
+                    }
+
+                    return tap(array_combine($header, $row), function (&$item) {
+                        $nom = trim($item['Nom'] ?? '');
+                        $prenom = trim($item['Prénom'] ?? '');
+                        $dateNaissance = (($item['Naissance'] ?? '') !== '' && ($item['Naissance'] ?? '')[2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
+                        $item['date_naissance'] = $dateNaissance !== '' ? Carbon::createFromFormat('d.m.Y', $dateNaissance)->format('Y-m-d') : null;
+                        $item['uuid'] = Str::slug("{$nom}_{$prenom}_{$dateNaissance}", '_');
+                        $item['Groupe'] = explode(" ", $item['Groupes'])[0];
+                    });
+                }
+            )
             ->values();
         $stats['3_transformation_donnees'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
         $stats['3_nombre_lignes'] = $data->count();
@@ -123,7 +155,7 @@ class ReferenceController extends Controller
                             ->filter(fn($i) => $i['TypeMoyen'] !== 'Courriel' && $i['TypeMoyen'] !== '3')
                             ->map(fn($m) => [
                                 'tri' => 0,
-                                'numero' => '+' . $m['Moyens'],
+                                'numero' => $m['Moyens'][0] !== '+' ? '+' . $m['Moyens'] : $m['Moyens'],
                                 'type' => $m['TypeMoyen'] === 'Bureau' ? 'Professionnel' : ($m['TypeMoyen'] === 'Téléphone' ? 'Privé' : 'Mobile')
                             ])
                             ->unique('numero')
@@ -230,6 +262,17 @@ class ReferenceController extends Controller
             $bulkMoyens[$index]['sapeur_id'] = $compositeToIdMap[$moyen['sapeur_key']];
             unset($bulkMoyens[$index]['sapeur_key']);
         }
+
+        // Dédupliquer les groupes et moyens pour éviter les violations de contrainte d'unicité
+        $bulkGroups = collect($bulkGroups)
+            ->unique(fn($g) => $g['sapeur_id'] . '-' . $g['numero'])
+            ->values()
+            ->toArray();
+
+        $bulkMoyens = collect($bulkMoyens)
+            ->unique(fn($m) => $m['sapeur_id'] . '-' . $m['numero'])
+            ->values()
+            ->toArray();
 
         // Étape 8: Insertion bulk des groupes
         $start = microtime(true);

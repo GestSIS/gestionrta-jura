@@ -60,6 +60,11 @@ const logout = async () => {
           >
         </li>
         <li class="nav-item position-relative me-2">
+          <router-link :to="{ name: 'reference' }" active-class="active" class="nav-link"
+            >Document de commandement</router-link
+          >
+        </li>
+        <li class="nav-item position-relative me-2">
           <router-link :to="{ name: 'fichiers' }" active-class="active" class="nav-link"
             >Fichiers</router-link
           >
