@@ -7,7 +7,7 @@ const fields = [
     // { designation: 'Fonction', key: 'fonction' },
     // { designation: 'NPA', key: 'npa' },
     { designation: 'Localité', key: 'localite' },
-    { designation: 'Adresse', key: 'adresse' },
+    // { designation: 'Adresse', key: 'adresse' },
 ];
 
 export const compare = (previous, next) => {
@@ -16,9 +16,27 @@ export const compare = (previous, next) => {
         previous.sapeurs.map((s) => [s.uuid, s]),
     );
 
+    const compareAdresse = (s1, s2) =>
+        s1?.toLowerCase()?.trim()
+            .replace("st-", "saint-")
+            .replace("-", "")
+            .replace("rue de l'", "")
+            .replace("rte ", "route ")
+            .replace("rue de la ", "")
+            .replace("rue de ", "")
+            .replace("rue du ", "") !==
+        s2?.toLowerCase()?.trim()
+            .replace("st-", "saint-")
+            .replace("-", "")
+            .replace("rue de l'", "")
+            .replace("rte ", "route ")
+            .replace("rue de la ", "")
+            .replace("rue de ", "")
+            .replace("rue du ", "");
     const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
     const diffSapeur = (s1, s2) => {
         const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
+        diffBasicFields.push(['adresse', compareAdresse(s1.adresse, s2.adresse)]);
 
         const nextGroupes = new Set(s1.groupes.map((g) => g.numero));
         const previousGroupes = new Set(s2.groupes.map((g) => g.numero));
