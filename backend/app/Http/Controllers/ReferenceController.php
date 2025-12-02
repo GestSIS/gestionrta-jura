@@ -179,7 +179,7 @@ class ReferenceController extends Controller
         foreach ($sisGrouped as $sis => $sapeurs) {
             $sis = strtolower(explode(",", $sis)[0]);
             try {
-                $organisationId = $organisations->first(fn($o) => str_contains(strtolower($o->nom), $sis))->id;
+                $organisationId = $organisations->first(fn($o) => str_ends_with(strtolower($o->nom), $sis))->id;
             } catch (\Exception $e) {
                 $organisationId = null;
                 return response()->json([
