@@ -41,6 +41,7 @@ const computedDemande = computed(() => ({
   sapeurs: demande.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
+    moyens_contact: s.moyens_contact.sort((a, b) => a.tri - b.tri),
   })),
 }));
 const computedReference = computed(() => ({
@@ -48,6 +49,7 @@ const computedReference = computed(() => ({
   sapeurs: reference.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
+    moyens_contact: s.moyens_contact.sort((a, b) => a.tri - b.tri),
   })),
 }));
 
