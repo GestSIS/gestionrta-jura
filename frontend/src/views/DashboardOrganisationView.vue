@@ -175,8 +175,7 @@ const fields = [
             <template #actions="{ rowData }">
               <button
                 v-if="
-                  !rowData.traite &&
-                  (rowData.diff?.updated || rowData.diff?.added || rowData.diff?.removed)
+                  !rowData.traite && (rowData.diff?.updated || rowData.added || rowData.removed)
                 "
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
