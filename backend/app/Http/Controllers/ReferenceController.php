@@ -144,7 +144,7 @@ class ReferenceController extends Controller
                         'moyens' => $items
                             ->filter(fn($i) => $i['TypeMoyen'] !== 'Courriel' && $i['TypeMoyen'] !== '3')
                             ->map(fn($m) => [
-                                'tri' => 0,
+                                'tri' => $m['TypeMoyen'] === 'Bureau' ? 2 : ($m['TypeMoyen'] === 'Téléphone' ? 3 : 1),
                                 'numero' => $m['Moyens'][0] !== '+' ? '+' . $m['Moyens'] : $m['Moyens'],
                                 'type' => $m['TypeMoyen'] === 'Bureau' ? 'Professionnel' : ($m['TypeMoyen'] === 'Téléphone' ? 'Privé' : 'Mobile')
                             ])
