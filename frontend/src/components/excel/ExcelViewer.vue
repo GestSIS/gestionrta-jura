@@ -54,7 +54,7 @@ onMounted(() => parseExcel(props.excelData));
 
 <template>
   <div class="table-responsive">
-    <table class="table" v-if="rows.length">
+    <table class="table table-sm" v-if="rows.length">
       <thead>
         <tr>
           <th v-for="(col, idx) in columns" :key="idx">{{ col }}</th>
