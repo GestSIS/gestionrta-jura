@@ -40,7 +40,7 @@ export const compare = (previous, next) => {
             updated:
                 nextNumbers[i] !== null &&
                 previousNumbers[i] !== null &&
-                previousNumbers[i]?.replaceAll(' ', '') !== nextNumbers[i]?.replaceAll(' ', ''),
+                previousNumbers[i]?.replaceAll(' ', '').replace('+41', '0') !== nextNumbers[i]?.replaceAll(' ', '').replace('+41', '0'),
             removed: nextNumbers[i] === null && previousNumbers[i] !== null,
         }));
 
