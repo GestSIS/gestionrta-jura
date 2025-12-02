@@ -84,7 +84,11 @@ const maxNbTelephones = computed(() =>
           {{ sapeur.fonction || '-' }}
         </td> -->
         <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
-        <td :class="{ 'text-warning': sapeur.diff?.adresse }">{{ sapeur.adresse }}</td>
+        <td :class="{ 'text-success': sapeur.diff?.adresse }">
+          {{ sapeur.adresse }}<br /><del class="text-danger" v-if="sapeur.diff?.adresse">{{
+            sapeur.diff?.old_adresse
+          }}</del>
+        </td>
         <td v-for="i in maxNbGroupes" :key="i">
           <span
             :class="{

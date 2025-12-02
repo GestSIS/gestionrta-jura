@@ -49,6 +49,7 @@ export const compare = (previous, next) => {
                 diffContacts.some(c => c.added || c.updated || c.removed) ||
                 diffGroupes.some(g => g.added || g.removed)],
             ...diffBasicFields,
+            ['old_adresse', s2.adresse],
             ['groupes', diffGroupes],
             ['moyens_contact', diffContacts],
             ['previous_moyens_contact', previousNumbers],
