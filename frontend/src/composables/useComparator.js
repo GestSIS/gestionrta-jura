@@ -34,15 +34,14 @@ export const compare = (previous, next) => {
 
     const applyReplacements = (s) =>
         [
-            ...Object.entries(stringReplacement).map(([key, replacement]) => (string) => string.replaceAll(key, replacement)),
             ...Object.entries(startStringReplacements).map(([key, replacement]) => (string) => {
                 if (string.toLowerCase().startsWith(key)) {
                     return replacement + string.slice(key.length);
                 }
                 return string;
             }),
+            ...Object.entries(stringReplacement).map(([key, replacement]) => (string) => string.replaceAll(key, replacement)),
         ].reduce((str, fn) => fn(str), s?.toLowerCase()?.trim());
-
 
     const compareAdresse = (s1, s2) => applyReplacements(s1) !== applyReplacements(s2);
     const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
