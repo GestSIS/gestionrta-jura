@@ -98,5 +98,5 @@ export const compare = (previous, next) => {
     let removed = previous.sapeurs
         .filter((s) => !indexedNext.hasOwnProperty(s.uuid))
         .map((s) => ({ ...s, removed: true, computedGroupes: s.groupes }));
-    return [...added, ...updated, ...removed];
+    return [...updated, ...added, ...removed];
 }
