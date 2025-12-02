@@ -47,7 +47,6 @@ export default function useAuth() {
     await request.api().get('/sanctum/csrf-cookie')
     try {
       let response = await request.api().post('/reset-password', credentials)
-      console.log(response)
       attempt();
       return response;
     } catch (e) {
@@ -60,10 +59,8 @@ export default function useAuth() {
 
     try {
       let response = await request.api().post('/forgot-password', { email })
-      console.log(response)
       return response;
     } catch (e) {
-      console.log(e)
       return Promise.reject(e.response.data.errors)
     }
   }

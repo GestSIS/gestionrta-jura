@@ -20,14 +20,12 @@ const changerMotDePasse = async () => {
   }
   changePassword(form)
     .then(() => {
-      console.log('MDP Update');
       useNotification().success('Mot de passe mis à jour');
       form.current_password = '';
       form.password = '';
       form.password_confirmation = '';
     })
     .catch((e) => {
-      console.log('Error', e);
       useNotification().alert(e?.message || 'Erreur lors du changement de mot de passe');
     });
 };

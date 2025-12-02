@@ -16,7 +16,6 @@ function parseExcel(data) {
   let workbook;
   if (data instanceof ArrayBuffer) {
     workbook = XLSX.read(new Uint8Array(data), { type: 'array' });
-    console.log('hum...');
     processWorkbook(workbook);
   } else if (data instanceof Blob) {
     const reader = new FileReader();
@@ -32,16 +31,18 @@ function parseExcel(data) {
 }
 
 function processWorkbook(workbook) {
-  console.log('Data...');
-  console.log(workbook);
   const sheet = workbook.Sheets[workbook.SheetNames[0]];
   const json = XLSX.utils.sheet_to_json(sheet, { header: 1 });
   columns.value = json[0] || [];
-  rows.value = json.slice(1).map((rowArr) => {
-    const rowObj = {};
-    columns.value.forEach((col, idx) => (rowObj[col] = rowArr[idx]));
-    return rowObj;
-  });
+  rows.value = json
+    .slice(1)
+    .map((rowArr) => {
+      const rowObj = {};
+      columns.value.forEach((col, idx) => (rowObj[col] = rowArr[idx]));
+      return rowObj;
+    })
+    // Filter empty rows
+    .filter((r) => Object.values(r).some((v) => v !== undefined && v !== null && v !== ''));
 }
 
 watchEffect(
