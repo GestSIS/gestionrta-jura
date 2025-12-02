@@ -19,22 +19,24 @@ export const compare = (previous, next) => {
     const compareAdresse = (s1, s2) =>
         s1?.toLowerCase()?.trim()
             .replace("st-", "saint-")
-            .replace("-", "")
             .replace("ch. ", "chemin ")
             .replace("rue de l'", "")
             .replace("rte ", "route ")
             .replace("rue de la ", "")
             .replace("rue de ", "")
-            .replace("rue du ", "") !==
+            .replace("rue du ", "")
+            .replaceAll("-", "")
+            .replaceAll(" ", "") !==
         s2?.toLowerCase()?.trim()
             .replace("st-", "saint-")
-            .replace("-", "")
             .replace("ch. ", "chemin ")
             .replace("rue de l'", "")
             .replace("rte ", "route ")
             .replace("rue de la ", "")
             .replace("rue de ", "")
-            .replace("rue du ", "");
+            .replace("rue du ", "")
+            .replaceAll("-", "")
+            .replaceAll(" ", "");
     const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
     const diffSapeur = (s1, s2) => {
         const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
