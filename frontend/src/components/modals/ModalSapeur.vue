@@ -108,17 +108,15 @@ const types = [
         />
       </div>
       <div class="row mb-3">
-        <div class="col-9">
-          <label for="localite">Localité</label>
-          <input
-            required
-            id="localite"
-            v-model="form.localite"
-            type="localite"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['localite'] }"
-          />
-        </div>
+        <label for="localite">Localité</label>
+        <input
+          required
+          id="localite"
+          v-model="form.localite"
+          type="localite"
+          class="form-control form-control-sm"
+          :class="{ 'is-invalid': errors['localite'] }"
+        />
       </div>
       <div class="mb-3">
         <label for="adresse">Adresse</label>
