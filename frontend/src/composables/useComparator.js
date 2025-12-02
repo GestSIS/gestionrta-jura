@@ -18,6 +18,7 @@ export const compare = (previous, next) => {
 
     const compareAdresse = (s1, s2) =>
         s1?.toLowerCase()?.trim()
+            .replaceAll("’", "'")
             .replace("st-", "saint-")
             .replace("ch. ", "chemin ")
             .replace("rue de l'", "")
@@ -28,6 +29,7 @@ export const compare = (previous, next) => {
             .replaceAll("-", "")
             .replaceAll(" ", "") !==
         s2?.toLowerCase()?.trim()
+            .replaceAll("’", "'")
             .replace("st-", "saint-")
             .replace("ch. ", "chemin ")
             .replace("rue de l'", "")
