@@ -33,29 +33,28 @@ class DbInitialise extends Command
         // Supprimer toutes les demandes
         Demande::where('statut', '!=', DemandeStatut::Reference->value)->delete();
 
-        // foreach (Organisation::where('type', '=', 'SIS Entreprise')->get() as $organisation) {
-        //     $demande = Demande::create([
-        //         'organisation_id' => $organisation->id,
-        //         'statut' => DemandeStatut::Soumise->value,
-        //         'soumise' => Carbon::now(),
-        //         'message' => "Demande initiale",
-        //     ]);
+        foreach (Organisation::where('type', '=', 'SIS Entreprise')->get() as $organisation) {
+            $demande = Demande::create([
+                'organisation_id' => $organisation->id,
+                'statut' => DemandeStatut::Traitee->value,
+                'soumise' => Carbon::now(),
+                'message' => "Demande initiale",
+            ]);
 
-        //     // Import data from latest demande
-        //     $latestDemande = Demande::where('organisation_id', '=', $organisation->id)
-        //         ->where('statut', '!=', DemandeStatut::Edition->value)
-        //         ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
-        //         ->orderBy('created_at', 'desc')
-        //         ->first();
-        //     if ($latestDemande !== null) {
-        //         foreach ($latestDemande->sapeurs as $sap) {
-        //             $sapeur = $demande->sapeurs()->create([...$sap->toArray(), 'traite' => false]);
+            // Import data from latest demande
+            $latestDemande = Demande::where('organisation_id', '=', $organisation->id)
+                ->where('statut', '=', DemandeStatut::Reference->value)
+                ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
+                ->first();
+            if ($latestDemande !== null) {
+                foreach ($latestDemande->sapeurs as $sap) {
+                    $sapeur = $demande->sapeurs()->create([...$sap->toArray(), 'traite' => false]);
 
-        //             $sapeur->groupes()->createMany($sap->groupes->toArray());
-        //             $sapeur->moyensContact()->createMany($sap->moyensContact->toArray());
-        //         }
-        //     }
-        // }
+                    $sapeur->groupes()->createMany($sap->groupes->toArray());
+                    $sapeur->moyensContact()->createMany($sap->moyensContact->toArray());
+                }
+            }
+        }
         return Command::SUCCESS;
     }
 }
