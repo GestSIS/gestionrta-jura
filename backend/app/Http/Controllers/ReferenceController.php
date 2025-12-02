@@ -182,7 +182,9 @@ class ReferenceController extends Controller
                 $organisationId = $organisations->first(fn($o) => str_contains(strtolower($o->nom), $sis))->id;
             } catch (\Exception $e) {
                 $organisationId = null;
-                dd($sis);
+                return response()->json([
+                    'message' => "Organisation introuvable pour le SIS : $sis"
+                ], 500);
             }
 
             if ($organisationId == null) {
