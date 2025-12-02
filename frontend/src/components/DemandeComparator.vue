@@ -67,7 +67,10 @@ const maxNbTelephones = computed(() =>
     </thead>
     <tbody>
       <tr v-if="(computedDemande ?? []).length === 0">
-        <td :colspan="10 + maxNbGroupes + maxNbTelephones">Aucun sapeur</td>
+        <td :colspan="10 + maxNbGroupes + maxNbTelephones">
+          <span v-if="next.sapeurs.length === 0">Aucun sapeur</span>
+          <span v-else>Toutes les modifications ont été validées</span>
+        </td>
       </tr>
       <tr
         v-for="sapeur in computedDemande ?? []"
