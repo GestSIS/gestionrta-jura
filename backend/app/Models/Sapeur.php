@@ -41,6 +41,6 @@ class Sapeur extends Model
 
     public function moyensContact()
     {
-        return $this->hasMany(MoyenContact::class);
+        return $this->hasMany(MoyenContact::class)->orderBy('tri');
     }
 }
