@@ -40,14 +40,14 @@ const computedDemande = computed(() => ({
   ...demande.value,
   sapeurs: demande.value.sapeurs.map((s) => ({
     ...s,
-    uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`,
+    uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
   })),
 }));
 const computedReference = computed(() => ({
   ...reference.value,
   sapeurs: reference.value.sapeurs.map((s) => ({
     ...s,
-    uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`,
+    uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
   })),
 }));
 
