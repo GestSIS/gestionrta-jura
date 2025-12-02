@@ -16,29 +16,35 @@ export const compare = (previous, next) => {
         previous.sapeurs.map((s) => [s.uuid, s]),
     );
 
-    const compareAdresse = (s1, s2) =>
-        s1?.toLowerCase()?.trim()
-            .replaceAll("’", "'")
-            .replace("st-", "saint-")
-            .replace("ch. ", "chemin ")
-            .replace("rue de l'", "")
-            .replace("rte ", "route ")
-            .replace("rue de la ", "")
-            .replace("rue de ", "")
-            .replace("rue du ", "")
-            .replaceAll("-", "")
-            .replaceAll(" ", "") !==
-        s2?.toLowerCase()?.trim()
-            .replaceAll("’", "'")
-            .replace("st-", "saint-")
-            .replace("ch. ", "chemin ")
-            .replace("rue de l'", "")
-            .replace("rte ", "route ")
-            .replace("rue de la ", "")
-            .replace("rue de ", "")
-            .replace("rue du ", "")
-            .replaceAll("-", "")
-            .replaceAll(" ", "");
+    const startStringReplacements = {
+        "rue de la ": "",
+        "rue de l'": "",
+        "rue du ": "",
+        "rue de ": "",
+        "rue ": " ",
+        "ch. ": "chemin ",
+        "rte ": "route ",
+    }
+    const stringReplacement = {
+        "’": "'",
+        "st-": "saint-",
+        "-": "",
+        " ": "",
+    }
+
+    const applyReplacements = (s) =>
+        [
+            ...Object.entries(stringReplacement).map(([key, replacement]) => (string) => string.replaceAll(key, replacement)),
+            ...Object.entries(startStringReplacements).map(([key, replacement]) => (string) => {
+                if (string.toLowerCase().startsWith(key)) {
+                    return replacement + string.slice(key.length);
+                }
+                return string;
+            }),
+        ].reduce((str, fn) => fn(str), s?.toLowerCase()?.trim());
+
+
+    const compareAdresse = (s1, s2) => applyReplacements(s1) !== applyReplacements(s2);
     const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
     const diffSapeur = (s1, s2) => {
         const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
