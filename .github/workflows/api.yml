@@ -30,13 +30,13 @@ jobs:
           SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
 
       - name: Checkout the source
-        run: ssh staging "cd api.gestionrta-jura.ch && git pull"
+        run: ssh staging "cd gestionrta-jura.ch && git pull"
 
       - name: Install dependencies
-        run: ssh staging "cd api.gestionrta-jura.ch/backend && composer install --optimize-autoloader --no-dev"
+        run: ssh staging "cd gestionrta-jura.ch/backend && composer install --optimize-autoloader --no-dev"
 
       - name: Optimize build
-        run: ssh staging "cd api.gestionrta-jura.ch/backend && php artisan optimize"
+        run: ssh staging "cd gestionrta-jura.ch/backend && php artisan optimize"
 
       - name: Run migrations
-        run: ssh staging "cd api.gestionrta-jura.ch/backend && yes | php artisan migrate --force"
+        run: ssh staging "cd gestionrta-jura.ch/backend && yes | php artisan migrate --force"
