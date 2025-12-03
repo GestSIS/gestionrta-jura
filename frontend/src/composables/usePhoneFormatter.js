@@ -1,6 +1,9 @@
 export const formatPhoneNumber = (numero) => {
     if (!numero) return '';
-    let numStr = numero.toString().replace(/\s+/g, '');
+    let numStr = numero.toString()
+        .replace(/\s+/g, '')
+        .replaceAll('.', '')
+        .replaceAll('/', '');
     if (numStr[0] !== '+') {
         numStr = '+41' + numStr.slice(1);
     }
