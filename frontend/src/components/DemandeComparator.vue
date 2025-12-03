@@ -56,7 +56,7 @@ const maxNbTelephones = computed(() =>
         <th>Prénom</th>
         <th>Date de naissance</th>
         <!-- <th>Email</th> -->
-        <!-- <th>Fonction</th> -->
+        <th>Fonction</th>
         <th>Localité</th>
         <th>Adresse</th>
         <th v-for="i in maxNbGroupes">Groupe {{ i }}</th>
