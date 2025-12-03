@@ -23,11 +23,12 @@ export const compare = (previous, next) => {
         "chemin ": "",
         "rte ": "route ",
         "route ": "",
-        "de la ": "",
-        "de l'": "",
         "des ": "",
         "de ": "",
         "du ": "",
+        "le ": "",
+        "la ": "",
+        "l'": "",
     }
     const stringReplacement = {
         "’": "'",
