@@ -115,6 +115,7 @@ class ReferenceController extends Controller
                     $nom = trim($item['Nom'] ?? '');
                     $prenom = trim($item['Prénom'] ?? '');
                     $dateNaissance = (($item['Naissance'] ?? '') !== '' && ($item['Naissance'] ?? '')[2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
+                    $item['no-import-rta'] = str_contains(str_replace(" ", "", strtolower($item['Naissance'] ?? '')), "import-rta:faux");
                     $item['date_naissance'] = $dateNaissance !== '' ? Carbon::createFromFormat('d.m.Y', $dateNaissance)->format('Y-m-d') : null;
                     $item['uuid'] = Str::slug("{$nom}_{$prenom}_{$dateNaissance}", '_');
                     $item['Groupe'] = explode(" ", $item['Groupes'])[0];
@@ -128,6 +129,7 @@ class ReferenceController extends Controller
         $start = microtime(true);
         $sisGrouped = collect($data)
             ->filter(fn($item) => strtolower(trim($item['Actif'] ?? '')) === 'vrai')
+            ->filter(fn($item) => !$item['no-import-rta'])
             ->groupBy('svcTypes_Description')
             ->map(
                 fn($group) =>
