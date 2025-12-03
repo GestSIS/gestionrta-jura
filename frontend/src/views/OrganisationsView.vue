@@ -59,6 +59,11 @@ const fields = [
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
               </button>
             </template>
+            <template #foot>
+              <tr>
+                <th :colspan="fields.length">Total: {{ organisations.length }}</th>
+              </tr>
+            </template>
           </base-table>
         </template>
       </base-card>
