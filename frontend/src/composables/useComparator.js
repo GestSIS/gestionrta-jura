@@ -26,6 +26,7 @@ export const compare = (previous, next) => {
         "de la ": "",
         "de l'": "",
         "des ": "",
+        "de ": "",
         "du ": "",
     }
     const stringReplacement = {
