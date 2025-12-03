@@ -84,9 +84,9 @@ const maxNbTelephones = computed(() =>
           {{ new Date(sapeur.date_naissance).toLocaleDateString('fr-CH').slice(0, 10) ?? '' }}
         </td>
         <!-- <td :class="{ 'text-warning': sapeur.diff?.email }">{{ sapeur.email }}</td> -->
-        <!-- <td :class="{ 'text-warning': sapeur.diff?.fonction }">
+        <td>
           {{ sapeur.fonction || '-' }}
-        </td> -->
+        </td>
         <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
         <td :class="{ 'text-success': sapeur.diff?.adresse }">
           {{ sapeur.adresse }}
