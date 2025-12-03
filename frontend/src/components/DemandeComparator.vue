@@ -113,15 +113,17 @@ const maxNbTelephones = computed(() =>
           >
             <FontAwesomeIcon
               :icon="['far', 'house']"
-              v-if="sapeur.diff?.moyens_contact?.[i - 1]?.type === 'Privé' || false"
+              v-if="(sapeur.diff ?? sapeur)?.moyens_contact?.[i - 1]?.type === 'Privé' || false"
             />
             <FontAwesomeIcon
               :icon="['fas', 'mobile-screen']"
-              v-else-if="sapeur.diff?.moyens_contact?.[i - 1]?.type === 'Mobile' || false"
+              v-else-if="
+                (sapeur.diff ?? sapeur)?.moyens_contact?.[i - 1]?.type === 'Mobile' || false
+              "
             />
             <FontAwesomeIcon
               :icon="['fas', 'industry']"
-              v-else-if="sapeur.diff?.moyens_contact?.[i - 1]?.type === 'Prof' || false"
+              v-else-if="(sapeur.diff ?? sapeur)?.moyens_contact?.[i - 1]?.type === 'Prof' || false"
             />
             {{
               formatPhoneNumber(
