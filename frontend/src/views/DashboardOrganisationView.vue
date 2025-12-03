@@ -3,6 +3,7 @@ import { computed, ref, watchEffect } from 'vue';
 import OrganisationService from '../api/OrganisationService';
 import DemandeService from '../api/DemandeService';
 import DemandeComparator from '../components/DemandeComparator.vue';
+import { formatPhoneNumber } from '../composables/usePhoneFormatter';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -36,25 +37,13 @@ watchEffect(async () => {
   loading.value = false;
 });
 
-const formatNumeroTel = (numero) => {
-  if (!numero) return '';
-  let numStr = numero.toString().replace(/\s+/g, '');
-  if (numStr[0] !== '+') {
-    numStr = '+41' + numStr.slice(1);
-  }
-  if (numStr.length === 12) {
-    numStr = `${numStr.slice(0, 3)} ${numStr.slice(3, 5)} ${numStr.slice(5, 8)} ${numStr.slice(8, 10)} ${numStr.slice(10, 12)}`;
-  }
-  return numStr;
-};
-
 const computedDemande = computed(() => ({
   ...demande.value,
   sapeurs: demande.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
     moyens_contact: s.moyens_contact
-      .map((m) => ({ ...m, numero: formatNumeroTel(m.numero) }))
+      .map((m) => ({ ...m, numero: formatPhoneNumber(m.numero) }))
       .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
   })),
 }));
@@ -64,7 +53,7 @@ const computedReference = computed(() => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
     moyens_contact: s.moyens_contact
-      .map((m) => ({ ...m, numero: formatNumeroTel(m.numero) }))
+      .map((m) => ({ ...m, numero: formatPhoneNumber(m.numero) }))
       .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
   })),
 }));

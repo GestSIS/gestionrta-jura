@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { compare } from '../composables/useComparator.js';
 import useAuth from '../composables/useAuth.js';
+import { formatPhoneNumber } from '../composables/usePhoneFormatter';
 
 const props = defineProps({
   next: {
@@ -96,7 +97,6 @@ const maxNbTelephones = computed(() =>
           <span
             :class="{
               'text-success': (sapeur.diff?.groupes ?? {})[i - 1]?.added,
-              'text-warning': (sapeur.diff?.groupes ?? {})[i - 1]?.updated,
               'text-danger text-decoration-line-through': (sapeur.diff?.groupes ?? {})[i - 1]
                 ?.removed,
             }"
@@ -107,27 +107,23 @@ const maxNbTelephones = computed(() =>
           <span
             :class="{
               'text-success': (sapeur.diff?.moyens_contact ?? {})[i - 1]?.added,
-              'text-warning': (sapeur.diff?.moyens_contact ?? {})[i - 1]?.updated,
               'text-danger text-decoration-line-through': (sapeur.diff?.moyens_contact ?? {})[i - 1]
                 ?.removed,
             }"
           >
             <FontAwesomeIcon
               :icon="['far', 'house']"
-              v-if="sapeur.moyens_contact?.[i - 1]?.type === 'Privé' || false"
+              v-if="sapeur.diff.moyens_contact?.[i - 1]?.type === 'Privé' || false"
             />
             <FontAwesomeIcon
               :icon="['fas', 'mobile-screen']"
-              v-else-if="sapeur.moyens_contact?.[i - 1]?.type === 'Mobile' || false"
+              v-else-if="sapeur.diff.moyens_contact?.[i - 1]?.type === 'Mobile' || false"
             />
             <FontAwesomeIcon
               :icon="['fas', 'industry']"
-              v-else-if="sapeur.moyens_contact?.[i - 1]?.type === 'Prof' || false"
+              v-else-if="sapeur.diff.moyens_contact?.[i - 1]?.type === 'Prof' || false"
             />
-            {{
-              (sapeur.moyens_contact[i - 1] ?? {})?.numero ??
-              sapeur.diff?.previous_moyens_contact[i - 1]
-            }}</span
+            {{ formatPhoneNumber((sapeur.diff.moyens_contact[i - 1] ?? {})?.numero ?? '') }}</span
           >
         </td>
         <td v-if="(props.next.statut === 0 && !isAdmin) || (isAdmin && props.next.statut >= 1)">

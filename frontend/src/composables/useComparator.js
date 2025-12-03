@@ -1,3 +1,4 @@
+import { formatPhoneNumber } from "./usePhoneFormatter";
 
 const fields = [
     { designation: 'Nom', key: 'nom' },
@@ -49,6 +50,7 @@ export const compare = (previous, next) => {
         const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
         diffBasicFields.push(['adresse', compareAdresse(s1.adresse, s2.adresse)]);
 
+        // Groupes
         const nextGroupes = new Set(s1.groupes.map((g) => g.numero));
         const previousGroupes = new Set(s2.groupes.map((g) => g.numero));
         const groupes = [...new Set([...nextGroupes, ...previousGroupes])];
@@ -59,29 +61,25 @@ export const compare = (previous, next) => {
             removed: !nextGroupes.has(g) && previousGroupes.has(g),
         }));
 
-        const nb = Math.max(s2.moyens_contact.length, s1.moyens_contact.length);
-        const indexes = [0, 1, 2].filter(i => i < nb);
-        s2.moyens_contact.sort();
-        const previousNumbers = indexes.map((i) => s2.moyens_contact[i]?.numero ?? null);
-        const nextNumbers = indexes.map((i) => s1.moyens_contact[i]?.numero ?? null);
-        const diffContacts = indexes.map((i) => ({
-            added: nextNumbers[i] !== null && previousNumbers[i] === null,
-            updated:
-                nextNumbers[i] !== null &&
-                previousNumbers[i] !== null &&
-                previousNumbers[i]?.replaceAll(' ', '').replace('+41', '0') !== nextNumbers[i]?.replaceAll(' ', '').replace('+41', '0'),
-            removed: nextNumbers[i] === null && previousNumbers[i] !== null,
-        }));
+        // Moyens de contact
+        const previousNumbers = new Set(s2.moyens_contact.map((m) => formatPhoneNumber(m.numero)));
+        const nextNumbers = new Set(s1.moyens_contact.map((m) => formatPhoneNumber(m.numero)));
+        const removed = [...previousNumbers].filter((n) => !nextNumbers.has(n));
+        const added = [...nextNumbers].filter((n) => !previousNumbers.has(n));
+
+        const diffMoyensContact = [
+            ...s1.moyens_contact.map((m) => ({ ...m, added: added.includes(formatPhoneNumber(m.numero)), removed: false })),
+            ...s2.moyens_contact.filter((m) => removed.includes(formatPhoneNumber(m.numero))).map((m) => ({ ...m, removed: true, added: false })),
+        ]
 
         return Object.fromEntries([
             ['updated', diffBasicFields.some(k => k[1] === true) ||
-                diffContacts.some(c => c.added || c.updated || c.removed) ||
+                diffMoyensContact.some(c => c.added || c.removed) ||
                 diffGroupes.some(g => g.added || g.removed)],
             ...diffBasicFields,
             ['old_adresse', s2.adresse],
             ['groupes', diffGroupes],
-            ['moyens_contact', diffContacts],
-            ['previous_moyens_contact', previousNumbers],
+            ['moyens_contact', diffMoyensContact],
         ]);
     };
 
