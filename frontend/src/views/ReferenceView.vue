@@ -16,7 +16,7 @@ const loadData = async (reload = true) => {
   ReferenceService.getReference;
   if (reload) {
     loading.value = true;
-    OrganisationService.getReference(organisationId.value).then(({ data }) => {
+    await OrganisationService.getReference(organisationId.value).then(({ data }) => {
       reference.value = data.data ?? { sapeurs: [] };
     });
     loading.value = false;
@@ -87,8 +87,13 @@ const maxNbMoyensContacts = computed(() => {
             @change="loadData"
           />
         </template>
-        <template #body-table v-if="!loading">
-          <p v-if="(reference.sapeurs?.length ?? 0) === 0">
+        <template #body-table>
+          <div v-if="loading" class="p-3 d-flex justify-content-center">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Chargement...</span>
+            </div>
+          </div>
+          <p v-else-if="(reference.sapeurs?.length ?? 0) === 0">
             Aucune référence pour cette organisation
           </p>
           <table class="table table-sm" v-else>
