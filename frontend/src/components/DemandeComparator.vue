@@ -123,7 +123,11 @@ const maxNbTelephones = computed(() =>
               :icon="['fas', 'industry']"
               v-else-if="sapeur.diff?.moyens_contact?.[i - 1]?.type === 'Prof' || false"
             />
-            {{ formatPhoneNumber((sapeur.diff?.moyens_contact[i - 1] ?? {})?.numero ?? '') }}</span
+            {{
+              formatPhoneNumber(
+                ((sapeur.diff ?? sapeur)?.moyens_contact[i - 1] ?? {})?.numero ?? '',
+              )
+            }}</span
           >
         </td>
         <td v-if="(props.next.statut === 0 && !isAdmin) || (isAdmin && props.next.statut >= 1)">
