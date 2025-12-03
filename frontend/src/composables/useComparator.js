@@ -18,13 +18,15 @@ export const compare = (previous, next) => {
     );
 
     const startStringReplacements = {
-        "rue de la ": "",
-        "rue de l'": "",
-        "rue du ": "",
-        "rue de ": "",
-        "rue ": " ",
+        "rue ": "",
         "ch. ": "chemin ",
+        "chemin ": "",
         "rte ": "route ",
+        "route ": "",
+        "de la ": "",
+        "de l'": "",
+        "des ": "",
+        "du ": "",
     }
     const stringReplacement = {
         "’": "'",
