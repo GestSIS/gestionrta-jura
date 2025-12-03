@@ -55,7 +55,7 @@ const computedDemande = computed(() => ({
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
     moyens_contact: s.moyens_contact
       .map((m) => ({ ...m, numero: formatNumeroTel(m.numero) }))
-      .sort((a, b) => formatNumeroTel(a.numero).localeCompare(formatNumeroTel(b.numero))),
+      .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
   })),
 }));
 const computedReference = computed(() => ({
@@ -65,7 +65,7 @@ const computedReference = computed(() => ({
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
     moyens_contact: s.moyens_contact
       .map((m) => ({ ...m, numero: formatNumeroTel(m.numero) }))
-      .sort((a, b) => a.numero.localeCompare(b.numero)),
+      .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
   })),
 }));
 

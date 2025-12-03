@@ -111,7 +111,20 @@ const maxNbTelephones = computed(() =>
               'text-danger text-decoration-line-through': (sapeur.diff?.moyens_contact ?? {})[i - 1]
                 ?.removed,
             }"
-            >{{
+          >
+            <FontAwesomeIcon
+              :icon="['far', 'house']"
+              v-if="sapeur.moyens_contact?.[i - 1]?.type === 'Privé' || false"
+            />
+            <FontAwesomeIcon
+              :icon="['fas', 'mobile-screen']"
+              v-else-if="sapeur.moyens_contact?.[i - 1]?.type === 'Mobile' || false"
+            />
+            <FontAwesomeIcon
+              :icon="['fas', 'industry']"
+              v-else-if="sapeur.moyens_contact?.[i - 1]?.type === 'Prof' || false"
+            />
+            {{
               (sapeur.moyens_contact[i - 1] ?? {})?.numero ??
               sapeur.diff?.previous_moyens_contact[i - 1]
             }}</span

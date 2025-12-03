@@ -14,17 +14,23 @@ import {
   faSortUp,
   faSortDown,
   faFileArrowDown,
-  faDownload
+  faDownload,
+  faMobileScreen,
+  faIndustry,
 } from '@fortawesome/free-solid-svg-icons';
 
 import {
   faEdit,
   faTrashAlt,
   faQuestionCircle,
-  faEye
+  faEye,
+  faHouse,
 } from '@fortawesome/free-regular-svg-icons';
 
 library.add(
+  faIndustry,
+  faMobileScreen,
+  faHouse,
   faDownload,
   faUser,
   faBell,
