@@ -140,7 +140,7 @@ class ReferenceController extends Controller
                         'adresse' => ($items->first()['Rue'] ?? '') . ' ' . ($items->first()['No'] ?? ''),
                         'localite' => $items->first()['Localité'] ?? '',
                         'fonction' => substr($items->first()['Fonction'] ?? '', 0, 50),
-                        'groupes' => $items->pluck('Groupe')->filter(fn($g) => is_numeric($g) && (int) $g == $g)->unique()->values(),
+                        'groupes' => $items->pluck('Groupe')->filter(fn($g) => is_numeric($g[0]))->unique()->values(),
                         'moyens' => $items
                             ->filter(fn($i) => $i['TypeMoyen'] !== 'Courriel' && $i['TypeMoyen'] !== '3')
                             ->map(fn($m) => [
