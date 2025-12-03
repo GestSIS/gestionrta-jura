@@ -60,7 +60,6 @@ const reset = async () => {
   <div class="centered">
     <form class="text-center form-signin d-grid" @submit.prevent="reset">
       <div :class="{ conditional: true }"></div>
-      <!--<img class="mb-4" src="http://gestsis.ch/images/gestsis.gif" alt="" width="72" height="72">-->
       <h1 class="h3 mb-3">Réinitialisation de votre mot de passe</h1>
       <template v-if="!reseted">
         <label for="inputPassword" class="visually-hidden">Mot de passe</label>
@@ -107,7 +106,7 @@ const reset = async () => {
           </p>
         </div>
       </template>
-      <p class="mt-5 mb-3 text-muted">© GestSIS {{ new Date().getFullYear() }}</p>
+      <p class="mt-5 mb-3 text-muted">©GestionRTA-Jura {{ new Date().getFullYear() }}</p>
 
       <router-link :to="{ name: 'login' }" class="btn btn-link is-active">Se connecter</router-link>
     </form>

@@ -75,7 +75,7 @@ const router = createRouter({
     {
       path: '/utilisateur',
       name: 'utilisateur',
-      component: () => import('../views/UserView.vue')
+      component: () => import('../views/UserParamView.vue')
     },
     {
       path: '/contact',

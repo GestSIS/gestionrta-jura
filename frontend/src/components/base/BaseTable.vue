@@ -161,7 +161,7 @@ const toCvs = () => {
   var encodedUri = encodeURI(data);
   var link = document.createElement('a');
   link.setAttribute('href', encodedUri);
-  link.setAttribute('download', 'export_gestsis.csv');
+  link.setAttribute('download', 'export_rta.csv');
   document.body.appendChild(link); // Required for FF
   link.click();
 };

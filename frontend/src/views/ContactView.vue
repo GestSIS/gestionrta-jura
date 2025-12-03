@@ -50,26 +50,16 @@
             </li>
             <li><a href="https://www.eca-jura.ch/" target="_blank">ECA-Jura</a></li>
             <li><a href="https://www.jura.ch/" target="_blank">Canton du Jura</a></li>
-            <li>
-              <a href="https://gestsis.ch/" target="_blank">GestSIS</a>
-            </li>
+            <li><a href="https://gestsis.ch/" target="_blank">GestSIS</a></li>
             <li><a href="https://www.crisd.ch/" target="_blank">CRISD</a></li>
-            <li>
-              <a href="https://www.pompiers-porrentruy.ch/" target="_blank">CRISP</a>
-            </li>
-            <li>
-              <a href="https://csp-tramelan.ch/" target="_blank">CR Tramelan</a>
-            </li>
+            <li><a href="https://www.pompiers-porrentruy.ch/" target="_blank">CRISP</a></li>
+            <li><a href="https://csp-tramelan.ch/" target="_blank">CR Tramelan</a></li>
             <li><a href="https://sis-hs.ch/" target="_blank">SIS Haute-Sorne</a></li>
             <li>
               <a href="http://sis-regional-basse-allaine.ch" target="_blank">SIS Basse-Allaine</a>
             </li>
-            <li>
-              <a href="https://pompiers-mont-terri.ch/" target="_blank">SIS Mont-Terri </a>
-            </li>
-            <li>
-              <a href="https://sis-vendline.ch/" target="_blank">SIS Vendline</a>
-            </li>
+            <li><a href="https://pompiers-mont-terri.ch/" target="_blank">SIS Mont-Terri </a></li>
+            <li><a href="https://sis-vendline.ch/" target="_blank">SIS Vendline</a></li>
           </ul>
         </template>
       </base-card>
