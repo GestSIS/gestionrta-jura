@@ -131,7 +131,10 @@ const fields = [
     >
       <base-card>
         <template #header>
-          <h5>{{ organisation?.nom }}</h5>
+          <div>
+            <h5>{{ organisation?.nom }}</h5>
+            <em>{{ organisation?.complement }}</em>
+          </div>
           <span v-if="latestDemande"
             >Demande soumise le:
             <em>{{ new Date(demande.soumise).toLocaleString('fr-CH').slice(0, 16) }}</em></span
