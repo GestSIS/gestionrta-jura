@@ -53,6 +53,17 @@ const save = () =>
           :class="{ 'is-invalid': errors['nom'] }"
         />
       </div>
+      <div class="mb-3">
+        <label for="complement">Complément</label>
+        <input
+          required
+          id="complement"
+          v-model="form.complement"
+          type="text"
+          class="form-control form-control-sm"
+          :class="{ 'is-invalid': errors['complement'] }"
+        />
+      </div>
       <base-select
         :required="true"
         :options="types"

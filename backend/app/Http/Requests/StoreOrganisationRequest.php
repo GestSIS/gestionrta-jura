@@ -23,6 +23,7 @@ class StoreOrganisationRequest extends FormRequest
     {
         return [
             'nom' => 'string|min:2',
+            'complement' => 'string|max:100',
             'type' => 'required|in:Centre de Renfort,SIS,SIS Entreprise',
         ];
     }

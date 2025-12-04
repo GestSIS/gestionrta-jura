@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Organisation extends Model
 {
     use HasFactory;
-    protected $fillable = ['nom', 'type'];
+    protected $fillable = ['nom', 'type', 'complement'];
 
     public function demandes()
     {

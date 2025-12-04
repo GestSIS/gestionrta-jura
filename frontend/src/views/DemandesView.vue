@@ -8,11 +8,14 @@ import OrganisationService from '../api/OrganisationService.js';
 import useNotification from '../composables/useNotification.js';
 
 const router = useRouter();
-const { isAdmin } = useAuth();
+const auth = useAuth();
 
 const loading = ref(true);
 OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data));
 
+const organisation = computed(() =>
+  organisations.value.find((o) => o.id == auth.user.value.organisation_id),
+);
 const demandes = ref([]);
 const organisations = ref([]);
 const loadData = async (reload = true) => {
@@ -28,7 +31,7 @@ const computedDemandes = computed(() =>
   demandes.value.map((d) => ({
     ...d,
     organisation: organisations.value.find((o) => o.id === d.organisation_id)?.nom,
-    statut_desc: (isAdmin.value
+    statut_desc: (auth.isAdmin.value
       ? { 1: 'A traiter', 2: 'Traitement en cours', 3: 'Traitée' }
       : { 0: "En cours d'édition", 1: 'Soumise', 2: 'Traitement en cours', 3: 'Traitée' })[
       d.statut
@@ -59,7 +62,7 @@ const remove = (demande) =>
 
 const fields = [
   { title: 'Date', key: 'soumise', type: 'datetime' },
-  ...(isAdmin.value ? [{ title: 'Organisation', key: 'organisation' }] : []),
+  ...(auth.isAdmin.value ? [{ title: 'Organisation', key: 'organisation' }] : []),
   { title: 'Statut', key: 'statut_desc' },
   { title: 'Actions', key: 'id', slot: 'actions' },
 ];
@@ -70,8 +73,16 @@ const fields = [
     <div class="col-12">
       <base-card>
         <template #header>
-          <h2>Demandes</h2>
-          <button v-if="!isAdmin" type="button" class="btn btn-outline-primary" @click="create()">
+          <div>
+            <h2>Demandes</h2>
+            <h4>{{ organisation?.nom }}</h4>
+          </div>
+          <button
+            v-if="!auth.isAdmin"
+            type="button"
+            class="btn btn-outline-primary"
+            @click="create()"
+          >
             Nouvelle demande
           </button>
         </template>
@@ -87,7 +98,7 @@ const fields = [
                 </button>
               </router-link>
               <button
-                v-if="isAdmin || rowData.statut === 0"
+                v-if="auth.isAdmin || rowData.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0"
                 @click="remove(rowData)"

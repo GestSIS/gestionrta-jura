@@ -29,6 +29,7 @@ const remove = (organisation) =>
 const fields = [
   { title: 'Nom', key: 'nom' },
   { title: 'Type', key: 'type' },
+  { title: 'Complément', key: 'complement' },
   { title: 'Actions', key: 'id', slot: 'actions' },
 ];
 </script>

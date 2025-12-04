@@ -24,6 +24,7 @@ class UpdateOrganisationRequest extends FormRequest
     {
         return [
             'nom' => 'string|min:2',
+            'complement' => 'string|max:100',
             'type' => 'required|in:SIS,SIS Entreprise,Centre de Renfort,Autre',
         ];
     }
