@@ -3,6 +3,7 @@ import { ref, computed } from 'vue';
 import useAuth from '../composables/useAuth.js';
 import ReferenceService from '../api/ReferenceService.js';
 import OrganisationService from '../api/OrganisationService.js';
+import { formatPhoneNumber } from '../composables/usePhoneFormatter.js';
 
 const { isAdmin, user } = useAuth();
 
@@ -51,6 +52,7 @@ const computedReference = computed(() => {
   }));
 });
 
+const organisation = computed(() => organisations.value.find((o) => o.id === organisationId.value));
 const maxNbMoyensContacts = computed(() => {
   return Math.max(
     ...computedReference.value.map((g) =>
@@ -68,6 +70,7 @@ const maxNbMoyensContacts = computed(() => {
         <template #header>
           <div>
             <h2>Document de commandement</h2>
+            <h4>{{ organisation?.nom }}</h4>
             <p v-if="reference.created_at">
               Données d'alarmes au
               <em>{{
@@ -100,7 +103,7 @@ const maxNbMoyensContacts = computed(() => {
             <template v-for="groupe in computedReference" :key="groupe.numero">
               <thead>
                 <tr>
-                  <th :colspan="7 + maxNbMoyensContacts" class="table-secondary">
+                  <th :colspan="8 + maxNbMoyensContacts" class="table-secondary">
                     Groupe {{ groupe.numero }}
                   </th>
                 </tr>
@@ -113,6 +116,7 @@ const maxNbMoyensContacts = computed(() => {
                   <th>Adresse</th>
                   <th>Email</th>
                   <th :colspan="maxNbMoyensContacts">Téléphones</th>
+                  <th>Groupes</th>
                 </tr>
               </thead>
               <tbody>
@@ -127,13 +131,26 @@ const maxNbMoyensContacts = computed(() => {
                   <td>{{ sapeur.adresse }}</td>
                   <td>{{ sapeur.email }}</td>
                   <td v-for="i in maxNbMoyensContacts" :key="i">
-                    {{ sapeur.moyens_contact?.[i - 1]?.numero || '' }}
+                    <FontAwesomeIcon
+                      :icon="['far', 'house']"
+                      v-if="sapeur?.moyens_contact?.[i - 1]?.type === 'Privé' || false"
+                    />
+                    <FontAwesomeIcon
+                      :icon="['fas', 'mobile-screen']"
+                      v-else-if="sapeur?.moyens_contact?.[i - 1]?.type === 'Mobile' || false"
+                    />
+                    <FontAwesomeIcon
+                      :icon="['fas', 'industry']"
+                      v-else-if="sapeur?.moyens_contact?.[i - 1]?.type === 'Prof' || false"
+                    />
+                    {{ formatPhoneNumber(sapeur?.moyens_contact?.[i - 1]?.numero || '') }}
                   </td>
+                  <td>{{ sapeur.groupes.map((g) => g.numero).join(', ') }}</td>
                 </tr>
               </tbody>
               <tbody>
                 <tr>
-                  <td :colspan="7 + maxNbMoyensContacts">
+                  <td :colspan="8 + maxNbMoyensContacts">
                     Nombre sapeurs:
                     <strong>{{ groupe.sapeurs.length }}</strong>
                   </td>
@@ -142,7 +159,7 @@ const maxNbMoyensContacts = computed(() => {
             </template>
             <tfoot v-if="reference.sapeurs?.length">
               <tr>
-                <th :colspan="7 + maxNbMoyensContacts">
+                <th :colspan="8 + maxNbMoyensContacts">
                   Effectif total: {{ reference.sapeurs?.length }}
                 </th>
               </tr>
