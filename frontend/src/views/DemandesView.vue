@@ -78,7 +78,7 @@ const fields = [
             <h4>{{ organisation?.nom }}</h4>
           </div>
           <button
-            v-if="!auth.isAdmin"
+            v-if="!auth.isAdmin.value"
             type="button"
             class="btn btn-outline-primary"
             @click="create()"
