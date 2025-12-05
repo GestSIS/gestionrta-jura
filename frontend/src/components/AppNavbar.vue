@@ -37,7 +37,7 @@ const logout = async () => {
 
 <template>
   <nav
-    class="navbar navbar-expand-lg bg-dark border-bottom border-left justify-content-between"
+    class="navbar navbar-expand-lg bg-dark border-bottom border-left justify-content-between d-print-none"
     data-bs-theme="dark"
   >
     <div class="container-fluid">
