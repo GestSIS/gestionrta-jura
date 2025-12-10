@@ -1,9 +1,10 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import DemandeService from '../api/DemandeService.js';
 import useAuth from '../composables/useAuth.js';
 import useModal from '../composables/useModal.js';
 import DemandeComparator from '../components/DemandeComparator.vue';
+import OrganisationService from '../api/OrganisationService.js';
 
 const { id } = defineProps({
   id: {
@@ -17,6 +18,12 @@ const { isAdmin } = useAuth();
 const loading = ref(true);
 const demande = ref({ statut: 0, sapeurs: [] });
 const demandePrecedente = ref({ sapeurs: [] });
+const organisations = ref([]);
+OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data));
+
+const organisation = computed(() =>
+  organisations.value.find((o) => o.id == demande.value?.organisation_id),
+);
 
 const loadData = async (reload = true) => {
   if (reload) {
@@ -78,8 +85,11 @@ const soumettre = () =>
     <div class="col-12">
       <base-card>
         <template #header>
-          <h2>Sapeurs</h2>
-          <span v-if="demande.statut === 1"
+          <div>
+            <h3>Demande</h3>
+            <h5>{{ organisation?.nom }}</h5>
+          </div>
+          <span v-if="demande.statut >= 1"
             >Demande soumise le:
             <em>{{ new Date(demande.soumise).toLocaleString('fr-CH').slice(0, 16) }}</em></span
           >

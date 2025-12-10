@@ -5,7 +5,6 @@ namespace App\Console\Commands;
 use App\Models\Demande;
 use App\Models\DemandeStatut;
 use App\Models\Organisation;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
