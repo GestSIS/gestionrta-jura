@@ -55,8 +55,8 @@ export const compare = (previous, next) => {
         diffBasicFields.push(['adresse', compareAdresse(s1.adresse, s2.adresse)]);
 
         // Groupes
-        const nextGroupes = new Set(s1.groupes.map((g) => g.numero));
-        const previousGroupes = new Set(s2.groupes.map((g) => g.numero));
+        const nextGroupes = new Set(s1.groupes.map((g) => g.numero.toLowerCase()));
+        const previousGroupes = new Set(s2.groupes.map((g) => g.numero.toLowerCase()));
         const groupes = [...new Set([...nextGroupes, ...previousGroupes])];
         groupes.sort();
         const diffGroupes = groupes.map((g) => ({
