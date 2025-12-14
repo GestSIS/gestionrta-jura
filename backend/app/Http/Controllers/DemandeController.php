@@ -92,17 +92,26 @@ class DemandeController extends Controller
         } else {
             $demande = Demande::create([
                 'organisation_id' => $organisationId,
-                'statut' => $soumettre ? DemandeStatut::Soumise->value : DemandeStatut::Edition->value,
-                'soumise' => $soumettre ? Carbon::now() : null,
+                'statut' => DemandeStatut::Edition->value,
+                'soumise' => null,
                 'message' => $data['message'] ?? '',
             ]);
 
             // Import data from latest demande
             $latestDemande = Demande::where('organisation_id', '=', $organisationId)
-                ->where('statut', '!=', DemandeStatut::Edition->value)
+                ->where('id', '!=', $demande->id)
+                ->where('statut', '!=', DemandeStatut::Reference->value)
                 ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
                 ->orderBy('created_at', 'desc')
                 ->first();
+            if ($latestDemande === null) {
+                $latestDemande = Demande::where('organisation_id', '=', $organisationId)
+                    ->where('id', '!=', $demande->id)
+                    ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
+                    ->orderBy('created_at', 'desc')
+                    ->first();
+            }
+
             if ($latestDemande !== null) {
                 foreach ($latestDemande->sapeurs as $sap) {
                     $sapeur = $demande->sapeurs()->create([...$sap->toArray(), 'traite' => false]);
