@@ -42,9 +42,15 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectUsersTo(function (Request $request) {
             if ($request->expectsJson()) {
-                throw new AlreadyAuthenticatedException();
+                return response()->json(['message' => 'Already authenticated.'], 200);
             }
+            return '/';
+        });
 
+        $middleware->redirectGuestsTo(function (Request $request) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => 'Unauthenticated.'], 401);
+            }
             return '/';
         });
     })

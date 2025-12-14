@@ -11,9 +11,9 @@ const request = {
     const api = axios.create({
       baseURL: API_URL,
       headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
         'Access-Control-Allow-Origin': '*',
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
       },
     });
 
@@ -25,9 +25,9 @@ const request = {
       baseURL: API_URL,
       responseType: 'arraybuffer', //TODO: next fix this bug to be able to handle error message in json format
       headers: {
-        Accept: 'application/pdf,application/vnd.ms-excel',
-        'Content-Type': 'application/json',
         'Access-Control-Allow-Origin': '*',
+        'Content-Type': 'application/json',
+        'Accept': 'application/pdf,application/vnd.ms-excel',
       },
     });
 

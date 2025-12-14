@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "14.12.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Amélioration du système de reconnexion après expiration de la session"
+      ]
+    },
+    {
       "date": "01.12.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",
