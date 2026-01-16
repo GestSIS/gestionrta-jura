@@ -137,7 +137,7 @@ const maxNbTelephones = computed(() =>
         </td>
       </tr>
     </tbody>
-    <tfoot v-if="next.statut === 0">
+    <tfoot v-if="next.statut >= 1">
       <tr>
         <td :colspan="10 + maxNbGroupes + maxNbTelephones">
           Nb sapeurs: <strong>{{ next.sapeurs.length }}</strong>
