@@ -10,7 +10,8 @@
         "Affichage des sapeurs hors effectif dans les documents de commandement",
         "Documents de commandement, amélioration du tri des groupes avec suffixe",
         "Ajout `en traitement le`, `traitée le` pour les demandes",
-        "Ajout `abo rapport mob SMS` dans les documents de commandement"
+        "Ajout `abo rapport mob SMS` dans les documents de commandement",
+        "Affichage des initiales de l'utilisateur connecté en haut à droite"
       ]
     },
     {

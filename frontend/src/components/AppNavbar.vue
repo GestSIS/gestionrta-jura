@@ -27,7 +27,7 @@ const parametres = () => {
   router.push({ name: 'utilisateur' });
 };
 
-const { logout: authLogout, isAdmin } = useAuth();
+const { logout: authLogout, isAdmin, user } = useAuth();
 const logout = async () => {
   await authLogout();
   await nextTick();
@@ -81,7 +81,8 @@ const logout = async () => {
           menu-class="dropdown-menu-end position-absolute"
         >
           <template #title>
-            <font-awesome-icon :icon="['fas', 'user']" />
+            <FontAwesomeIcon :icon="['far', 'circle']" />
+            {{ user.name.at(0, '') + user.lastname.at(0, '') }}
           </template>
           <template #default>
             <button class="dropdown-item" @click="parametres">Paramètres</button>
@@ -160,6 +161,7 @@ const logout = async () => {
           >
             <template #title>
               <font-awesome-icon :icon="['fas', 'user']" />
+              {{ user.name.at(0, '') + user.lastname.at(0, '') }}
             </template>
             <template #default>
               <button class="dropdown-item" @click="parametres">Paramètres</button>
