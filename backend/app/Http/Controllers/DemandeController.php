@@ -188,10 +188,12 @@ class DemandeController extends Controller
         }
 
         $data = $request->validated();
-
+        // dd($data['statut']);
         $demande->update([
             'statut' => $data['statut'],
             'updated_at' => Carbon::now(),
+            'en_traitement' => $data['statut'] === DemandeStatut::EnCours->value ? Carbon::now() : $demande->en_traitement,
+            'traitee' => $data['statut'] === DemandeStatut::Traitee->value ? Carbon::now() : null,
         ]);
         $demande = $demande->refresh();
         return ["data" => $demande];

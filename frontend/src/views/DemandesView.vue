@@ -61,7 +61,9 @@ const remove = (demande) =>
     .then(loadData);
 
 const fields = [
-  { title: 'Date', key: 'soumise', type: 'datetime' },
+  { title: 'Soumise le', key: 'soumise', type: 'datetime' },
+  { title: 'Traitement en cours le', key: 'en_traitement', type: 'datetime' },
+  { title: 'Traitée le', key: 'traitee', type: 'datetime' },
   ...(auth.isAdmin.value ? [{ title: 'Organisation', key: 'organisation' }] : []),
   { title: 'Statut', key: 'statut_desc' },
   { title: 'Actions', key: 'id', slot: 'actions' },

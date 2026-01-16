@@ -25,6 +25,8 @@ class Demande extends Model
         'soumise',
         'message',
         'updated_at',
+        'en_traitement',
+        'traitee',
     ];
 
     public function organisation()

@@ -72,19 +72,39 @@ const setStatut = async (event) => {
   demandes.value
     .filter((d) => d.statut !== 3 && d.id !== demande.value.id)
     .forEach(async (d) => {
-      await DemandeService.updateDemandeStatut({ id: d.id, statut: newStatut });
-      d.statut = newStatut;
+      const { data: updatedDemande } = await DemandeService.updateDemandeStatut({
+        id: d.id,
+        statut: newStatut,
+      });
+      d.statut = updatedDemande.data.statut;
+      d.en_traitement = updatedDemande.data.en_traitement;
+      d.traitee = updatedDemande.data.traitee;
     });
 
-  await DemandeService.updateDemandeStatut({ id: demande.value.id, statut: newStatut });
-  demande.value.statut = newStatut;
+  const { data: updatedDemande } = await DemandeService.updateDemandeStatut({
+    id: demande.value.id,
+    statut: newStatut,
+  });
+  demande.value.statut = updatedDemande.data.statut;
+  demande.value.en_traitement = updatedDemande.data.en_traitement;
+  demande.value.traitee = updatedDemande.data.traitee;
+
   demandes.value = demandes.value.map((d) =>
-    d.id === demande.value.id ? { ...d, statut: newStatut } : d,
+    d.id === demande.value.id
+      ? {
+          ...d,
+          statut: demande.value.statut,
+          en_traitement: demande.value.en_traitement,
+          traitee: demande.value.traitee,
+        }
+      : d,
   );
 };
 
 const fields = [
-  { title: 'Date', key: 'soumise', type: 'datetime' },
+  { title: 'Soumise le', key: 'soumise', type: 'datetime' },
+  { title: 'Traitement en cours le', key: 'en_traitement', type: 'datetime' },
+  { title: 'Traitée le', key: 'traitee', type: 'datetime' },
   { title: 'Statut', key: 'statut_desc' },
   { title: 'Actions', slot: 'actions' },
 ];
