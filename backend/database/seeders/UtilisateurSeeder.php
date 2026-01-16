@@ -16,15 +16,15 @@ class UtilisateurSeeder extends Seeder
         User::insert([
             [
                 'name' => 'Administrator',
-                'email' => 'test@gmail.com',
-                'password' => Hash::make('apptest'),
+                'email' => 'admin@jura.ch',
+                'password' => Hash::make('123456'),
                 'admin' => true,
                 'organisation_id' => null,
             ],
             [
                 'name' => 'User',
-                'email' => 'yep@gmail.com',
-                'password' => Hash::make('apptest'),
+                'email' => 'sis@jura.ch',
+                'password' => Hash::make('123456'),
                 'admin' => false,
                 'organisation_id' => 1,
             ]
