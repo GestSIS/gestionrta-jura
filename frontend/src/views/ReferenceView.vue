@@ -41,7 +41,7 @@ const computedReference = computed(() => {
         .map((g) => g.numero),
     ),
   ]
-    .sort((a, b) => a - b)
+    .sort((a, b) => a.toString().localeCompare(b.toString()))
     .map((numero) => ({ numero }));
 
   return groupes.map((g) => ({

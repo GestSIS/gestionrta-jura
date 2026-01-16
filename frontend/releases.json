@@ -7,7 +7,8 @@
       "changes": [
         "Mise à jour des liens dans la page contact",
         "Ajout exceptions pour la comparaison des adresses hors canton",
-        "Affichage des sapeurs hors effectif dans les documents de commandement"
+        "Affichage des sapeurs hors effectif dans les documents de commandement",
+        "Documents de commandement, amélioration du tri des groupes avec suffixe"
       ]
     },
     {
