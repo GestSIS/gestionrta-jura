@@ -152,7 +152,9 @@ const maxNbMoyensContacts = computed(() => {
                   <td>{{ sapeur.localite }}</td>
                   <td>{{ sapeur.adresse }}</td>
                   <td>{{ sapeur.email }}</td>
-                  <td>{{ sapeur.abo_rapport_mob }}</td>
+                  <td>
+                    <input type="checkbox" disabled :checked="sapeur.abo_rapport_mob" />
+                  </td>
                   <td v-for="i in maxNbMoyensContacts" :key="i">
                     <FontAwesomeIcon
                       :icon="['far', 'house']"

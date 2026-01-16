@@ -123,6 +123,7 @@ class ReferenceController extends Controller
                 })
             )
             ->values();
+
         $stats['3_transformation_donnees'] = round((microtime(true) - $start) * 1000, 2) . 'ms';
         $stats['3_nombre_lignes'] = $data->count();
 
@@ -217,6 +218,7 @@ class ReferenceController extends Controller
                     'localite' => $sapeur['localite'],
                     'date_naissance' => $sapeur['date_naissance'],
                     'hors_effectif' => $sapeur['hors_effectif'],
+                    'abo_rapport_mob' => $sapeur['abo_rapport_mob'],
                     'traite' => false,
                     'created_at' => now(),
                     'updated_at' => now(),
