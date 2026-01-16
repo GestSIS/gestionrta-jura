@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "16.01.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Mise à jour des liens dans la page contact"
+      ]
+    },
+    {
       "date": "14.12.2025",
       "version": "1.0",
       "app": "GestionRTA-Jura",

@@ -43,7 +43,7 @@
           <ul>
             <li>
               <a
-                href="https://wwws.jura.ch/DIN/POC/Operations-et-circulation/RTA-Jura/RTA-Jura-Reseau-de-Transmission-des-Alarmes-pour-le-Canton-du-Jura.html#"
+                href="https://www.jura.ch/fr/Autorites/Administration/DSJP/POC/Bureau-des-armes-alarmes-et-entreprises-de-securite/Alarmes/RTA-Jura/RTA-Jura-Reseau-de-Transmission-des-Alarmes-pour-le-Canton-du-Jura.html#"
                 target="_blank"
                 >Bureau RTA</a
               >
@@ -53,13 +53,14 @@
             <li><a href="https://gestsis.ch/" target="_blank">GestSIS</a></li>
             <li><a href="https://www.crisd.ch/" target="_blank">CRISD</a></li>
             <li><a href="https://www.pompiers-porrentruy.ch/" target="_blank">CRISP</a></li>
+            <li><a href="https://www.crism.ch/" target="_blank">CRISM</a></li>
             <li><a href="https://csp-tramelan.ch/" target="_blank">CR Tramelan</a></li>
             <li><a href="https://sis-hs.ch/" target="_blank">SIS Haute-Sorne</a></li>
-            <li>
-              <a href="http://sis-regional-basse-allaine.ch" target="_blank">SIS Basse-Allaine</a>
-            </li>
-            <li><a href="https://pompiers-mont-terri.ch/" target="_blank">SIS Mont-Terri </a></li>
+            <li><a href="https://sis6-12.ch/" target="_blank">SIS 6/12</a></li>
+            <li><a href="https://www.sis-val-terbi.ch/" target="_blank">SIS Val-Terbi</a></li>
             <li><a href="https://sis-vendline.ch/" target="_blank">SIS Vendline</a></li>
+            <li><a href="https://www.bfb-cipi.ch/fr/" target="_blank">CIPI</a></li>
+            <li><a href="https://www.118-info.ch/" target="_blank">118 info</a></li>
           </ul>
         </template>
       </base-card>
