@@ -36,6 +36,10 @@ export const compare = (previous, next) => {
         "-": "",
         " ": "",
     }
+    const adresseExceptions = [
+        "berne",
+        "france"
+    ]
 
     const applyReplacements = (s) =>
         [
@@ -48,7 +52,12 @@ export const compare = (previous, next) => {
             ...Object.entries(stringReplacement).map(([key, replacement]) => (string) => string.replaceAll(key, replacement)),
         ].reduce((str, fn) => fn(str), s?.toLowerCase()?.trim());
 
-    const compareAdresse = (s1, s2) => applyReplacements(s1) !== applyReplacements(s2);
+    const compareAdresse = (s1, s2) => {
+        if (s1.s?.toLowerCase()?.trim() in adresseExceptions || s2.s?.toLowerCase()?.trim() in adresseExceptions) {
+            return false;
+        }
+        return applyReplacements(s1) !== applyReplacements(s2);
+    }
     const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
     const diffSapeur = (s1, s2) => {
         const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
