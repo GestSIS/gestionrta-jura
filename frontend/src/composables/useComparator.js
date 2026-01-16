@@ -12,9 +12,11 @@ const fields = [
 ];
 
 export const compare = (previous, next) => {
-    const indexedNext = Object.fromEntries(next.sapeurs.map((s) => [s.uuid, s]));
+    const indexedNext = Object.fromEntries(
+        next.sapeurs.map((s) => [s.uuid, s]).filter(s => s.hors_effectif === false)
+    );
     const indexedPrevious = Object.fromEntries(
-        previous.sapeurs.map((s) => [s.uuid, s]),
+        previous.sapeurs.map((s) => [s.uuid, s]).filter(s => s.hors_effectif === false)
     );
 
     const startStringReplacements = {
@@ -97,9 +99,11 @@ export const compare = (previous, next) => {
     };
 
     let added = next.sapeurs
+        .filter(s => s.hors_effectif === false)
         .filter((s) => !indexedPrevious.hasOwnProperty(s.uuid))
         .map((s) => ({ ...s, added: true, computedGroupes: s.groupes }));
     let updated = next.sapeurs
+        .filter(s => s.hors_effectif === false)
         .filter((s) => indexedNext.hasOwnProperty(s.uuid) && indexedPrevious.hasOwnProperty(s.uuid))
         .map((s) => ({
             ...s,
@@ -107,6 +111,7 @@ export const compare = (previous, next) => {
             diff: diffSapeur(s, indexedPrevious[s.uuid]),
         }));
     let removed = previous.sapeurs
+        .filter(s => s.hors_effectif === false)
         .filter((s) => !indexedNext.hasOwnProperty(s.uuid))
         .map((s) => ({ ...s, removed: true, computedGroupes: s.groupes }));
     return [...updated, ...added, ...removed];

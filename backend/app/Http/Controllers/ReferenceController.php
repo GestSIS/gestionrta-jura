@@ -129,7 +129,6 @@ class ReferenceController extends Controller
         $start = microtime(true);
         $sisGrouped = collect($data)
             ->filter(fn($item) => strtolower(trim($item['Actif'] ?? '')) === 'vrai')
-            ->filter(fn($item) => !$item['no-import-rta'])
             ->groupBy('svcTypes_Description')
             ->map(
                 fn($group) =>
@@ -138,6 +137,7 @@ class ReferenceController extends Controller
                         'uuid' => $items->first()['uuid'] ?? '',
                         'nom' => $items->first()['Nom'] ?? '',
                         'prenom' => $items->first()['Prénom'] ?? '',
+                        'hors_effectif' => $items->first()['no-import-rta'] ?? false,
                         'date_naissance' => $items->first()['date_naissance'],
                         'adresse' => ($items->first()['Rue'] ?? '') . ' ' . ($items->first()['No'] ?? ''),
                         'localite' => $items->first()['Localité'] ?? '',
@@ -214,6 +214,7 @@ class ReferenceController extends Controller
                     'adresse' => $sapeur['adresse'],
                     'localite' => $sapeur['localite'],
                     'date_naissance' => $sapeur['date_naissance'],
+                    'hors_effectif' => $sapeur['hors_effectif'],
                     'traite' => false,
                     'created_at' => now(),
                     'updated_at' => now(),

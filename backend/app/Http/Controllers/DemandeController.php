@@ -101,7 +101,13 @@ class DemandeController extends Controller
             $latestDemande = Demande::where('organisation_id', '=', $organisationId)
                 ->where('id', '!=', $demande->id)
                 ->where('statut', '!=', DemandeStatut::Reference->value)
-                ->with(['sapeurs', 'sapeurs.groupes', 'sapeurs.moyensContact'])
+                ->with([
+                    'sapeurs' => function ($query) {
+                        $query->where('hors_effectif', '=', false);
+                    },
+                    'sapeurs.groupes',
+                    'sapeurs.moyensContact'
+                ])
                 ->orderBy('created_at', 'desc')
                 ->first();
             if ($latestDemande === null) {
