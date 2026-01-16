@@ -53,7 +53,7 @@ export const compare = (previous, next) => {
         ].reduce((str, fn) => fn(str), s?.toLowerCase()?.trim());
 
     const compareAdresse = (s1, s2) => {
-        if (s1.s?.toLowerCase()?.trim() in adresseExceptions || s2.s?.toLowerCase()?.trim() in adresseExceptions) {
+        if (adresseExceptions.includes(s1?.toLowerCase()?.trim()) || adresseExceptions.includes(s2?.toLowerCase()?.trim())) {
             return false;
         }
         return applyReplacements(s1) !== applyReplacements(s2);

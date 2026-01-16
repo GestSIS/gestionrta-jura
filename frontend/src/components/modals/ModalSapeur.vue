@@ -107,7 +107,7 @@ const types = [
           :class="{ 'is-invalid': errors['fonction'] }"
         />
       </div>
-      <div class="row mb-3">
+      <div class="mb-3">
         <label for="localite">Localité</label>
         <input
           required
