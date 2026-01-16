@@ -137,12 +137,12 @@ const maxNbTelephones = computed(() =>
         </td>
       </tr>
     </tbody>
-    <!-- <tfoot v-if="next.statut === 0">
+    <tfoot v-if="next.statut === 0">
       <tr>
         <td :colspan="10 + maxNbGroupes + maxNbTelephones">
-          <button class="btn btn-sm btn-primary" @click="ajoutSapeur">Ajout sapeur</button>
+          Nb sapeurs: <strong>{{ next.sapeurs.length }}</strong>
         </td>
       </tr>
-    </tfoot> -->
+    </tfoot>
   </table>
 </template>
