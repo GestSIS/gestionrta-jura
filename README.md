@@ -137,4 +137,4 @@ docker exec -it rta-db mysql -u rta -p
 
 ## 📝 Licence
 
-MIT
+AGPL-3.0
