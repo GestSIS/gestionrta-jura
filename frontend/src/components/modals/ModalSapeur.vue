@@ -129,7 +129,6 @@ const types = [
           :class="{ 'is-invalid': errors['adresse'] }"
         />
       </div>
-
       <div class="mb-3">
         <label>Groupes</label>
         <table class="table table-sm">
