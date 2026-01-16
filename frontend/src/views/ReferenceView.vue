@@ -124,7 +124,7 @@ const maxNbMoyensContacts = computed(() => {
             <template v-for="groupe in computedReference" :key="groupe.numero">
               <thead>
                 <tr>
-                  <th :colspan="8 + maxNbMoyensContacts" class="table-secondary">
+                  <th :colspan="9 + maxNbMoyensContacts" class="table-secondary">
                     Groupe {{ groupe.numero }}
                   </th>
                 </tr>
@@ -136,6 +136,7 @@ const maxNbMoyensContacts = computed(() => {
                   <th>Localité</th>
                   <th>Adresse</th>
                   <th>Email</th>
+                  <th>Abo rapport mob SMS</th>
                   <th :colspan="maxNbMoyensContacts">Téléphones</th>
                   <th>Groupes</th>
                 </tr>
@@ -151,6 +152,7 @@ const maxNbMoyensContacts = computed(() => {
                   <td>{{ sapeur.localite }}</td>
                   <td>{{ sapeur.adresse }}</td>
                   <td>{{ sapeur.email }}</td>
+                  <td>{{ sapeur.abo_rapport_mob }}</td>
                   <td v-for="i in maxNbMoyensContacts" :key="i">
                     <FontAwesomeIcon
                       :icon="['far', 'house']"
@@ -171,7 +173,7 @@ const maxNbMoyensContacts = computed(() => {
               </tbody>
               <tbody>
                 <tr>
-                  <td :colspan="8 + maxNbMoyensContacts">
+                  <td :colspan="9 + maxNbMoyensContacts">
                     Nombre sapeurs:
                     <strong>{{ groupe.sapeurs.length }}</strong>
                   </td>
@@ -180,7 +182,7 @@ const maxNbMoyensContacts = computed(() => {
             </template>
             <tfoot v-if="reference.sapeurs?.length">
               <tr>
-                <th :colspan="8 + maxNbMoyensContacts">
+                <th :colspan="9 + maxNbMoyensContacts">
                   Effectif total: {{ reference.sapeurs?.length }}
                 </th>
               </tr>

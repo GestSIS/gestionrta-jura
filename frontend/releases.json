@@ -9,7 +9,8 @@
         "Ajout exceptions pour la comparaison des adresses hors canton",
         "Affichage des sapeurs hors effectif dans les documents de commandement",
         "Documents de commandement, amélioration du tri des groupes avec suffixe",
-        "Ajout `en traitement le`, `traitée le` pour les demandes"
+        "Ajout `en traitement le`, `traitée le` pour les demandes",
+        "Ajout `abo rapport mob SMS` dans les documents de commandement"
       ]
     },
     {

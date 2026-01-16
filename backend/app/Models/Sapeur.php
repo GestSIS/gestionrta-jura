@@ -9,7 +9,7 @@ class Sapeur extends Model
 {
     use HasFactory;
 
-    protected $casts = ['traite' => 'boolean', 'hors_effectif' => 'boolean'];
+    protected $casts = ['traite' => 'boolean', 'hors_effectif' => 'boolean', 'abo_rapport_mob' => 'boolean'];
 
     protected $fillable = [
         'demande_id',
@@ -22,7 +22,8 @@ class Sapeur extends Model
         'localite',
         'date_naissance',
         'traite',
-        'hors_effectif'
+        'hors_effectif',
+        'abo_rapport_mob'
     ];
 
     public function organisation()

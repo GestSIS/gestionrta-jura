@@ -117,6 +117,7 @@ class ReferenceController extends Controller
                     $dateNaissance = (($item['Naissance'] ?? '') !== '' && ($item['Naissance'] ?? '')[2] === '.') ? substr(trim($item['Naissance'] ?? ''), 0, 10) : '';
                     $item['no-import-rta'] = str_contains(str_replace(" ", "", strtolower($item['Naissance'] ?? '')), "import-rta:faux");
                     $item['date_naissance'] = $dateNaissance !== '' ? Carbon::createFromFormat('d.m.Y', $dateNaissance)->format('Y-m-d') : null;
+                    $item['abo_rapport_mob'] = $item['Abo rapport mob SMS'] === 'Vrai';
                     $item['uuid'] = Str::slug("{$nom}_{$prenom}_{$dateNaissance}", '_');
                     $item['Groupe'] = explode(" ", $item['Groupes'])[0];
                 })
@@ -138,6 +139,7 @@ class ReferenceController extends Controller
                         'nom' => $items->first()['Nom'] ?? '',
                         'prenom' => $items->first()['Prénom'] ?? '',
                         'hors_effectif' => $items->first()['no-import-rta'] ?? false,
+                        'abo_rapport_mob' => $items->first()['abo_rapport_mob'] ?? false,
                         'date_naissance' => $items->first()['date_naissance'],
                         'adresse' => ($items->first()['Rue'] ?? '') . ' ' . ($items->first()['No'] ?? ''),
                         'localite' => $items->first()['Localité'] ?? '',
