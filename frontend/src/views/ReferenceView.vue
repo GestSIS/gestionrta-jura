@@ -41,7 +41,28 @@ const computedReference = computed(() => {
         .map((g) => g.numero),
     ),
   ]
-    .sort((a, b) => a.toString().localeCompare(b.toString()))
+    .sort((a, b) => {
+      // Extraire le numéro et le suffixe
+      const matchA = a.toString().match(/^(\d+)([A-Za-z]*)$/);
+      const matchB = b.toString().match(/^(\d+)([A-Za-z]*)$/);
+
+      if (!matchA || !matchB) {
+        return a.toString().localeCompare(b.toString());
+      }
+
+      const numA = parseInt(matchA[1], 10);
+      const numB = parseInt(matchB[1], 10);
+      const suffixA = matchA[2];
+      const suffixB = matchB[2];
+
+      // Trier d'abord par numéro
+      if (numA !== numB) {
+        return numA - numB;
+      }
+
+      // Puis par suffixe alphabétique
+      return suffixA.localeCompare(suffixB);
+    })
     .map((numero) => ({ numero }));
 
   return groupes.map((g) => ({
