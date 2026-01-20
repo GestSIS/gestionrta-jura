@@ -1,4 +1,4 @@
-import { formatPhoneNumber } from "./usePhoneFormatter";
+import { formatPhoneNumber } from './usePhoneFormatter';
 
 const fields = [
     { designation: 'Nom', key: 'nom' },
@@ -16,28 +16,27 @@ export const compare = (previous, next) => {
     const indexedPrevious = Object.fromEntries(previous.sapeurs.map((s) => [s.uuid, s]));
 
     const startStringReplacements = {
-        "rue ": "",
-        "ch. ": "chemin ",
-        "chemin ": "",
-        "rte ": "route ",
-        "route ": "",
-        "des ": "",
-        "de ": "",
-        "du ": "",
-        "le ": "",
-        "la ": "",
-        "l'": "",
-    }
+        'rue ': '',
+        'ch. ': 'chemin ',
+        'chemin ': '',
+        'rte ': 'route ',
+        'route ': '',
+        'des ': '',
+        'de ': '',
+        'du ': '',
+        'le ': '',
+        'la ': '',
+        "l'": '',
+    };
     const stringReplacement = {
-        "’": "'",
-        "st-": "saint-",
-        "-": "",
-        " ": "",
-    }
-    const adresseExceptions = [
-        "berne",
-        "france"
-    ]
+        '’': "'",
+        'st-': 'saint-',
+        '-': '',
+        ' ': '',
+    };
+    const localiteException = ['france'];
+    const adresseExceptions = ['berne', 'france'];
+    // TODO: Compare localite with exceptions
 
     const applyReplacements = (s) =>
         [
@@ -47,18 +46,35 @@ export const compare = (previous, next) => {
                 }
                 return string;
             }),
-            ...Object.entries(stringReplacement).map(([key, replacement]) => (string) => string.replaceAll(key, replacement)),
+            ...Object.entries(stringReplacement).map(
+                ([key, replacement]) =>
+                    (string) =>
+                        string.replaceAll(key, replacement),
+            ),
         ].reduce((str, fn) => fn(str), s?.toLowerCase()?.trim());
 
+    const compareLocalite = (s1, s2) => {
+        if (
+            localiteException.includes(s1?.toLowerCase()?.trim()) ||
+            localiteException.includes(s2?.toLowerCase()?.trim())
+        ) {
+            return false;
+        }
+        return compare(s1, s2);
+    };
     const compareAdresse = (s1, s2) => {
-        if (adresseExceptions.includes(s1?.toLowerCase()?.trim()) || adresseExceptions.includes(s2?.toLowerCase()?.trim())) {
+        if (
+            adresseExceptions.includes(s1?.toLowerCase()?.trim()) ||
+            adresseExceptions.includes(s2?.toLowerCase()?.trim())
+        ) {
             return false;
         }
         return applyReplacements(s1) !== applyReplacements(s2);
-    }
+    };
     const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
     const diffSapeur = (s1, s2) => {
         const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
+        diffBasicFields.push(['localite', compareLocalite(s1.localite, s2.localite)]);
         diffBasicFields.push(['adresse', compareAdresse(s1.adresse, s2.adresse)]);
 
         // Groupes
@@ -79,14 +95,23 @@ export const compare = (previous, next) => {
         const added = [...nextNumbers].filter((n) => !previousNumbers.has(n));
 
         const diffMoyensContact = [
-            ...s1.moyens_contact.map((m) => ({ ...m, added: added.includes(formatPhoneNumber(m.numero)), removed: false })),
-            ...s2.moyens_contact.filter((m) => removed.includes(formatPhoneNumber(m.numero))).map((m) => ({ ...m, removed: true, added: false })),
-        ]
+            ...s1.moyens_contact.map((m) => ({
+                ...m,
+                added: added.includes(formatPhoneNumber(m.numero)),
+                removed: false,
+            })),
+            ...s2.moyens_contact
+                .filter((m) => removed.includes(formatPhoneNumber(m.numero)))
+                .map((m) => ({ ...m, removed: true, added: false })),
+        ];
 
         return Object.fromEntries([
-            ['updated', diffBasicFields.some(k => k[1] === true) ||
-                diffMoyensContact.some(c => c.added || c.removed) ||
-                diffGroupes.some(g => g.added || g.removed)],
+            [
+                'updated',
+                diffBasicFields.some((k) => k[1] === true) ||
+                diffMoyensContact.some((c) => c.added || c.removed) ||
+                diffGroupes.some((g) => g.added || g.removed),
+            ],
             ...diffBasicFields,
             ['old_adresse', s2.adresse],
             ['groupes', diffGroupes],
@@ -111,4 +136,4 @@ export const compare = (previous, next) => {
         .map((s) => ({ ...s, removed: true, computedGroupes: s.groupes }))
         .filter((s) => s.hors_effectif === false);
     return [...updated, ...added, ...removed];
-}
+};
