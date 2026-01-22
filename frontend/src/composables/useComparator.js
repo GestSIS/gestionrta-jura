@@ -7,7 +7,7 @@ const fields = [
     // { designation: 'Email', key: 'email' },
     // { designation: 'Fonction', key: 'fonction' },
     // { designation: 'NPA', key: 'npa' },
-    { designation: 'Localité', key: 'localite' },
+    // { designation: 'Localité', key: 'localite' },
     // { designation: 'Adresse', key: 'adresse' },
 ];
 
