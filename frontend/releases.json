@@ -5,7 +5,8 @@
       "version": "1.0",
       "app": "GestionRTA-Jura",
       "changes": [
-        "Mise en évidence des demandes en cours de traitement dans le tableau de bord"
+        "Mise en évidence des demandes en cours de traitement dans le tableau de bord",
+        "Affichage du document de commandement depuis le tableau de bord"
       ]
     },
     {

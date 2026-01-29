@@ -4,6 +4,7 @@ import OrganisationService from '../api/OrganisationService';
 import DemandeService from '../api/DemandeService';
 import DemandeComparator from '../components/DemandeComparator.vue';
 import { formatPhoneNumber } from '../composables/usePhoneFormatter';
+import ReferenceViewer from '../components/ReferenceViewer.vue';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -16,7 +17,7 @@ const tab = ref('modifications');
 const afficherAll = ref(false);
 
 const loading = ref(true);
-const reference = ref(null);
+const reference = ref({ sapeurs: [] });
 const demande = ref({});
 const demandes = ref([]);
 const organisation = ref(null);
@@ -140,6 +141,20 @@ const fields = [
         Historique des demandes
       </button>
     </li>
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        :class="{ active: tab === 'reference' }"
+        id="reference-tab"
+        type="button"
+        role="tab"
+        aria-controls="reference"
+        aria-selected="false"
+        @click="tab = 'reference'"
+      >
+        Document de commandement
+      </button>
+    </li>
   </ul>
   <div class="tab-content" id="myTabContent">
     <div
@@ -246,6 +261,22 @@ const fields = [
               </router-link>
             </template>
           </base-table>
+        </template>
+      </base-card>
+    </div>
+    <div
+      class="tab-pane fade"
+      :class="{ 'show active': tab === 'reference' }"
+      id="reference"
+      role="tabpanel"
+      aria-labelledby="reference-tab"
+    >
+      <base-card>
+        <template #header>
+          <h5>{{ organisation?.nom }}</h5>
+        </template>
+        <template #body-table>
+          <reference-viewer :reference="reference" />
         </template>
       </base-card>
     </div>
