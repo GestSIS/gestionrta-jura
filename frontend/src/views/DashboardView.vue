@@ -57,6 +57,7 @@ const computedOrganisations = computed(() => {
     return {
       ...o,
       date: latestDemande ? latestDemande.soumise : null,
+      statut: latestDemande ? latestDemande.statut : null,
       statut_desc: latestDemande ? latestDemande.statut_desc : 'En attente',
     };
   });
@@ -70,6 +71,17 @@ const computedOrganisations = computed(() => {
   return orgs;
 });
 
+const rowClass = (rowData) => {
+  console.log(rowData);
+  switch (rowData.statut) {
+    case 1:
+      return 'table-danger';
+    case 2:
+      return 'table-warning';
+    default:
+      return '';
+  }
+};
 const fields = [
   { title: 'Organisation', key: 'nom' },
   { title: 'Dernière demande', key: 'date', type: 'datetime' },
@@ -86,7 +98,12 @@ const fields = [
           <h2>Tableau de bord</h2>
         </template>
         <template #body-table>
-          <base-table :loading="loading" :fields="fields" :data="computedOrganisations">
+          <base-table
+            :loading="loading"
+            :fields="fields"
+            :data="computedOrganisations"
+            :rowClass="rowClass"
+          >
             <template #actions="{ rowData }">
               <router-link
                 :to="{

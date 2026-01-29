@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "29.01.2025",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Mise en évidence des demandes en cours de traitement dans le tableau de bord"
+      ]
+    },
+    {
       "date": "16.01.2025",
       "version": "2.0",
       "app": "GestionRTA-Jura",

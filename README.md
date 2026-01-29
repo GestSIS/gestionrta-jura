@@ -123,17 +123,10 @@ docker exec -it rta-db mysql -u rta -p
 
 ## 📦 Structure du projet
 
-- `backend/` - Application Laravel (PHP 8.4)
-- `frontend/` - Application Vue.js 3
+- `backend/` - Application Laravel
+- `frontend/` - Application Vue.js
 - `doc/` - Documentation (Retype)
 - `docker-compose.yaml` - Configuration Docker
-
-## 🔧 Technologies
-
-- **Backend** : Laravel 12, PHP 8.4
-- **Frontend** : Vue.js 3, Bootstrap 5, Vite
-- **Base de données** : MySQL 8.3
-- **Documentation** : Retype
 
 ## 📝 Licence
 
