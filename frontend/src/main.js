@@ -5,6 +5,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import FloatingVue from 'floating-vue';
 
 // Layouts
 import DefaultLayout from './layouts/DefaultLayout.vue'
@@ -26,6 +27,7 @@ attempt()
   .then(() => {
     app
       .use(router)
+      .use(FloatingVue)
       .component('DefaultLayout', DefaultLayout)
       .component('EmptyLayout', EmptyLayout)
       .component('BaseCard', BaseCard)

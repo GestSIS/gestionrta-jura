@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BulkUploadFichierRequest;
 use App\Http\Requests\StoreFichierRequest;
 use App\Http\Requests\UpdateFichierRequest;
 use App\Models\Fichier;
@@ -157,6 +158,118 @@ class FichierController extends Controller
         return response()->json([
             'message' => 'Fichier mis à jour avec succès.',
             'fichier' => $fichier,
+        ]);
+    }
+
+    /**
+     * Upload ou mise à jour de plusieurs fichiers à la fois.
+     */
+    public function bulkUpload(BulkUploadFichierRequest $request)
+    {
+        $validated = $request->validated();
+
+        $files = $request->file('file');
+        $ids = $request->input('id', []);
+        $organisationIds = $request->input('organisation_id', []);
+
+        $results = [];
+        $errors = [];
+
+        foreach ($files as $index => $file) {
+            try {
+                $fichierId = $ids[$index] ?? null;
+                $organisationId = $organisationIds[$index] ?? null;
+
+                // Convertir chaîne vide en null
+                if ($organisationId === '') {
+                    $organisationId = null;
+                }
+
+                // Récupérer le nom et l'extension du fichier
+                $originalName = $file->getClientOriginalName();
+                $extension = $file->getClientOriginalExtension();
+                $baseName = pathinfo($originalName, PATHINFO_FILENAME);
+
+                $folder = 'fichiers/' . ($organisationId ?? 'sans_organisation');
+
+                // Si un ID est fourni, mise à jour du fichier existant
+                if ($fichierId) {
+                    $fichier = Fichier::find($fichierId);
+
+                    if (!$fichier) {
+                        $errors[] = [
+                            'index' => $index,
+                            'message' => "Fichier avec ID $fichierId introuvable.",
+                        ];
+                        continue;
+                    }
+
+                    // Vérifier les permissions
+                    $user = auth()->user();
+                    if (
+                        !$user->admin &&
+                        $fichier->organisation_id !== null &&
+                        $fichier->organisation_id !== $user->organisation_id
+                    ) {
+                        $errors[] = [
+                            'index' => $index,
+                            'message' => "Accès refusé pour le fichier ID $fichierId.",
+                        ];
+                        continue;
+                    }
+
+                    // Supprimer l'ancien fichier
+                    if (Storage::exists($fichier->uri)) {
+                        Storage::delete($fichier->uri);
+                    }
+
+                    // Stocker le nouveau fichier
+                    $finalUri = self::generateUniqueName($baseName, $extension, $folder);
+                    $newPath = $file->storeAs($folder, $finalUri);
+
+                    // Mettre à jour le fichier
+                    $fichier->update([
+                        'nom' => $originalName,
+                        'uri' => $newPath,
+                        'organisation_id' => $organisationId,
+                        'updated_at' => now(),
+                    ]);
+
+                    $results[] = [
+                        'action' => 'updated',
+                        'fichier' => $fichier,
+                    ];
+                } else {
+                    // Créer un nouveau fichier
+                    $finalUri = self::generateUniqueName($baseName, $extension, $folder);
+                    $path = $file->storeAs($folder, $finalUri);
+
+                    $fichier = Fichier::create([
+                        'nom' => $originalName,
+                        'uri' => $path,
+                        'organisation_id' => $organisationId,
+                    ]);
+
+                    $results[] = [
+                        'action' => 'created',
+                        'fichier' => $fichier,
+                    ];
+                }
+            } catch (\Exception $e) {
+                $errors[] = [
+                    'index' => $index,
+                    'message' => $e->getMessage(),
+                ];
+            }
+        }
+
+        return response()->json([
+            'message' => 'Upload multiple terminé.',
+            'success' => $results,
+            'errors' => $errors,
+            'total' => count($files),
+            'success_count' => count($results),
+            'error_count' => count($errors),
         ]);
     }
 

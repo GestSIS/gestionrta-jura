@@ -30,6 +30,7 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         // Fichiers - gestion pour admins
         Route::resource('fichiers', FichierController::class)->only(['store', 'destroy']);
         Route::post('fichiers/{fichier}', [FichierController::class, 'update'])->name('fichiers.update');
+        Route::put('fichiers', [FichierController::class, 'bulkUpload'])->name('fichiers.bulk-upload');
 
         Route::resource('organisations.demandes', OrganisationDemandeController::class)->only(['index']);
         Route::get('organisations/{organisationId}/latest-demande', [OrganisationDemandeController::class, 'latest'])->name('demandes.latest');

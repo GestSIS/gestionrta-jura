@@ -1,3 +1,4 @@
 @import './base.css';
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'awesome-notifications/dist/style.css';
+@import 'floating-vue/dist/style.css';

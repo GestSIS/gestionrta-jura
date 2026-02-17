@@ -62,10 +62,9 @@ const selected = (node) => {
   }
 };
 
-const awn = useNotification();
 const { confirm, show } = useModal();
 
-const ajoutFichier = () => show({ component: 'ModalFichier', callback: loadData });
+const ajoutFichiers = () => show({ component: 'ModalFichiers', size: 2, callback: loadData });
 const replaceFichier = (fichier) =>
   show({ component: 'ModalFichier', data: fichier, callback: loadData });
 const removeFichier = (fichierId) =>
@@ -107,7 +106,7 @@ const types = {
             v-if="isAdmin"
             type="button"
             class="btn btn-outline-primary"
-            @click="ajoutFichier()"
+            @click="ajoutFichiers()"
           >
             Ajouter
           </button>
