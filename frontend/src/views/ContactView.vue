@@ -9,7 +9,7 @@
           <p>
             <strong> Police cantonale - Bureau RTA</strong>
             <br />
-            Prés-Roses
+            Les Prés-Roses 1
             <br />
             2800 Delémont
             <br />

@@ -273,7 +273,17 @@ const fields = [
     >
       <base-card>
         <template #header>
-          <h5>{{ organisation?.nom }}</h5>
+          <div>
+            <h4>{{ organisation?.nom }}</h4>
+            <p v-if="reference.created_at">
+              Données d'alarmes au
+              <em>{{
+                new Date(reference?.updated_at ?? reference?.created_at)
+                  .toLocaleString('fr-CH')
+                  .slice(0, 16)
+              }}</em>
+            </p>
+          </div>
         </template>
         <template #body-table>
           <reference-viewer :reference="reference" />
