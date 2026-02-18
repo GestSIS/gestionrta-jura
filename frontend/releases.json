@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "date": "18.02.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Nouvelle interface pour l'ajout de fichiers",
+        "Remplacement des fichiers existants avec le même nom lors de l'ajout de fichiers",
+        "Glisser-déposer pour l'ajout de fichiers",
+        "Affichage de notifications lors de l'ajout de fichiers"
+      ]
+    },
+    {
       "date": "12.02.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",
