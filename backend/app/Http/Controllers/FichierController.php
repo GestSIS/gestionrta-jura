@@ -53,11 +53,14 @@ class FichierController extends Controller
         $extension = $file->getClientOriginalExtension();
         $baseName = pathinfo($originalName, PATHINFO_FILENAME);
 
+        // Sanitize the original name before storing
+        $sanitizedName = self::sanitizeFilename($originalName);
+
         $finalUri = self::generateUniqueName($baseName, $extension, $folder);
         $path = $file->storeAs($folder, $finalUri);
 
         $fichier = Fichier::create([
-            'nom' => $originalName, // nom original conservé
+            'nom' => $sanitizedName, // nom original conservé
             'uri' => $path,         // uri unique
             'organisation_id' => $organisationId,
         ]);
@@ -66,6 +69,15 @@ class FichierController extends Controller
             'message' => 'Fichier uploadé avec succès.',
             'fichier' => $fichier,
         ]);
+    }
+
+    /**
+     * Sanitize filename to prevent header injection
+     */
+    private static function sanitizeFilename(string $filename): string
+    {
+        // Remove newlines, carriage returns, and other control characters
+        return preg_replace('/[\x00-\x1F\x7F]/', '', $filename);
     }
 
     /**
@@ -112,7 +124,9 @@ class FichierController extends Controller
             return response()->json(['message' => 'Fichier introuvable sur le serveur.'], 404);
         }
 
-        return Storage::download($fichier->uri, $fichier->nom);
+        // Sanitize filename to prevent header injection
+        $safeFilename = self::sanitizeFilename($fichier->nom);
+        return Storage::download($fichier->uri, $safeFilename);
     }
 
     /**
@@ -142,6 +156,9 @@ class FichierController extends Controller
         $extension = $newFile->getClientOriginalExtension();
         $baseName = pathinfo($originalName, PATHINFO_FILENAME);
 
+        // Sanitize the original name before storing
+        $sanitizedName = self::sanitizeFilename($originalName);
+
         $organisationId = $validated['organisation_id'] ?? $fichier->organisation_id ?? 'sans_organisation';
         $folder = 'fichiers/' . $organisationId;
 
@@ -149,7 +166,7 @@ class FichierController extends Controller
         $newPath = $newFile->storeAs($folder, $finalUri);
 
         $fichier->update([
-            'nom' => $originalName,
+            'nom' => $sanitizedName,
             'uri' => $newPath,
             'organisation_id' => $validated['organisation_id'] === '' ? null : $validated['organisation_id'],
             'updated_at' => now(),
@@ -190,6 +207,9 @@ class FichierController extends Controller
                 $extension = $file->getClientOriginalExtension();
                 $baseName = pathinfo($originalName, PATHINFO_FILENAME);
 
+                // Sanitize the original name before storing
+                $sanitizedName = self::sanitizeFilename($originalName);
+
                 $folder = 'fichiers/' . ($organisationId ?? 'sans_organisation');
 
                 // Si un ID est fourni, mise à jour du fichier existant
@@ -229,7 +249,7 @@ class FichierController extends Controller
 
                     // Mettre à jour le fichier
                     $fichier->update([
-                        'nom' => $originalName,
+                        'nom' => $sanitizedName,
                         'uri' => $newPath,
                         'organisation_id' => $organisationId,
                         'updated_at' => now(),
@@ -245,7 +265,7 @@ class FichierController extends Controller
                     $path = $file->storeAs($folder, $finalUri);
 
                     $fichier = Fichier::create([
-                        'nom' => $originalName,
+                        'nom' => $sanitizedName,
                         'uri' => $path,
                         'organisation_id' => $organisationId,
                     ]);
