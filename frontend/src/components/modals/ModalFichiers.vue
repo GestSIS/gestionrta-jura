@@ -89,6 +89,10 @@ const removeFile = (file) => {
 };
 
 const save = () => {
+  if (form.fichiers.length === 0) {
+    awn.warning('Sélectionnez au moins un fichier');
+    return;
+  }
   FichierService.uploadFichiers(form.fichiers)
     .then(() => {
       awn.success('Fichiers chargés avec succès');
@@ -164,6 +168,7 @@ const fields = [
             @change="changeFiles"
           />
           <div
+            role="button"
             class="text-center border border-primary border-dashed p-5"
             @dragover.prevent
             @drop.prevent="drop"
@@ -173,6 +178,7 @@ const fields = [
               <font-awesome-icon :icon="['fas', 'arrow-up-from-bracket']" size="2x" />
             </p>
             <p>Glissez et déposez vos fichiers ici (PDF, XLSX)</p>
+            <p>Ou cliquez ici pour ajouter des fichiers</p>
           </div>
         </div>
       </div>
