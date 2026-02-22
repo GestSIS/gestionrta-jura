@@ -168,7 +168,7 @@ class FichierController extends Controller
     {
         $validated = $request->validated();
 
-        $files = $request->file('file');
+        $files = $request->file('file') ?? [];
         $ids = $request->input('id', []);
         $organisationIds = $request->input('organisation_id', []);
 
