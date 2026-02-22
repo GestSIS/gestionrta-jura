@@ -274,7 +274,7 @@ const fields = [
       <base-card>
         <template #header>
           <div>
-            <h4>{{ organisation?.nom }}</h4>
+            <h5>{{ organisation?.nom }}</h5>
             <p v-if="reference.created_at">
               Données d'alarmes au
               <em>{{
