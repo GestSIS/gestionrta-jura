@@ -275,14 +275,14 @@ const fields = [
         <template #header>
           <div>
             <h5>{{ organisation?.nom }}</h5>
-            <p v-if="reference.created_at">
+            <span v-if="reference.created_at">
               Données d'alarmes au
               <em>{{
                 new Date(reference?.updated_at ?? reference?.created_at)
                   .toLocaleString('fr-CH')
                   .slice(0, 16)
               }}</em>
-            </p>
+            </span>
           </div>
         </template>
         <template #body-table>
