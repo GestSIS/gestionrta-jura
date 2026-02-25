@@ -19,11 +19,8 @@ return new class extends Migration {
             $table->boolean('reference')->default(false);
 
             $table->string('communes', length: 500);
+            $table->string('lieudit', length: 50);
             $table->string('agriculteur', length: 100);
-            $table->integer('capacite');
-            $table->string('numero', length: 20);
-            $table->integer('ordre');
-            $table->enum('type', ['Mobile', 'Privé', 'Prof']);
 
             $table->boolean('traite')->default(false);
         });

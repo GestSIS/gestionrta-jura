@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Agriculteur extends Model
+{
+    use HasFactory;
+
+    protected $casts = ['reference' => 'boolean'];
+
+    protected $fillable = [
+        'reference',
+        'communes',
+        'lieudit',
+        'agriculteur',
+        'email',
+        'fonction',
+        'adresse',
+        'localite',
+        'date_naissance',
+        'traite',
+        'hors_effectif',
+        'abo_rapport_mob'
+    ];
+
+    public function organisation()
+    {
+        return $this->belongsTo(Organisation::class);
+    }
+
+    public function demande()
+    {
+        return $this->belongsTo(Demande::class);
+    }
+
+    public function groupes()
+    {
+        return $this->hasMany(Groupe::class);
+    }
+
+    public function moyensContact()
+    {
+        return $this->hasMany(MoyenContact::class)->orderBy('tri');
+    }
+}
