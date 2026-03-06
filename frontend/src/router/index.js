@@ -49,7 +49,8 @@ const router = createRouter({
           name: 'dashboard-agriculteurs',
           meta: { admin: true },
           props: true,
-          component: () => import('../components/dashboard/TabAgriculteurs.vue'),
+          component: () => import('../views/TravauxView.vue'),
+          // component: () => import('../components/dashboard/TabAgriculteurs.vue'),
         },
         {
           path: 'reference',
@@ -78,7 +79,8 @@ const router = createRouter({
     {
       path: '/agriculteurs',
       name: 'agriculteurs',
-      component: () => import('../views/AgriculteursView.vue'),
+      component: () => import('../views/TravauxView.vue'),
+      // component: () => import('../views/AgriculteursView.vue'),
     },
     {
       path: '/demandes',
