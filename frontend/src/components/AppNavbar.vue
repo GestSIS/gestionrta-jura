@@ -103,7 +103,7 @@ const logout = async () => {
               >Demandes</router-link
             >
           </li>
-          <li class="nav-item position-relative me-2">
+          <li class="nav-item position-relative me-2" v-if="!isAdmin">
             <router-link :to="{ name: 'agriculteurs' }" active-class="active" class="nav-link"
               >Agriculteurs</router-link
             >

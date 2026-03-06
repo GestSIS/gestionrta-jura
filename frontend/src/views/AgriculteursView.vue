@@ -6,7 +6,6 @@ import useAuth from '../composables/useAuth.js';
 import OrganisationService from '../api/OrganisationService.js';
 import AgriculteurService from '../api/AgriculteurService.js';
 import ReferenceAgriculteurService from '../api/ReferenceAgriculteurService.js';
-import { faEarListen } from '@fortawesome/free-solid-svg-icons';
 import MoyenContact from '../components/MoyenContact.vue';
 
 const { isAdmin, user } = useAuth();
@@ -30,7 +29,7 @@ const loadData = async (reload = true) => {
 loadData(true);
 
 const computedAgriculteurs = computed(() => {
-  const indexedAgriculteurs = groupedByData(references.value, 'organisation_id');
+  const indexedAgriculteurs = groupedByData(agriculteurs.value, 'organisation_id');
   console.log(indexedAgriculteurs);
   return Object.fromEntries(
     Object.entries(indexedAgriculteurs).map(([orgId, agriculteurs]) => {
@@ -55,14 +54,14 @@ const fields = [
       <base-card v-for="(liste, organisationId) in computedAgriculteurs" :key="organisationId">
         <template #header>
           <h2>{{ organisations.find((o) => o.id == organisationId)?.nom }}</h2>
-          <button
-            v-if="isAdmin"
+          <!-- <button
+            v-if="!isAdmin"
             type="button"
             class="btn btn-outline-primary"
             @click="ajoutFichiers()"
           >
             Ajouter
-          </button>
+          </button> -->
         </template>
         <template #body-table>
           <div v-for="(agriculteurs, communes) in liste" :key="communes">

@@ -79,8 +79,7 @@ const router = createRouter({
     {
       path: '/agriculteurs',
       name: 'agriculteurs',
-      component: () => import('../views/TravauxView.vue'),
-      // component: () => import('../views/AgriculteursView.vue'),
+      component: () => import('../views/AgriculteursView.vue'),
     },
     {
       path: '/demandes',
