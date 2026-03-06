@@ -36,7 +36,7 @@ const organisation = computed(() => organisations.value.find((o) => o.id === org
 </script>
 
 <template>
-  <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+  <!-- <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">
       <router-link
         :to="{ name: 'login' }"
@@ -52,7 +52,7 @@ const organisation = computed(() => organisations.value.find((o) => o.id === org
         Agriculteurs
       </router-link>
     </li>
-  </ul>
+  </ul> -->
   <div class="tab-content">
     <base-card>
       <template #header>
