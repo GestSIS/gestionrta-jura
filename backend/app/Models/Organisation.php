@@ -14,4 +14,9 @@ class Organisation extends Model
     {
         return $this->hasMany(Demande::class);
     }
+
+    public function agriculteurs()
+    {
+        return $this->hasMany(Agriculteur::class);
+    }
 }

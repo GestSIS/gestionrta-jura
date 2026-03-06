@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\AgriculteurController;
 use App\Http\Controllers\ApiTokenController;
 use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\DemandeSapeurController;
 use App\Http\Controllers\FichierController;
+use App\Http\Controllers\OrganisationAgriculteursController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\OrganisationDemandeController;
+use App\Http\Controllers\ReferenceAgriculteurController;
 use App\Http\Controllers\ReferenceController;
 use App\Http\Controllers\SapeurController;
 use App\Http\Controllers\UserController;
@@ -27,12 +30,15 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         Route::resource('references', ReferenceController::class)->only(['store']);
         Route::put('sapeurs/{sapeur}/traite', [SapeurController::class, 'traite'])->name('sapeurs.traite');
 
+        Route::resource('references-agriculteurs', ReferenceAgriculteurController::class)->only(['store']);
+
         // Fichiers - gestion pour admins
         Route::resource('fichiers', FichierController::class)->only(['store', 'destroy']);
         Route::post('fichiers/{fichier}', [FichierController::class, 'update'])->name('fichiers.update');
         Route::put('fichiers', [FichierController::class, 'bulkUpload'])->name('fichiers.bulk-upload');
 
         Route::resource('organisations.demandes', OrganisationDemandeController::class)->only(['index']);
+        Route::get('organisations/{organisationId}/agriculteurs', [OrganisationAgriculteursController::class, 'index'])->name('organisations.agriculteurs.index');
         Route::get('organisations/{organisationId}/latest-demande', [OrganisationDemandeController::class, 'latest'])->name('demandes.latest');
     });
 
@@ -47,8 +53,11 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         Route::resource('demandes', DemandeController::class)->only(['index', 'show']);
         Route::resource('fichiers', FichierController::class)->only(['index', 'show']);
         Route::resource('references', ReferenceController::class)->only(['index', 'show']);
+        Route::resource('agriculteurs', AgriculteurController::class)->only(['index', 'show']);
+        Route::resource('references-agriculteurs', ReferenceAgriculteurController::class)->only(['index', 'show']);
 
         Route::get('organisations/{organisationId}/reference', [ReferenceController::class, 'showByOrganisation'])->name('organisation.references.show');
+        Route::get('organisations/{organisationId}/reference-agriculteurs', [ReferenceAgriculteurController::class, 'showByOrganisation'])->name('organisation.references-agriculteurs.show');
     });
 
     // Routes de gestion des tokens

@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { formatPhoneNumber } from '../composables/usePhoneFormatter.js';
+import MoyenContact from './MoyenContact.vue';
 
 const props = defineProps({
   reference: {
@@ -97,19 +97,7 @@ const maxNbMoyensContacts = computed(() => {
             <input type="checkbox" disabled :checked="sapeur.abo_rapport_mob" />
           </td>
           <td v-for="i in maxNbMoyensContacts" :key="i">
-            <FontAwesomeIcon
-              :icon="['far', 'house']"
-              v-if="sapeur?.moyens_contact?.[i - 1]?.type === 'Privé' || false"
-            />
-            <FontAwesomeIcon
-              :icon="['fas', 'mobile-screen']"
-              v-else-if="sapeur?.moyens_contact?.[i - 1]?.type === 'Mobile' || false"
-            />
-            <FontAwesomeIcon
-              :icon="['fas', 'industry']"
-              v-else-if="sapeur?.moyens_contact?.[i - 1]?.type === 'Prof' || false"
-            />
-            {{ formatPhoneNumber(sapeur?.moyens_contact?.[i - 1]?.numero || '') }}
+            <MoyenContact :moyenContact="sapeur?.moyens_contact?.[i - 1]" />
           </td>
           <td>{{ sapeur.groupes.map((g) => g.numero).join(', ') }}</td>
         </tr>

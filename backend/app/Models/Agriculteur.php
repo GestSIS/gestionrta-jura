@@ -12,18 +12,12 @@ class Agriculteur extends Model
     protected $casts = ['reference' => 'boolean'];
 
     protected $fillable = [
+        'organisation_id',
         'reference',
         'communes',
         'lieudit',
         'agriculteur',
-        'email',
-        'fonction',
-        'adresse',
-        'localite',
-        'date_naissance',
         'traite',
-        'hors_effectif',
-        'abo_rapport_mob'
     ];
 
     public function organisation()
@@ -31,14 +25,9 @@ class Agriculteur extends Model
         return $this->belongsTo(Organisation::class);
     }
 
-    public function demande()
+    public function capacites()
     {
-        return $this->belongsTo(Demande::class);
-    }
-
-    public function groupes()
-    {
-        return $this->hasMany(Groupe::class);
+        return $this->hasMany(Capacite::class);
     }
 
     public function moyensContact()

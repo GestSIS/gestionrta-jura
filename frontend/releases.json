@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "date": "06.03.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Module agriculteurs",
+        "Chargement du fichiers agriculteurs référence",
+        "Affichage des agriculteurs"
+      ]
+    },
+    {
       "date": "18.02.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

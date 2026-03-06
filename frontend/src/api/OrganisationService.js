@@ -10,6 +10,12 @@ export default {
   getReference(organisationId) {
     return request.api().get(`/api/v2/organisations/${organisationId}/reference`);
   },
+  getAgriculteurs(organisationId) {
+    return request.api().get(`/api/v2/organisations/${organisationId}/agriculteurs`);
+  },
+  getReferenceAgriculteurs(organisationId) {
+    return request.api().get(`/api/v2/organisations/${organisationId}/reference-agriculteurs`);
+  },
   getDemandes(organisationId) {
     return request.api().get(`/api/v2/organisations/${organisationId}/demandes`);
   },

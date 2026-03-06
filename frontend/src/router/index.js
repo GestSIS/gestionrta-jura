@@ -35,6 +35,30 @@ const router = createRouter({
       props: true,
       component: () => import('../views/DashboardOrganisationView.vue'),
       meta: { admin: true },
+      props: true,
+      children: [
+        {
+          path: '',
+          name: 'dashboard-sapeurs',
+          meta: { admin: true },
+          props: true,
+          component: () => import('../components/dashboard/TabSapeurs.vue'),
+        },
+        {
+          path: 'agriculteurs',
+          name: 'dashboard-agriculteurs',
+          meta: { admin: true },
+          props: true,
+          component: () => import('../components/dashboard/TabAgriculteurs.vue'),
+        },
+        {
+          path: 'reference',
+          name: 'dashboard-reference',
+          meta: { admin: true },
+          props: true,
+          component: () => import('../components/dashboard/TabReference.vue'),
+        },
+      ],
     },
     {
       path: '/document-commandement',
@@ -50,6 +74,11 @@ const router = createRouter({
       path: '/fichiers',
       name: 'fichiers',
       component: () => import('../views/FichiersView.vue')
+    },
+    {
+      path: '/agriculteurs',
+      name: 'agriculteurs',
+      component: () => import('../views/AgriculteursView.vue'),
     },
     {
       path: '/demandes',

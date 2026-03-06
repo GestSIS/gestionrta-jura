@@ -27,9 +27,11 @@ import {
   faEye,
   faHouse,
   faFolderOpen,
+  faCircle
 } from '@fortawesome/free-regular-svg-icons';
 
 library.add(
+  faCircle,
   faArrowUpFromBracket,
   faFolderOpen,
   faIndustry,
