@@ -36,7 +36,7 @@ const { organisationId } = defineProps({
         class="nav-link"
         exact-active-class="active"
       >
-        Référence
+        Document de commandement
       </router-link>
     </li>
   </ul>

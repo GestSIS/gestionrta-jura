@@ -8,7 +8,9 @@
       </h3>
     </template>
     <template #body>
-      <p>Cette page n'existe pas.</p>
+      <router-link :to="{ name: 'login' }" class="btn btn-primary"
+        >Retour à la page d'accueil</router-link
+      >
     </template>
   </base-card>
 </template>
