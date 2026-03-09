@@ -1,6 +1,6 @@
 <script setup>
 import * as data from '../../releases.json';
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 
 const releases = ref(data.releases);
 const all = ref(false);

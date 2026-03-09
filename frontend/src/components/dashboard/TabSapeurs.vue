@@ -237,11 +237,11 @@ const fields = [
           <h5>{{ organisation?.nom }}</h5>
         </template>
         <template #body-table>
-          <base-table :fields="fields" :data="computedAgriculteurs" no-data="Aucun agriculteur">
+          <base-table :fields="fields" :data="computedDemandes" no-data="Aucune demande">
             <template #actions="{ rowData }">
-              <!-- <router-link
+              <router-link
                 v-slot="{ navigate }"
-                :to="{ name: 'agriculteur', params: { id: rowData.id } }"
+                :to="{ name: 'demande', params: { id: rowData.id } }"
               >
                 <button
                   title="Voir la demande"
@@ -250,7 +250,7 @@ const fields = [
                 >
                   <font-awesome-icon :icon="['far', rowData.statut === 0 ? 'edit' : 'eye']" />
                 </button>
-              </router-link> -->
+              </router-link>
             </template>
           </base-table>
         </template>
