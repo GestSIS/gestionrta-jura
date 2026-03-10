@@ -138,7 +138,7 @@ const fields = [
             <template #actions="{ rowData }">
               <router-link
                 :to="{
-                  name: 'dashboard-organisation',
+                  name: 'dashboard-sapeurs',
                   params: { organisationId: rowData.id },
                 }"
                 class="btn btn-sm btn-outline-primary"
