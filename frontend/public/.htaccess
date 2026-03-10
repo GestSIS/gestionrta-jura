@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Si la requête pointe vers un fichier ou dossier existant, le servir directement
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # Sinon, rediriger vers index.html (pour Vue Router HTML5 mode)
+  RewriteRule . /index.html [L]
+</IfModule>
