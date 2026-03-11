@@ -31,7 +31,6 @@ const router = createRouter({
     },
     {
       path: '/dashboard/:organisationId',
-      name: 'dashboard-organisation',
       props: true,
       component: () => import('../views/DashboardOrganisationView.vue'),
       meta: { admin: true },
