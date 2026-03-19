@@ -44,16 +44,17 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
 
     // Routes nécessitant une organisation (session user OU token avec organisation:{id})
     Route::group(['middleware' => ['require.org']], function () {
+        Route::resource('agriculteurs', AgriculteurController::class)->only(['store', 'update', 'destroy']);
         Route::resource('demandes', DemandeController::class)->only(['store', 'update', 'destroy']);
         Route::resource('demandes.sapeurs', DemandeSapeurController::class)->only(['index', 'store', 'update', 'destroy']);
     });
 
     // Routes avec organisation optionnelle (admin sans org OU user avec org)
     Route::group(['middleware' => ['optional.org']], function () {
+        Route::resource('agriculteurs', AgriculteurController::class)->only(['index', 'show']);
         Route::resource('demandes', DemandeController::class)->only(['index', 'show']);
         Route::resource('fichiers', FichierController::class)->only(['index', 'show']);
         Route::resource('references', ReferenceController::class)->only(['index', 'show']);
-        Route::resource('agriculteurs', AgriculteurController::class)->only(['index', 'show']);
         Route::resource('references-agriculteurs', ReferenceAgriculteurController::class)->only(['index', 'show']);
 
         Route::get('organisations/{organisationId}/reference', [ReferenceController::class, 'showByOrganisation'])->name('organisation.references.show');

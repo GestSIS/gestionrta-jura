@@ -3,17 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAgriculteurRequest;
+use App\Http\Requests\UpdateAgriculteurRequest;
 use App\Models\Agriculteur;
-use App\Models\Demande;
-use App\Models\DemandeStatut;
-use App\Models\Groupe;
-use App\Models\MoyenContact;
 use App\Models\Organisation;
-use App\Models\Sapeur;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Validation\UnauthorizedException;
-use Str;
 
 
 class AgriculteurController extends Controller
@@ -34,7 +28,111 @@ class AgriculteurController extends Controller
         }
 
         return [
-            "data" => $agriculteursRequest->get()
+            "data" => $agriculteursRequest->orderBy('communes')->orderBy('tri')->get()
         ];
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreAgriculteurRequest $request)
+    {
+        $organisationId = $request->input('_resolved_organisation_id');
+        $organisation = Organisation::findOrFail($organisationId);
+        if ($organisation->type === 'SIS Entreprise') {
+            throw new UnauthorizedException("Vous ne pouvez pas créer d'agriculteur pour une organisation de type SIS Entreprise");
+        }
+
+        $latestAgriculteur = Agriculteur::where('organisation_id', $organisationId)
+            ->where('reference', false)
+            ->where('communes', '=', $request->validated()['communes'])
+            ->orderBy('tri', 'desc')
+            ->first();
+
+        $agriculteur = new Agriculteur();
+        $agriculteur->fill($request->validated());
+        $agriculteur->tri = $latestAgriculteur ? $latestAgriculteur->tri + 1 : 1;
+        $agriculteur->traite = false;
+        $agriculteur->organisation_id = $organisationId;
+
+        $agriculteur->save();
+
+        $agriculteur->capacites()->createMany($request->validated()['capacites']);
+        $agriculteur->moyensContact()->createMany($request->validated()['moyens_contact']);
+
+        $agriculteur->load(['moyensContact', 'capacites'])->refresh();
+        return response()->json($agriculteur, 201);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateAgriculteurRequest $request, Agriculteur $agriculteur)
+    {
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId !== $agriculteur->organisation_id) {
+            throw new UnauthorizedException();
+        }
+
+        $previousCommunes = $agriculteur->communes;
+        $reorder = $agriculteur->communes !== $request->validated()['communes'];
+
+        $agriculteur->fill($request->validated());
+        if ($reorder) {
+            $latestAgriculteur = Agriculteur::where('organisation_id', $agriculteur->organisation_id)
+                ->where('reference', false)
+                ->where('communes', '=', $request->validated()['communes'])
+                ->orderBy('tri', 'desc')
+                ->first();
+            $agriculteur->tri = $latestAgriculteur ? $latestAgriculteur->tri + 1 : 1;
+        }
+
+        $agriculteur->save();
+
+        $agriculteur->capacites()->delete();
+        $agriculteur->capacites()->createMany($request->validated()['capacites'] ?? []);
+        $agriculteur->moyensContact()->delete();
+        $agriculteur->moyensContact()->createMany($request->validated()['moyens_contact'] ?? []);
+
+        if ($reorder) {
+            $this->reorderAgriculteurs($agriculteur->organisation_id, $previousCommunes);
+            $this->reorderAgriculteurs($agriculteur->organisation_id, $request->validated()['communes']);
+        }
+
+        $agriculteur->load(['moyensContact', 'capacites'])->refresh();
+        return response()->json($agriculteur);
+    }
+
+    private function reorderAgriculteurs($organisationId, $communes)
+    {
+        $agriculteurs = Agriculteur::where('organisation_id', '=', $organisationId)
+            ->where('communes', '=', $communes)
+            ->where('reference', '=', false)
+            ->orderBy('tri')
+            ->get();
+
+        foreach ($agriculteurs as $index => $agriculteur) {
+            $agriculteur->tri = $index + 1;
+            $agriculteur->save();
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Request $request, Agriculteur $agriculteur)
+    {
+        // Vérifier que l'agriculteur appartient à l'organisation
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId !== $agriculteur->organisation_id) {
+            throw new UnauthorizedException();
+        }
+
+        // Seules les demandes en édition peuvent être modifiées
+        if ($agriculteur->reference) {
+            throw new UnauthorizedException("Agriculteur de référence, vous ne pouvez pas le supprimer");
+        }
+        $agriculteur->delete();
+        return response()->json(null, 204);
     }
 }

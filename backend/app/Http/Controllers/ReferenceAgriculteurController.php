@@ -149,6 +149,9 @@ class ReferenceAgriculteurController extends Controller
 
         // Étape 5: Insertion en base
         $start = microtime(true);
+
+        $tri = [];
+
         DB::transaction(function () use ($grouped, $orgNames, &$stats) {
             // Suppression des agriculteurs de référence existants pour les organisations du fichier
             $orgIds = Organisation::whereIn('nom', $orgNames)->pluck('id');
@@ -162,7 +165,7 @@ class ReferenceAgriculteurController extends Controller
             $organisations = Organisation::all()->keyBy('nom');
 
             $moyens = $grouped
-                ->map(function ($rows) use ($organisations, &$stats) {
+                ->map(function ($rows) use ($organisations, &$stats, &$tri) {
                     $first = $rows->first();
                     $orgName = trim(str_replace(self::ORGANISATION_PREFIX, '', $first['organisation']));
                     $organisation = $organisations->get($orgName);
@@ -176,6 +179,10 @@ class ReferenceAgriculteurController extends Controller
 
                     $parsed = $this->parseAgriculteurField($first['agriculteur_field']);
 
+                    $triKey = $organisation->id . "_" . $first['communes'];
+                    $tri[$triKey] = ($tri[$triKey] ?? 0) + 1;
+                    $localTri = $tri[$triKey];
+
                     $agriculteur = Agriculteur::create([
                         'organisation_id' => $organisation->id,
                         'reference' => true,
@@ -183,6 +190,7 @@ class ReferenceAgriculteurController extends Controller
                         'lieudit' => $parsed['lieudit'],
                         'agriculteur' => $parsed['agriculteur'],
                         'traite' => false,
+                        'tri' => $localTri,
                     ]);
                     $stats['agriculteurs']++;
 

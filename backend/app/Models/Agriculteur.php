@@ -9,7 +9,7 @@ class Agriculteur extends Model
 {
     use HasFactory;
 
-    protected $casts = ['reference' => 'boolean'];
+    protected $casts = ['reference' => 'boolean', 'organisation_id' => 'integer', 'tri' => 'integer'];
 
     protected $fillable = [
         'organisation_id',
@@ -18,6 +18,7 @@ class Agriculteur extends Model
         'lieudit',
         'agriculteur',
         'traite',
+        'tri'
     ];
 
     public function organisation()

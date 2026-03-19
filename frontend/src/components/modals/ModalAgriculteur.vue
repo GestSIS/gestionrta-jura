@@ -12,33 +12,34 @@ const { data } = defineProps({
 
 const errors = ref({});
 const form = reactive({
-  ...data,
-  capacites: data.capacites?.map((g) => ({ ...g })) ?? [{ numero: '' }],
-  moyens_contact: data.moyens_contact?.map((m) => ({ ...m })) ?? [{ type: 'Privé', numero: '' }],
+  ...data.agriculteur,
+  capacites: data.agriculteur.capacites?.map((g) => ({ ...g })) ?? [{ numero: '' }],
+  moyens_contact: data.agriculteur.moyens_contact?.map((m) => ({ ...m })) ?? [
+    { type: 'Privé', numero: '' },
+  ],
 });
 
-const communes = computed(() => [...form.communes].map((c) => ({ id: c, designation: c })));
-const ajoutMoyenContact = () =>
-  form.agriculteur.moyens_contact.push({ type: 'Portable', numero: '' });
+const communes = computed(() => [...data.communes].map((c) => ({ id: c, designation: c })));
+const ajoutMoyenContact = () => form.moyens_contact.push({ type: 'Portable', numero: '' });
 const supprimerMoyenContact = (tel) => {
-  form.agriculteur.moyens_contact = form.agriculteur.moyens_contact.filter((c) => c !== tel);
+  form.moyens_contact = form.moyens_contact.filter((c) => c !== tel);
 };
 
-const ajoutCapacite = () => form.capacites.push({ capacite: '' });
+const ajoutCapacite = () => form.capacites.push({ capacite: 0 });
 const supprimerCapacite = (capacite) => {
   form.capacites = form.capacites.filter((g) => g !== capacite);
 };
 
 const { close } = useModal();
 const save = async () => {
-  form.agriculteur.moyens_contact = form.agriculteur.moyens_contact.map((g, i) => ({
+  const action = form.id
+    ? AgriculteurService.updateAgriculteur
+    : AgriculteurService.createAgriculteur;
+  form.moyens_contact = form.moyens_contact.map((g, i) => ({
     ...g,
     tri: i + 1,
   }));
-  const { data } = await (form.id ? AgriculteurService.updateSapeur : AgriculteurService.addSapeur)(
-    form.demande_id,
-    form,
-  );
+  const { data } = await action(form);
   close(data.data);
 };
 
@@ -52,7 +53,7 @@ const types = [
 <template>
   <form @submit.prevent="save">
     <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? 'Modifier' : 'Ajouter' }} un transport d'eau</h5>
+      <h5 class="modal-title">{{ form.id ? 'Modifier' : 'Ajouter' }} un agriculteur</h5>
       <button type="button" class="btn-close" @click="close()"></button>
     </div>
     <div class="modal-body">
@@ -61,7 +62,7 @@ const types = [
         <input
           required
           id="agriculteur"
-          v-model="form.agriculteur.agriculteur"
+          v-model="form.agriculteur"
           type="text"
           class="form-control form-control-sm"
           :class="{ 'is-invalid': errors['agriculteur'] }"
@@ -70,30 +71,24 @@ const types = [
       <div class="mb-3">
         <label for="lieudit">Lieu-dit</label>
         <input
-          required
           id="lieudit"
-          v-model="form.agriculteur.lieudit"
+          v-model="form.lieudit"
           type="lieudit"
           class="form-control form-control-sm"
           :class="{ 'is-invalid': errors['lieudit'] }"
         />
       </div>
-      <base-select
-        class="mb-3"
-        label="Commune(s)"
-        :options="communes"
-        v-model="form.agriculteur.communes"
-      />
+      <base-select class="mb-3" label="Commune(s)" :options="communes" v-model="form.communes" />
       <div class="mb-3">
         <label>Capacités</label>
         <table class="table table-sm">
           <thead>
             <tr>
               <th>Capacités</th>
-              <th></th>
+              <th v-if="form.capacites.length > 1"></th>
             </tr>
           </thead>
-          <tbody v-for="(capacite, index) in form.agriculteur.capacites">
+          <tbody v-for="(capacite, index) in form.capacites">
             <tr>
               <td>
                 <div class="input-group input-group-sm">
@@ -107,9 +102,8 @@ const types = [
                   <span class="input-group-text">litres</span>
                 </div>
               </td>
-              <td>
+              <td v-if="form.capacites.length > 1">
                 <button
-                  :disabled="form.capacites.length == 1"
                   type="button"
                   class="btn btn-sm btn-outline-danger"
                   @click="supprimerCapacite(capacite)"
@@ -121,7 +115,7 @@ const types = [
           </tbody>
           <tfoot>
             <tr>
-              <td colspan="2">
+              <td :colspan="form.capacites.length > 1 ? 2 : 1">
                 <button type="button" class="btn btn-sm btn-outline-primary" @click="ajoutCapacite">
                   <font-awesome-icon :icon="['fas', 'plus']" />
                 </button>
@@ -140,7 +134,7 @@ const types = [
               <th></th>
             </tr>
           </thead>
-          <tbody v-for="(moyenContact, index) in form.agriculteur.moyens_contact">
+          <tbody v-for="(moyenContact, index) in form.moyens_contact">
             <tr>
               <td>
                 <base-select
@@ -162,7 +156,7 @@ const types = [
               </td>
               <td>
                 <button
-                  v-if="form.agriculteur.moyens_contact.length > 1"
+                  v-if="form.moyens_contact.length > 1"
                   type="button"
                   class="btn btn-sm btn-outline-danger"
                   @click="supprimerMoyenContact(moyenContact)"
@@ -176,7 +170,7 @@ const types = [
             <tr>
               <td colspan="4">
                 <button
-                  v-if="form.agriculteur.moyens_contact.length < 3"
+                  v-if="form.moyens_contact.length < 3"
                   type="button"
                   class="btn btn-sm btn-outline-primary"
                   @click="ajoutMoyenContact"
@@ -193,7 +187,9 @@ const types = [
       <button autofocus type="button" class="btn btn-secondary" @click="close(false)">
         Annuler
       </button>
-      <button type="submit" class="btn btn-primary">Confirmer</button>
+      <button type="submit" class="btn btn-primary">
+        {{ form.id ? 'Modifier' : 'Ajouter' }}
+      </button>
     </div>
   </form>
 </template>

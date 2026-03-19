@@ -1,9 +1,10 @@
 <script setup>
-import { nextTick, ref, useTemplateRef } from 'vue';
+import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import * as releases from '../../releases.json';
 import { DOC_URL } from '../http/Env.js';
 import { useRouter } from 'vue-router';
 import useAuth from '../composables/useAuth';
+import OrganisationService from '../api/OrganisationService';
 
 const router = useRouter();
 const collapse = ref(true);
@@ -28,6 +29,16 @@ const parametres = () => {
 };
 
 const { logout: authLogout, isAdmin, user } = useAuth();
+
+const organisations = ref([]);
+OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data));
+
+const displayAgriculteursTab = computed(
+  () =>
+    !isAdmin.value &&
+    organisations.value.find((o) => o.id === user.value.organisation_id)?.type !== 'SIS Entreprise',
+);
+
 const logout = async () => {
   await authLogout();
   await nextTick();
@@ -103,9 +114,9 @@ const logout = async () => {
               >Demandes</router-link
             >
           </li>
-          <li class="nav-item position-relative me-2" v-if="!isAdmin">
-            <router-link :to="{ name: 'agriculteurs' }" active-class="active" class="nav-link"
-              >Agriculteurs</router-link
+          <li class="nav-item position-relative me-2" v-if="displayAgriculteursTab">
+            <router-link :to="{ name: 'agriculteurs' }" active-class="active" class="nav-link">
+              Agriculteurs</router-link
             >
           </li>
           <li class="nav-item position-relative me-2">
