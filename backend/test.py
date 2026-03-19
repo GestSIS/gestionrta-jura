@@ -3,8 +3,8 @@ import subprocess
 
 # SIS Liste
 sis_mapping = {
-    "Test SIS": "test",
-    "SIS Haute-Sorne": "hs",
+    # "Test SIS": "test",
+    # "SIS Haute-Sorne": "hs",
     # "SIS 6/12": "612",
     # "SIS Baroche": "lb",
     # "SIS Basse-Allaine": "ba",
@@ -21,8 +21,8 @@ sis_mapping = {
     # "SIS Vendline": "ve",
     # "CRISM": "crism",
 }
-# rta_api_url = "http://api.gestionrta-jura.ch/api/v2/"
-# gestsis_api_url = "http://apis.gestsis.ch/api/v2/"
+rta_api_url = "https://gestionrta-jura.ch/api/v2/"
+gestsis_api_url = "https://apis.gestsis.ch/api/v2/"
 rta_api_url = "http://localhost:9091/api/v2/"
 gestsis_api_url = "http://api:8000/api/v2/"
 
@@ -33,7 +33,7 @@ for sis_name, sis_key in sis_mapping.items():
     )
     token = res.stdout.decode("UTF-8").strip().split(" ")[-1]
     print(f"Generated token: {token} END\n")
-    # token = "64|5mx28S1z70I3gn6v5NN4KrXJiZRMCtFG3AGc9eSta3c50ff9"
+    # token = "TODO"
     # print(f"Token to use {token}\n")
 
     print("Validating token")
@@ -50,7 +50,7 @@ for sis_name, sis_key in sis_mapping.items():
     res = requests.post(
         gestsis_api_url + "rta-param",
         headers={
-            "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJHZXN0U0lTX0F1dGgiLCJhdWQiOiJHZXN0U0lTX0FQSSIsImlhdCI6MTc2NDc2NzgyMywibmJmIjoxNzY0NzY3ODEzLCJleHAiOjE3NjQ3OTY2MjMsImRhdGEiOnsiaWQiOjEsImFkbWluIjp0cnVlLCJ2YWxpZGF0ZWQiOnRydWUsInBzZXVkbyI6ImFkbWluIiwiZW1haWwiOiJ0ZXN0QGdtYWlsLmNvbSIsInBlcm1pc3Npb25zIjp7ImhzIjpbImFkbWluIl0sInRlc3QiOlsiYWRtaW4iXX0sIm1vYmlsZXMiOlsiaHMiLCJ0ZXN0Il0sInNhcGV1cnMiOnsiaHMiOjF9fX0.fATByLOTdxfKAp6-Y-yxquecYDJ8e-bVirBRFaIiz7qVjqAWRtDxXdMg2lkVOF4QATYXV6rKYaE_06JSBI1LZAl_W1iC7N7ginBbaTmhSmOuAwv21ePU2b3K612DYlEGLqEguHmXE7nRuDFt7CXFu1JP-N6FVcvLAtt350iDpek",
+            "Authorization": "Bearer TODO",
             "Sis-Key": sis_key,
         },
         data={"token": token},
