@@ -19,6 +19,7 @@ sis_mapping = {
     # "SIS Mont-Terri": "mt",
     # "SIS Val-Terbi": "vt",
     # "SIS Vendline": "ve",
+    # "CRISM": "crism",
 }
 # rta_api_url = "http://api.gestionrta-jura.ch/api/v2/"
 # gestsis_api_url = "http://apis.gestsis.ch/api/v2/"

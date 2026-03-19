@@ -33,8 +33,8 @@ const computedAgriculteurs = computed(() => {
 const fields = [
   { title: 'Tri', key: 'tri' },
   { title: 'Nom', key: 'agriculteur' },
-  { title: 'Lieu-dit', key: 'lieudit' },
   { title: 'Capacité', key: 'capacites', slot: 'capacites' },
+  { title: 'Lieu-dit', key: 'lieudit' },
   { title: 'Contacts', key: 'moyensContact', slot: 'contacts' },
   { title: 'Actions', slot: 'actions' },
 ];
