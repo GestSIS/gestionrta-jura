@@ -43,7 +43,6 @@ const fields = [
       <h5>{{ organisation?.nom }}</h5>
     </template>
     <template #body-table>
-      Comming soon
       <base-table :fields="fields" :data="computedAgriculteurs" no-data="Aucun agriculteur">
         <template #actions="{ rowData }">
           <router-link v-slot="{ navigate }" :to="{ name: 'demande', params: { id: rowData.id } }">

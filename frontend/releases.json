@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "19.03.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Modification et saisie des agriculteurs pour les SIS"
+      ]
+    },
+    {
       "date": "06.03.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

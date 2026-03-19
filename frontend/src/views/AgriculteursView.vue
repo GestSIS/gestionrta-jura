@@ -5,7 +5,6 @@ import useModal from '../composables/useModal.js';
 import useAuth from '../composables/useAuth.js';
 import OrganisationService from '../api/OrganisationService.js';
 import AgriculteurService from '../api/AgriculteurService.js';
-import ReferenceAgriculteurService from '../api/ReferenceAgriculteurService.js';
 import MoyenContact from '../components/MoyenContact.vue';
 
 const { isAdmin, user } = useAuth();
@@ -17,12 +16,12 @@ OrganisationService.getOrganisations().then(({ data }) => (organisations.value =
 
 const agriculteurs = ref([]);
 const organisations = ref([]);
-const loadData = async (reload = true) => {
+const loadData = async () => {
   loading.value = true;
   await AgriculteurService.getAgriculteurs().then(({ data }) => (agriculteurs.value = data.data));
   loading.value = false;
 };
-loadData(true);
+loadData();
 
 const computedAgriculteurs = computed(() => {
   const indexedAgriculteurs = groupedByData(agriculteurs.value, 'organisation_id');
