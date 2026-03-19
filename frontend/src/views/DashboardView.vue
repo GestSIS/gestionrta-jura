@@ -103,7 +103,6 @@ const computedOrganisations = computed(() => {
 });
 
 const rowClass = (rowData) => {
-  console.log(rowData);
   switch (rowData.statut) {
     case 1:
       return 'table-danger';

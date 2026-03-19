@@ -45,26 +45,25 @@ const computedAgriculteurs = computed(() => {
   );
 });
 
-const computedListes = computed(() => {
-  return new Set([
-    ...agriculteurs.value.map((a) => a.communes),
-    ...Object.values(communes.value).flat(),
-  ]);
-});
-const ajoutAgriculteur = () => {
+const computedListes = computed(
+  () =>
+    new Set([
+      ...agriculteurs.value.map((a) => a.communes),
+      ...Object.values(communes.value).flat(),
+    ]),
+);
+const ajoutAgriculteur = () =>
   show({
     component: 'ModalAgriculteur',
     callback: loadData,
     data: { agriculteur: {}, communes: computedListes.value },
   });
-};
-const update = (agriculteur) => {
+const update = (agriculteur) =>
   show({
     component: 'ModalAgriculteur',
     callback: loadData,
     data: { agriculteur, communes: computedListes.value },
   });
-};
 const remove = (agriculteur) =>
   confirm(
     'Êtes-vous sûr de vouloir supprimer cet agriculteur ?',
@@ -74,8 +73,7 @@ const remove = (agriculteur) =>
     loadData(false);
   });
 
-const ajoutListe = (organisationId) => {
-  console.log(organisationId);
+const ajoutListe = (organisationId) =>
   show({
     component: 'ModalCommunes',
     callback: (commune) => {
@@ -84,7 +82,6 @@ const ajoutListe = (organisationId) => {
       }
     },
   });
-};
 
 const { confirm, show } = useModal();
 

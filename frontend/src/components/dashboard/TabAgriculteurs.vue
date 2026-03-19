@@ -1,6 +1,8 @@
 <script setup>
 import { computed, ref, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
+import { groupedByData } from '../../tools';
+import MoyenContact from '../MoyenContact.vue';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -25,14 +27,15 @@ watchEffect(async () => {
 });
 
 const computedAgriculteurs = computed(() => {
-  return [];
+  return groupedByData(agriculteurs.value, 'communes');
 });
 
 const fields = [
-  { title: 'Soumise le', key: 'soumise', type: 'datetime' },
-  { title: 'Traitement en cours le', key: 'en_traitement', type: 'datetime' },
-  { title: 'Traitée le', key: 'traitee', type: 'datetime' },
-  { title: 'Statut', key: 'statut_desc' },
+  { title: 'Tri', key: 'tri' },
+  { title: 'Nom', key: 'agriculteur' },
+  { title: 'Lieu-dit', key: 'lieudit' },
+  { title: 'Capacité', key: 'capacites', slot: 'capacites' },
+  { title: 'Contacts', key: 'moyensContact', slot: 'contacts' },
   { title: 'Actions', slot: 'actions' },
 ];
 </script>
@@ -43,19 +46,41 @@ const fields = [
       <h5>{{ organisation?.nom }}</h5>
     </template>
     <template #body-table>
-      <base-table :fields="fields" :data="computedAgriculteurs" no-data="Aucun agriculteur">
-        <template #actions="{ rowData }">
-          <router-link v-slot="{ navigate }" :to="{ name: 'demande', params: { id: rowData.id } }">
+      <div v-for="(agriculteurs, communes) in computedAgriculteurs" :key="communes">
+        <h5 class="ms-3 mt-2">{{ communes }}</h5>
+        <base-table
+          :fields="fields"
+          :data="agriculteurs"
+          no-data="Aucun agriculteur dans cette liste"
+        >
+          <template #capacites="{ rowData }">
+            {{ rowData.capacites.map((c) => c.capacite + ' litres').join(', ') }}
+          </template>
+          <template #contacts="{ rowData }">
+            <ol class="mb-0">
+              <li v-for="contact in rowData.moyens_contact" :key="contact.id">
+                <MoyenContact :moyenContact="contact" />
+              </li>
+            </ol>
+          </template>
+          <template #actions="{ rowData }">
             <button
-              title="Voir la demande"
+              type="button"
               class="btn btn-sm btn-outline-primary border-0"
-              @click="navigate"
+              @click="update(rowData)"
             >
-              <font-awesome-icon :icon="['far', rowData.statut === 0 ? 'edit' : 'eye']" />
+              <font-awesome-icon :icon="['far', 'edit']" />
             </button>
-          </router-link>
-        </template>
-      </base-table>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger border-0"
+              @click="remove(rowData)"
+            >
+              <font-awesome-icon :icon="['far', 'trash-alt']" />
+            </button>
+          </template>
+        </base-table>
+      </div>
     </template>
   </base-card>
 </template>

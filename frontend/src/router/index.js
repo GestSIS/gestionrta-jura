@@ -48,8 +48,8 @@ const router = createRouter({
           name: 'dashboard-agriculteurs',
           meta: { admin: true },
           props: true,
-          component: () => import('../views/TravauxView.vue'),
-          // component: () => import('../components/dashboard/TabAgriculteurs.vue'),
+          // component: () => import('../views/TravauxView.vue'),
+          component: () => import('../components/dashboard/TabAgriculteurs.vue'),
         },
         {
           path: 'reference',
