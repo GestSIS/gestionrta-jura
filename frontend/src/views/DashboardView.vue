@@ -180,7 +180,6 @@ const fields = [
           </form>
         </template>
       </base-card>
-
       <base-card>
         <template #header>
           <h2>Référence Agriculteurs</h2>

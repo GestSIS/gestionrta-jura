@@ -27,7 +27,23 @@ watchEffect(async () => {
 });
 
 const computedAgriculteurs = computed(() => {
-  return groupedByData(agriculteurs.value, 'communes');
+  const grouped = groupedByData(agriculteurs.value, 'communes');
+  const flattened = Object.fromEntries(
+    Object.entries(grouped).map(([key, value]) => {
+      const mapped = value.map((agriculteur) => {
+        const reference = referenceAgriculteurs.value.find(
+          (ref) => ref.id === agriculteur.reference_agriculteur_id,
+        );
+        return {
+          ...agriculteur,
+          capacites: reference ? reference.capacites : [],
+        };
+      });
+
+      return [key, mapped];
+    }),
+  );
+  return flattened;
 });
 
 const fields = [
@@ -45,7 +61,10 @@ const fields = [
     <template #header>
       <h5>{{ organisation?.nom }}</h5>
     </template>
-    <template #body-table>
+    <template #body v-if="Object.keys(computedAgriculteurs).length === 0">
+      Aucun agriculteur pour cette organisation
+    </template>
+    <template #body-table v-else>
       <div v-for="(agriculteurs, communes) in computedAgriculteurs" :key="communes">
         <h5 class="ms-3 mt-2">{{ communes }}</h5>
         <base-table
