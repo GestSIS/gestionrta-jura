@@ -19,7 +19,7 @@ const afficherAll = ref(false);
 const loading = ref(true);
 const reference = ref({ sapeurs: [] });
 const referenceAgriculteurs = ref([]);
-const demande = ref({});
+const latestDemande = ref({});
 const demandes = ref([]);
 const organisation = ref(null);
 const agriculteurs = ref([]);
@@ -27,7 +27,9 @@ const agriculteurs = ref([]);
 const validateSapeur = async (sapeur) => {
   const sap = (await DemandeService.validateSapeur(sapeur.id, true))?.data?.data;
   // TODO: changer statut de la demande si le statut est à traiter
-  demande.value.sapeurs = demande.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
+  latestDemande.value.sapeurs = latestDemande.value.sapeurs.map((s) =>
+    s.id === sapeur.id ? sap : s,
+  );
   reference.value.sapeurs = reference.value.sapeurs.map((s) => (s.id === sapeur.id ? sap : s));
 };
 
@@ -35,7 +37,7 @@ watchEffect(async () => {
   loading.value = true;
   organisation.value = (await OrganisationService.getOrganisation(organisationId))?.data?.data;
   reference.value = (await OrganisationService.getReference(organisationId))?.data?.data;
-  demande.value = (await OrganisationService.getLatestDemande(organisationId))?.data?.data;
+  latestDemande.value = (await OrganisationService.getLatestDemande(organisationId))?.data?.data;
   demandes.value = (await OrganisationService.getDemandes(organisationId))?.data?.data;
   referenceAgriculteurs.value = (
     await OrganisationService.getReferenceAgriculteurs(organisationId)
@@ -46,7 +48,7 @@ watchEffect(async () => {
 
 const computedDemande = computed(() => ({
   ...demande.value,
-  sapeurs: demande.value.sapeurs.map((s) => ({
+  sapeurs: latestDemande.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
     moyens_contact: s.moyens_contact
@@ -74,10 +76,10 @@ const computedDemandes = computed(() => {
 
 const setStatut = async (event) => {
   const newStatut = parseInt(event.target.value);
-  if (demande.value.statut === newStatut) return;
+  if (latestDemande.value.statut === newStatut) return;
 
   demandes.value
-    .filter((d) => d.statut !== 3 && d.id !== demande.value.id)
+    .filter((d) => d.statut !== 3 && d.id !== latestDemande.value.id)
     .forEach(async (d) => {
       const { data: updatedDemande } = await DemandeService.updateDemandeStatut({
         id: d.id,
@@ -92,17 +94,17 @@ const setStatut = async (event) => {
     id: demande.value.id,
     statut: newStatut,
   });
-  demande.value.statut = updatedDemande.data.statut;
-  demande.value.en_traitement = updatedDemande.data.en_traitement;
-  demande.value.traitee = updatedDemande.data.traitee;
+  latestDemande.value.statut = updatedDemande.data.statut;
+  latestDemande.value.en_traitement = updatedDemande.data.en_traitement;
+  latestDemande.value.traitee = updatedDemande.data.traitee;
 
   demandes.value = demandes.value.map((d) =>
-    d.id === demande.value.id
+    d.id === latestDemande.value.id
       ? {
           ...d,
-          statut: demande.value.statut,
-          en_traitement: demande.value.en_traitement,
-          traitee: demande.value.traitee,
+          statut: latestDemande.value.statut,
+          en_traitement: latestDemande.value.en_traitement,
+          traitee: latestDemande.value.traitee,
         }
       : d,
   );
@@ -164,7 +166,9 @@ const fields = [
           </div>
           <span v-if="latestDemande"
             >Demande soumise le:
-            <em>{{ new Date(demande.soumise).toLocaleString('fr-CH').slice(0, 16) }}</em></span
+            <em>{{
+              new Date(latestDemande.soumise).toLocaleString('fr-CH').slice(0, 16)
+            }}</em></span
           >
           <div class="form-check form-switch">
             <input
@@ -185,7 +189,7 @@ const fields = [
                 name="statut"
                 class="form-select"
                 aria-label="Statut de la demande"
-                :value="demande?.statut"
+                :value="latestDemande?.statut"
                 @click="setStatut"
               >
                 <option :value="1">A traiter</option>
@@ -202,7 +206,7 @@ const fields = [
             </div>
           </div>
           <div v-if="!loading && reference === null">Aucune référence pour l'instant</div>
-          <div v-else-if="!loading && demande === null">Aucune demande pour l'instant</div>
+          <div v-else-if="!loading && latestDemande === null">Aucune demande pour l'instant</div>
           <demande-comparator
             v-else-if="!loading"
             :next="computedDemande"

@@ -97,7 +97,7 @@ defineExpose({ expand });
         <path d="M8,5.14V19.14L19,12.14L8,5.14Z"></path>
       </svg>
       <div class="tree-node-content w-100">
-        <font-awesome-icon :icon="data.icon" class="tree-node-icon" size="L" :color="data.color" />
+        <font-awesome-icon :icon="data.icon" class="tree-node-icon" :color="data.color" />
         <div class="user-select-none overflow-auto">
           {{ data.label }}<br v-if="data.description" /><em v-if="data.description">{{
             data.description ?? ''
@@ -116,28 +116,26 @@ defineExpose({ expand });
         ></slot>
       </div>
     </div>
-    <transition-expand>
-      <div v-show="expanded && node.children" class="tree-node-children">
-        <editable-node
-          v-for="(item, index) in node.children"
-          ref="node"
-          :key="item.key"
-          :node="item"
-          :types="types"
-          class="tree-node--parent"
-          :select="select"
-          :active="active"
-          :is-first="isFirst && index == 0"
-          :is-first-of-level="index == 0"
-          :is-last="isLast && index + 1 == node.children.length"
-          :is-last-of-level="index + 1 == node.children.length"
-        >
-          <template #default="props">
-            <slot name:default :node="props.node"></slot>
-          </template>
-        </editable-node>
-      </div>
-    </transition-expand>
+    <div v-show="expanded && node.children" class="tree-node-children">
+      <editable-node
+        v-for="(item, index) in node.children"
+        ref="node"
+        :key="item.key"
+        :node="item"
+        :types="types"
+        class="tree-node--parent"
+        :select="select"
+        :active="active"
+        :is-first="isFirst && index == 0"
+        :is-first-of-level="index == 0"
+        :is-last="isLast && index + 1 == node.children.length"
+        :is-last-of-level="index + 1 == node.children.length"
+      >
+        <template #default="props">
+          <slot name:default :node="props.node"></slot>
+        </template>
+      </editable-node>
+    </div>
   </div>
 </template>
 

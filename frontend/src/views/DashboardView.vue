@@ -17,12 +17,16 @@ const demandes = ref([]);
 const references = ref([]);
 const referencesAgriculteurs = ref([]);
 
-OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data));
-DemandeService.getDemandes().then(({ data }) => (demandes.value = data.data));
-ReferenceService.getReferences().then(({ data }) => (references.value = data.data));
-ReferenceAgriculteurService.getReferences().then(
-  ({ data }) => (referencesAgriculteurs.value = data.data),
-);
+const loading = ref(true);
+
+Promise.all([
+  OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data)),
+  DemandeService.getDemandes().then(({ data }) => (demandes.value = data.data)),
+  ReferenceService.getReferences().then(({ data }) => (references.value = data.data)),
+  ReferenceAgriculteurService.getReferences().then(
+    ({ data }) => (referencesAgriculteurs.value = data.data),
+  ),
+]).then(() => (loading.value = false));
 
 const awn = useNotification();
 const { show, close } = useModal();
