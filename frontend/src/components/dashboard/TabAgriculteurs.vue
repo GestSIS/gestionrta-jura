@@ -103,7 +103,7 @@ const fields = [
   { title: 'Capacité', key: 'capacites', slot: 'capacites' },
   { title: 'Lieu-dit', key: 'lieudit', slot: 'genericCompare' },
   { title: 'Contacts', key: 'moyenContact', slot: 'contacts' },
-  { title: 'Actions', slot: 'actions' },
+  // { title: 'Actions', slot: 'actions' },
 ];
 </script>
 
