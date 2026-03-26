@@ -5,7 +5,8 @@
       "version": "1.0",
       "app": "GestionRTA-Jura",
       "changes": [
-        "Agriculteurs affichage des changements"
+        "Agriculteurs affichage des changements",
+        "Déconnexion lors de l'expiration de la session"
       ]
     },
     {
