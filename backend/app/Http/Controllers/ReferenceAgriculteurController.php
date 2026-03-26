@@ -28,7 +28,7 @@ class ReferenceAgriculteurController extends Controller
         }
 
         return [
-            "data" => $agriculteurRequest->get()
+            "data" => $agriculteurRequest->orderBy('tri')->orderBy('communes')->get()
         ];
     }
 
@@ -238,7 +238,9 @@ class ReferenceAgriculteurController extends Controller
         $demande = Agriculteur::with(['moyensContact', 'capacites'])
             ->where('reference', '=', True)
             ->where('organisation_id', '=', $organisationId)
-            ->first();
+            ->orderBy('tri')
+            ->orderBy('communes')
+            ->get();
 
         return ["data" => $demande];
     }

@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "26.03.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Agriculteurs affichage des changements"
+      ]
+    },
+    {
       "date": "19.03.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

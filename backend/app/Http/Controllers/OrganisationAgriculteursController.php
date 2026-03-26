@@ -16,7 +16,8 @@ class OrganisationAgriculteursController extends Controller
             "data" => Agriculteur::with(['moyensContact', 'capacites'])
                 ->where('organisation_id', '=', $organisationId)
                 ->where('reference', '=', false)
-                ->orderByDesc('communes')
+                ->orderBy('communes')
+                ->orderBy('tri')
                 ->get()
         ];
     }

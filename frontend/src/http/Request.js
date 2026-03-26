@@ -17,6 +17,19 @@ const request = {
       },
     });
 
+    api.interceptors.response.use(
+      (response) => response,
+      async (error) => {
+        if (error.response?.status === 419) {
+          const { default: useAuth } = await import('../composables/useAuth.js');
+          useAuth().clearAuth();
+          const { default: router } = await import('../router/index.js');
+          router.push({ name: 'login' });
+        }
+        return Promise.reject(error);
+      }
+    );
+
     return api;
   },
 
@@ -47,7 +60,14 @@ const request = {
         }
         return response;
       },
-      function (error) {
+      async function (error) {
+        if (error.response?.status === 419) {
+          const { default: useAuth } = await import('../composables/useAuth.js');
+          useAuth().clearAuth();
+          const { default: router } = await import('../router/index.js');
+          router.push({ name: 'login' });
+          return Promise.reject(error);
+        }
         const decoder = new TextDecoder('utf-8');
         const res = decoder.decode(error.response.data);
         throw JSON.parse(res)?.data;

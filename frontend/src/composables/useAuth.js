@@ -65,6 +65,11 @@ export default function useAuth() {
     }
   }
 
+  const clearAuth = () => {
+    setAuthenticated(false)
+    setUser({})
+  }
+
   const logout = async () => {
     setAuthenticated(false)
     await request.api().post('/logout')
@@ -92,6 +97,7 @@ export default function useAuth() {
     resetPassword,
     requestResetPasswordLink,
     logout,
+    clearAuth,
     attempt,
     isAdmin
   }

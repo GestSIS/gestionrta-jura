@@ -3,6 +3,7 @@ import { computed, ref, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
 import { groupedByData } from '../../tools';
 import MoyenContact from '../MoyenContact.vue';
+import { formatPhoneNumber } from '../../composables/usePhoneFormatter';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -26,32 +27,82 @@ watchEffect(async () => {
   loading.value = false;
 });
 
+const flattenAgriculteurs = (agriculteurs) => {
+  return agriculteurs
+    .flatMap((agriculteur) =>
+      agriculteur.moyens_contact.map((moyen) => ({
+        ...agriculteur,
+        moyen_contact: moyen,
+      })),
+    )
+    .map((agriculteur, index) => ({ ...agriculteur, globalTri: index + 1 }));
+};
+
 const computedAgriculteurs = computed(() => {
   const grouped = groupedByData(agriculteurs.value, 'communes');
+  const groupedReference = groupedByData(referenceAgriculteurs.value, 'communes');
+
   const flattened = Object.fromEntries(
     Object.entries(grouped).map(([key, value]) => {
-      const mapped = value.map((agriculteur) => {
-        const reference = referenceAgriculteurs.value.find(
-          (ref) => ref.id === agriculteur.reference_agriculteur_id,
-        );
-        return {
-          ...agriculteur,
-          capacites: reference ? reference.capacites : [],
-        };
+      const flattenedAgriculteurs = flattenAgriculteurs(value);
+      const flattenedReference = flattenAgriculteurs(groupedReference[key] || []);
+
+      const previousNums = Object.fromEntries(
+        flattenedReference.map((a) => [formatPhoneNumber(a.moyen_contact.numero), a]),
+      );
+      const newNums = Object.fromEntries(
+        flattenedAgriculteurs.map((a) => [formatPhoneNumber(a.moyen_contact.numero), a]),
+      );
+
+      const nb = Math.max(flattenedAgriculteurs.length, flattenedReference.length);
+      const compared = Array.from({ length: nb }, (n, i) => i).flatMap((i) => {
+        const agriculteur = flattenedAgriculteurs[i] ?? null;
+        const previous = flattenedReference[i] ?? null;
+
+        const previousNum =
+          agriculteur !== null
+            ? (previousNums[formatPhoneNumber(agriculteur.moyen_contact.numero)]?.globalTri ?? null)
+            : null;
+        const newNum =
+          previous !== null
+            ? (newNums[formatPhoneNumber(previous.moyen_contact.numero)]?.globalTri ?? null)
+            : null;
+
+        const isMoved =
+          agriculteur !== null && previousNum !== null && previousNum !== agriculteur.globalTri;
+        const isNew = agriculteur !== null && previousNum === null;
+
+        return [
+          agriculteur !== null
+            ? {
+                ...agriculteur,
+                isNew,
+                isMoved,
+                previous: previousNums[formatPhoneNumber(agriculteur.moyen_contact.numero)] ?? null,
+              }
+            : null,
+          newNum === null ? { ...previous, isNew: false, isMoved: false, isRemoved: true } : null,
+        ].filter((a) => a !== null);
       });
 
-      return [key, mapped];
+      return [key, compared];
     }),
   );
   return flattened;
 });
 
+const rowClassFormatter = (rowData, selected) => {
+  if (rowData.isNew) return 'table-success';
+  if (rowData.isRemoved) return 'table-danger';
+  return '';
+};
+
 const fields = [
-  { title: 'Tri', key: 'tri' },
-  { title: 'Nom', key: 'agriculteur' },
+  { title: 'Tri', key: 'globalTri', slot: 'globalTri' },
+  { title: 'Nom', key: 'agriculteur', slot: 'genericCompare' },
   { title: 'Capacité', key: 'capacites', slot: 'capacites' },
-  { title: 'Lieu-dit', key: 'lieudit' },
-  { title: 'Contacts', key: 'moyensContact', slot: 'contacts' },
+  { title: 'Lieu-dit', key: 'lieudit', slot: 'genericCompare' },
+  { title: 'Contacts', key: 'moyenContact', slot: 'contacts' },
   { title: 'Actions', slot: 'actions' },
 ];
 </script>
@@ -70,17 +121,40 @@ const fields = [
         <base-table
           :fields="fields"
           :data="agriculteurs"
+          :selectable="false"
+          :rowClass="rowClassFormatter"
           no-data="Aucun agriculteur dans cette liste"
         >
+          <template #globalTri="{ rowData }">
+            <span :class="{ 'text-warning': rowData.isMoved }">
+              <em v-if="rowData.isMoved">{{ rowData.previous.globalTri }} → </em>
+              {{ rowData.globalTri }}
+            </span>
+          </template>
+          <template #genericCompare="{ rowData, key }">
+            <span
+              :class="{
+                'text-warning':
+                  !(rowData.isRemoved || rowData.isNew) && rowData[key] !== rowData.previous?.[key],
+              }"
+            >
+              {{ rowData[key] }}
+            </span>
+          </template>
           <template #capacites="{ rowData }">
-            {{ rowData.capacites.map((c) => c.capacite + ' litres').join(', ') }}
+            <span
+              :class="{
+                'text-warning':
+                  !(rowData.isRemoved || rowData.isNew) &&
+                  rowData.capacites.map((c) => c.capacite).join(',') !==
+                    rowData.previous?.capacites?.map((c) => c.capacite).join(','),
+              }"
+            >
+              {{ rowData.capacites.map((c) => c.capacite + ' litres').join(', ') }}
+            </span>
           </template>
           <template #contacts="{ rowData }">
-            <ol class="mb-0">
-              <li v-for="contact in rowData.moyens_contact" :key="contact.id">
-                <MoyenContact :moyenContact="contact" />
-              </li>
-            </ol>
+            <MoyenContact :moyenContact="rowData.moyen_contact" />
           </template>
           <template #actions="{ rowData }">
             <button
