@@ -1,7 +1,7 @@
 <script setup>
 import useAuth from '../composables/useAuth';
 import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import useNotification from '../composables/useNotification';
 
 const { authenticated, login, isAdmin } = useAuth();
@@ -13,16 +13,25 @@ const form = reactive({
 const error = ref();
 
 const router = useRouter();
+const route = useRoute();
 const awn = useNotification();
 
+const redirectAfterLogin = () => {
+  if (route.query.redirect) {
+    router.push(route.query.redirect);
+  } else {
+    router.push({ name: isAdmin.value ? 'dashboard' : 'demandes' });
+  }
+};
+console.log('Redirecting to:', route.query.redirect);
 if (authenticated === true) {
-  router.push({ name: isAdmin.value ? 'dashboard' : 'demandes' });
+  redirectAfterLogin();
 }
 
 const submitLogin = async () => {
   try {
     await login(form);
-    router.push({ name: isAdmin.value ? 'dashboard' : 'demandes' });
+    redirectAfterLogin();
   } catch (e) {
     awn.alert(e?.message ?? 'Identifiants invalides');
   }
