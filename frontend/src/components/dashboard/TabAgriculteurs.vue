@@ -81,7 +81,7 @@ const computedAgriculteurs = computed(() => {
                 previous: previousNums[formatPhoneNumber(agriculteur.moyen_contact.numero)] ?? null,
               }
             : null,
-          newNum === null ? { ...previous, isNew: false, isMoved: false, isRemoved: true } : null,
+          previous !== null && newNum === null ? { ...previous, isNew: false, isMoved: false, isRemoved: true } : null,
         ].filter((a) => a !== null);
       });
 
