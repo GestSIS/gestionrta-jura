@@ -47,7 +47,7 @@ watchEffect(async () => {
 });
 
 const computedDemande = computed(() => ({
-  ...demande.value,
+  ...latestDemande.value,
   sapeurs: latestDemande.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
