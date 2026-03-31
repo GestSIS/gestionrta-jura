@@ -91,7 +91,7 @@ const setStatut = async (event) => {
     });
 
   const { data: updatedDemande } = await DemandeService.updateDemandeStatut({
-    id: demande.value.id,
+    id: latestDemande.value.id,
     statut: newStatut,
   });
   latestDemande.value.statut = updatedDemande.data.statut;
