@@ -81,7 +81,9 @@ const computedAgriculteurs = computed(() => {
                 previous: previousNums[formatPhoneNumber(agriculteur.moyen_contact.numero)] ?? null,
               }
             : null,
-          previous !== null && newNum === null ? { ...previous, isNew: false, isMoved: false, isRemoved: true } : null,
+          previous !== null && newNum === null
+            ? { ...previous, isNew: false, isMoved: false, isRemoved: true }
+            : null,
         ].filter((a) => a !== null);
       });
 
@@ -98,7 +100,7 @@ const rowClassFormatter = (rowData, selected) => {
 };
 
 const fields = [
-  { title: 'Tri', key: 'globalTri', slot: 'globalTri' },
+  { title: 'Priorité', key: 'globalTri', slot: 'globalTri' },
   { title: 'Nom', key: 'agriculteur', slot: 'genericCompare' },
   { title: 'Capacité', key: 'capacites', slot: 'capacites' },
   { title: 'Lieu-dit', key: 'lieudit', slot: 'genericCompare' },

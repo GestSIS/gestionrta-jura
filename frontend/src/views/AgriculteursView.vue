@@ -86,7 +86,7 @@ const ajoutListe = (organisationId) =>
 const { confirm, show } = useModal();
 
 const fields = [
-  { title: 'Tri', key: 'tri' },
+  { title: 'Priorité', key: 'tri' },
   { title: 'Nom', key: 'agriculteur' },
   { title: 'Lieu-dit', key: 'lieudit' },
   { title: 'Capacité', key: 'capacites', slot: 'capacites' },
