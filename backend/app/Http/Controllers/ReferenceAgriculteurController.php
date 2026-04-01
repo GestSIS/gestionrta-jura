@@ -134,7 +134,16 @@ class ReferenceAgriculteurController extends Controller
         $start = microtime(true);
         $grouped = $rows->groupBy(
             fn($row) => $row['organisation'] . '||' . $row['communes'] . '||' . $row['agriculteur_field']
-        );
+        )->sortBy(function ($rows) {
+            $first = $rows->first();
+            // Sort by organisation, communes, then ordre (default to high value if missing)
+            return sprintf(
+                '%s||%s||%05d',
+                $first['organisation'],
+                $first['communes'],
+                $first['ordre'] ?? 99999
+            );
+        });
 
         $orgNames = $rows
             ->pluck('organisation')
