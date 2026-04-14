@@ -1,4 +1,4 @@
-FROM docker.io/php:8.4-fpm
+FROM docker.io/php:8.5-fpm
 
 RUN apt update && apt install -y zlib1g-dev libpng-dev libzip-dev && rm -rf /var/lib/apt/lists/*
 
@@ -11,8 +11,6 @@ RUN mkdir -p /usr/share/man/man1 \
     && docker-php-ext-install gmp \
     # pdo_mysql
     && docker-php-ext-install pdo_mysql \
-    # opcache
-    && docker-php-ext-enable opcache \
     # zip
     && docker-php-ext-install zip \
     # clean up
@@ -22,7 +20,7 @@ RUN mkdir -p /usr/share/man/man1 \
 
 # Install nvm & node
 SHELL ["/bin/bash", "--login", "-i", "-c"]
-RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.2/install.sh | bash
+RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 RUN source /root/.bashrc && nvm install node 
 RUN npm install --global yarn
 SHELL ["/bin/bash", "--login", "-c"]

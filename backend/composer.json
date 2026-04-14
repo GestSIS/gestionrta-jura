@@ -9,7 +9,7 @@
     "license": "MIT",
     "version": "0.0.1",
     "require": {
-        "php": "^8.4",
+        "php": "^8.5",
         "laravel/fortify": "^1.27",
         "laravel/framework": "^13.0",
         "laravel/sanctum": "^4.0",
