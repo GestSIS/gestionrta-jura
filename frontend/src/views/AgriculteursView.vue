@@ -83,6 +83,31 @@ const ajoutListe = (organisationId) =>
     },
   });
 
+const modifierListe = (communes, agriculteurs) =>
+  show({
+    component: 'ModalCommunes',
+    data: { communes },
+    callback: (commune) => {
+      if (commune && commune.toUpperCase() !== communes.toUpperCase()) {
+        Promise.all(
+          agriculteurs.map((agriculteur) =>
+            AgriculteurService.updateAgriculteur({
+              ...agriculteur,
+              communes: commune,
+            }),
+          ),
+        )
+          .then(() => loadData())
+          .catch(() => {
+            loadData();
+            awn.warning(
+              "Une erreur est survenue durant la modification de la liste. Veuillez réessayer ou contacter l'administrateur",
+            );
+          });
+      }
+    },
+  });
+
 const { confirm, show } = useModal();
 
 const fields = [
@@ -132,7 +157,16 @@ const fields = [
         </template>
         <template #body-table>
           <div v-for="(agriculteurs, communes) in liste" :key="communes">
-            <h5 class="ms-3 mt-2">{{ communes }}</h5>
+            <h5 class="ms-3 mt-2">
+              {{ communes }}
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary border-0"
+                @click="modifierListe(communes, agriculteurs)"
+              >
+                <font-awesome-icon :icon="['far', 'edit']" />
+              </button>
+            </h5>
             <base-table
               :fields="fields"
               :data="agriculteurs"

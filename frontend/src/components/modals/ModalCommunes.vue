@@ -15,7 +15,6 @@ const form = ref(data.communes ? data.communes.split(', ') : ['']);
 const ajoutCommune = () => form.value.push('');
 const supprimerCommune = (commune) => (form.value = form.value.filter((c) => c !== commune));
 
-// TODO: Save action
 const save = async () => {
   close(form.value.join(', '));
 };

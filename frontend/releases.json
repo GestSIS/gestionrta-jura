@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "16.04.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Modfication des listes existantes d'agriculteurs pour les SIS"
+      ]
+    },
+    {
       "date": "26.03.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",
