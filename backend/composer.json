@@ -1,12 +1,12 @@
 {
-    "name": "laravel/laravel",
+    "name": "eca-jura/gestionrta-jura",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "GestionRTA-Jura",
     "keywords": [
         "laravel",
         "framework"
     ],
-    "license": "MIT",
+    "license": "GNU Affero General Public License v3.0 (AGPL-3.0)",
     "version": "0.0.1",
     "require": {
         "php": "^8.5",
