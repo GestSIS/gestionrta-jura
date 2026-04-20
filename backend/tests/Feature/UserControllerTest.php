@@ -30,7 +30,7 @@ class UserControllerTest extends TestCase
     {
         parent::setUp();
 
-        $this->admin = User::factory()->create(['admin' => true]);
+        $this->admin = User::factory()->create(['admin' => true, 'name' => 'Admin']);
         $this->actingAs($this->admin);
     }
 
@@ -48,9 +48,10 @@ class UserControllerTest extends TestCase
         $response->assertJsonStructure(['data' => [['id', 'name', 'email', 'admin', 'organisation_id']]]);
 
         $users = $response->json('data');
-        $this->assertEquals('Alice', $users[0]['name']);
-        $this->assertEquals('Bob', $users[1]['name']);
-        $this->assertEquals('Charlie', $users[2]['name']);
+        $this->assertEquals('Admin', $users[0]['name']);
+        $this->assertEquals('Alice', $users[1]['name']);
+        $this->assertEquals('Bob', $users[2]['name']);
+        $this->assertEquals('Charlie', $users[3]['name']);
     }
 
     public function test_index_returns_empty_array_when_no_users(): void

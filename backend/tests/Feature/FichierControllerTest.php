@@ -470,7 +470,8 @@ class FichierControllerTest extends TestCase
 
     public function test_show_allows_access_to_shared_file(): void
     {
-        $user = User::factory()->create(['admin' => false, 'organisation_id' => 1]);
+        $organisation = Organisation::factory()->create(['nom' => 'Test Org', 'type' => 'SIS']);
+        $user = User::factory()->create(['admin' => false, 'organisation_id' => $organisation->id]);
         $this->actingAs($user);
 
         $fichier = Fichier::factory()->create([
