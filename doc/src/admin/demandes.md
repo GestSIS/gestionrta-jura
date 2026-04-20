@@ -16,11 +16,11 @@ Cet onglet affiche une comparaison entre la demande soumise par l'organisation e
 
 Les changements sont mis en évidence par un code couleur :
 
-| Couleur     | Signification   |
-| ----------- | --------------- |
-| Ligne verte | Sapeur ajouté   |
-| Ligne rouge | Sapeur supprimé |
-| Texte jaune | Champ modifié   |
+- [!badge variant="success" text="Sapeur ajouté"]
+- [!badge variant="danger" text="Sapeur supprimé"]
+- [!badge variant="warning" text="Champ modifié"]
+
+![Exemple de l'onglet modifications avec le code couleur](../images/admin-demande-modifications.png)
 
 Le bouton **Afficher les modifications traitées** permet d'afficher ou masquer les changements déjà validés.
 
