@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\XmlController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -10,6 +11,6 @@ Route::get('/gestionRtaJura/', function () {
 });
 
 // V1 API
-Route::group(['prefix' => 'gestionRtaJura/interfaceXML', 'middleware' => ['auth.basic']], function () {
-    Route::post('transfert.php', [App\Http\Controllers\XmlController::class, 'store'])->name('xml.store');
+Route::group(['prefix' => 'gestionRtaJura/interfaceXML', 'middleware' => ['auth.basic', 'throttle:xml']], function () {
+    Route::post('transfert.php', [XmlController::class, 'store'])->name('xml.store');
 });
