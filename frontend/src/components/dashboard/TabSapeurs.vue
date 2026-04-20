@@ -4,7 +4,6 @@ import OrganisationService from '../../api/OrganisationService';
 import DemandeService from '../../api/DemandeService';
 import DemandeComparator from '../DemandeComparator.vue';
 import { formatPhoneNumber } from '../../composables/usePhoneFormatter';
-import ReferenceViewer from '../ReferenceViewer.vue';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -56,16 +55,47 @@ const computedDemande = computed(() => ({
       .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
   })),
 }));
-const computedReference = computed(() => ({
-  ...reference.value,
-  sapeurs: reference.value.sapeurs.map((s) => ({
+
+const computedReference = computed(() => {
+  // TODO: Foreach sapeur, check if another uuid exist in demande. If No, try to match with previously unmatch demande sapeur with 2 out of the 3 fields nom, prenom et date_naissance
+  const sapeurs = reference.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
     moyens_contact: s.moyens_contact
       .map((m) => ({ ...m, numero: formatPhoneNumber(m.numero) }))
       .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
-  })),
-}));
+  }));
+
+  const unmatchedDemandeSapeurs = computedDemande.value.sapeurs.filter(
+    (ds) => !sapeurs.some((s) => s.uuid === ds.uuid),
+  );
+
+  const usedIds = new Set();
+  const matchedSapeurs = sapeurs.map((s) => {
+    if (computedDemande.value.sapeurs.some((ds) => ds.uuid === s.uuid)) {
+      return s;
+    }
+    const fuzzyMatch = unmatchedDemandeSapeurs.find((ds) => {
+      if (usedIds.has(ds.id)) return false;
+      const fields = [
+        s.nom.toLowerCase() === ds.nom.toLowerCase(),
+        s.prenom.toLowerCase() === ds.prenom.toLowerCase(),
+        s.date_naissance === ds.date_naissance,
+      ];
+      return fields.filter(Boolean).length >= 2;
+    });
+    if (fuzzyMatch) {
+      usedIds.add(fuzzyMatch.id);
+      return { ...s, uuid: fuzzyMatch.uuid };
+    }
+    return s;
+  });
+
+  return {
+    ...reference.value,
+    sapeurs: matchedSapeurs,
+  };
+});
 
 const computedDemandes = computed(() => {
   return demandes.value.map((d) => ({

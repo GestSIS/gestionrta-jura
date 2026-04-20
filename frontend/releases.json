@@ -2,10 +2,11 @@
   "releases": [
     {
       "date": "20.04.2026",
-      "version": "1.0",
+      "version": "2.0",
       "app": "GestionRTA-Jura",
       "changes": [
-        "Documentation pour les SIS"
+        "Mise à jour de la documentation",
+        "Amélioration système de comparaison avec la base RTA en cas de changement de nom ou prénom d'un sapeur"
       ]
     },
     {
@@ -13,7 +14,7 @@
       "version": "1.0",
       "app": "GestionRTA-Jura",
       "changes": [
-        "Modfication des listes existantes d'agriculteurs pour les SIS"
+        "Modification des listes existantes d'agriculteurs pour les SIS"
       ]
     },
     {
@@ -39,7 +40,7 @@
       "app": "GestionRTA-Jura",
       "changes": [
         "Module agriculteurs",
-        "Chargement du fichiers agriculteurs référence",
+        "Chargement du fichier agriculteurs référence",
         "Affichage des agriculteurs"
       ]
     },
@@ -102,7 +103,7 @@
       "app": "GestionRTA-Jura",
       "changes": [
         "Documents de commandement",
-        "Gestion admin des status des demandes",
+        "Gestion admin des statuts des demandes",
         "Nombreuses améliorations diverses"
       ]
     },
@@ -169,7 +170,7 @@
       "app": "GestionRTA-Jura",
       "changes": [
         "Affichage et mise en évidence des changements",
-        "Réinitialisation de mots de passes",
+        "Réinitialisation de mots de passe",
         "Email d'invitation lors de la création d'un compte"
       ]
     },

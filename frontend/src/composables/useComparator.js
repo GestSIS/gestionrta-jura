@@ -114,6 +114,8 @@ export const compare = (previous, next) => {
             ],
             ...diffBasicFields,
             ['old_adresse', s2.adresse],
+            ['old_nom', s2.nom],
+            ['old_prenom', s2.prenom],
             ['groupes', diffGroupes],
             ['moyens_contact', diffMoyensContact],
         ]);

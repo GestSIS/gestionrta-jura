@@ -78,8 +78,16 @@ const maxNbTelephones = computed(() =>
         :key="sapeur.uuid"
         :class="{ 'table-success': sapeur.added, 'table-danger': sapeur.removed }"
       >
-        <td :class="{ 'text-warning': sapeur.diff?.nom }">{{ sapeur.nom }}</td>
-        <td :class="{ 'text-warning': sapeur.diff?.prenom }">{{ sapeur.prenom }}</td>
+        <td :class="{ 'text-warning': sapeur.diff?.nom }">
+          {{ sapeur.nom }}
+          <br />
+          <del class="text-danger" v-if="sapeur.diff?.nom">{{ sapeur.diff?.old_nom }}</del>
+        </td>
+        <td :class="{ 'text-warning': sapeur.diff?.prenom }">
+          {{ sapeur.prenom }}
+          <br />
+          <del class="text-danger" v-if="sapeur.diff?.prenom">{{ sapeur.diff?.old_prenom }}</del>
+        </td>
         <td :class="{ 'text-warning': sapeur.diff?.date_naissance }">
           {{ new Date(sapeur.date_naissance).toLocaleDateString('fr-CH').slice(0, 10) ?? '' }}
         </td>
@@ -88,7 +96,7 @@ const maxNbTelephones = computed(() =>
           {{ sapeur.fonction || '-' }}
         </td>
         <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
-        <td :class="{ 'text-success': sapeur.diff?.adresse }">
+        <td :class="{ 'text-warning': sapeur.diff?.adresse }">
           {{ sapeur.adresse }}
           <br />
           <del class="text-danger" v-if="sapeur.diff?.adresse">{{ sapeur.diff?.old_adresse }}</del>
