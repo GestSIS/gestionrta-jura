@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "20.04.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Documentation pour les SIS"
+      ]
+    },
+    {
       "date": "16.04.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",
