@@ -7,7 +7,7 @@ order: 80
 # Les agriculteurs
 
 !!!warning
-Ce module est disponible uniquement pour les **SIS et Centres de Renforts**. Les organisations de type SIS Entreprise n'y ont pas accès.
+Ce module est disponible uniquement pour les **SIS et CRIS**. Les organisations de type SIS Entreprise n'y ont pas accès.
 !!!
 
 Le module agriculteurs permet la saisie de l'annuaire des agriculteurs pour les transports d'eau. Les entrées sont organisées par commune et il est possible de saisir la capacité de transport de chaque agriculteur.
