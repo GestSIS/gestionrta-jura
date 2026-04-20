@@ -17,7 +17,7 @@ Une demande passe par quatre états successifs :
 | **Édition**  | La demande est en cours de rédaction. Vous pouvez la modifier librement. |
 | **Soumise**  | La demande a été envoyée. Elle n'est plus modifiable.                    |
 | **En cours** | La demande est en cours de traitement.                                   |
-| **Traitée**  | La demande a été entièrement traitée est saisie dans SAGA.               |
+| **Traitée**  | La demande a été entièrement traitée et saisie dans SAGA.               |
 
 !!!
 Votre organisation ne peut avoir qu'**une seule demande en édition** à la fois.

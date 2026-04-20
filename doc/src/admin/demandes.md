@@ -48,7 +48,12 @@ Affiche toutes les demandes passées de l'organisation, avec les dates de soumis
 
 ## Onglet Agriculteurs
 
-Affiche les changements dans l'annuaire des agriculteurs de l'organisation par rapport aux données de référence. Le même code couleur que pour les sapeurs s'applique. Les modifications de priorité (ordre dans la commune) sont également signalées en jaune.
+Affiche les changements dans l'annuaire des agriculteurs de l'organisation par rapport aux données de référence. Les modifications de priorité (ordre dans la commune) sont également signalées.
+
+- [!badge variant="success" text="Agriculteur ajouté"]
+- [!badge variant="danger" text="Agriculteur supprimé"]
+- [!badge variant="warning" text="Champ modifié"]
+- [!badge variant="warning" text="Priorité modifiée"]
 
 Cet onglet est en lecture seule.
 

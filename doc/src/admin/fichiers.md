@@ -36,4 +36,6 @@ Cliquez sur le bouton de suppression à droite du fichier pour le supprimer déf
 
 ## Prévisualiser et télécharger
 
+![Vue de la section fichiers avec l'arborescence et la prévisualisation](../images/admin-fichiers.png)
+
 Cliquez sur un fichier dans l'arborescence pour l'afficher dans la zone de prévisualisation. Les formats PDF et Excel sont supportés. Cliquez sur [!button text="Télécharger" size="s"] pour le télécharger.

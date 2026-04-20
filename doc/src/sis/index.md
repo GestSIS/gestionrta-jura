@@ -10,12 +10,14 @@ Ce guide est destiné aux utilisateurs des organisations SIS (Services d'Incendi
 
 ## Modules disponibles
 
-GestionRTA-Jura met à disposition deux modules selon votre type d'organisation :
+GestionRTA-Jura met à disposition plusieurs modules selon votre type d'organisation :
 
-| Module                              | SIS et CRIS | SIS Entreprise |
-| ----------------------------------- | :---------: | :------------: |
-| [Les demandes](demandes.md)         |      ✅      |       ✅        |
-| [Les agriculteurs](agriculteurs.md) |      ✅      |       ❌        |
+| Module                                                    | SIS et CRIS | SIS Entreprise |
+| --------------------------------------------------------- | :---------: | :------------: |
+| [Les demandes](demandes.md)                               |      ✅      |       ✅        |
+| [Les agriculteurs](agriculteurs.md)                       |      ✅      |       ❌        |
+| [Les fichiers](fichiers.md)                               |      ✅      |       ✅        |
+| [Document de commandement](document-commandement.md)      |      ✅      |       ✅        |
 
 ## Navigation
 
@@ -24,3 +26,4 @@ GestionRTA-Jura met à disposition deux modules selon votre type d'organisation 
 - **[Document de commandement](document-commandement.md)** — Consultez les données d'alarme actuellement en vigueur.
 - **[Les fichiers](fichiers.md)** — Accédez aux documents mis à disposition par la Centrale RTA.
 - **[Mon compte](compte.md)** — Changez votre mot de passe.
+- **[Contacts](contact.md)** — Coordonnées du Bureau RTA et de l'ECA-Jura.
