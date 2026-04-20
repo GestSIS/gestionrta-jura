@@ -15,7 +15,7 @@ La section fichiers donne accès aux documents mis à disposition par la Central
 
 ## Consulter et télécharger un fichier
 
-Dans le menu **Fichiers**, cliquez sur un fichier dans l'arborescence à gauche pour l'afficher dans la zone de prévisualisation.
+Dans le menu **[Fichiers](https://gestionrta-jura.ch/#/fichiers)**, cliquez sur un fichier dans l'arborescence à gauche pour l'afficher dans la zone de prévisualisation.
 
 Les formats PDF et Excel peuvent être prévisualisés directement dans l'interface. Pour les autres types de fichiers, le rendu n'est pas disponible.
 

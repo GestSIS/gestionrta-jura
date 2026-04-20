@@ -1,6 +1,6 @@
 ---
 label: Guide SIS
-icon: ":busts_in_silhouette:"
+icon: ":fire:"
 order: 100
 ---
 

@@ -27,7 +27,7 @@ Votre organisation ne peut avoir qu'**une seule demande en édition** à la fois
 
 ## Créer une demande
 
-Accédez au menu **Demandes** puis cliquez sur [!button text="Nouvelle demande" size="s"].
+Accédez au menu **[Demandes](https://gestionrta-jura.ch/#/demandes)** puis cliquez sur [!button text="Nouvelle demande" size="s"].
 
 Si votre organisation a déjà soumis une demande par le passé, le système propose de **reprendre automatiquement** l'effectif de la dernière demande soumise comme point de départ. Les sapeurs marqués comme hors-effectif ne sont pas repris.
 

@@ -8,7 +8,7 @@ order: 10
 
 ## Changer votre mot de passe
 
-Une fois connecté, vous pouvez changer votre mot de passe depuis le menu **Mon compte**.
+Une fois connecté, vous pouvez changer votre mot de passe depuis le menu **[Mon compte](https://gestionrta-jura.ch/#/utilisateur)**.
 
 Saisissez votre ancien mot de passe, puis votre nouveau mot de passe deux fois pour confirmation, et cliquez sur [!button text="Changer" size="s"].
 
