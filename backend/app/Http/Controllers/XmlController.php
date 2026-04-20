@@ -20,14 +20,15 @@ class XmlController extends Controller
 
         // Read and parse XML
         $xmlContent = file_get_contents($file->getRealPath());
-        $xml = new SimpleXMLElement($xmlContent);
+        libxml_set_external_entity_loader(null);
+        $xml = new SimpleXMLElement($xmlContent, LIBXML_NONET);
 
         // Extract root-level data
         $data = [
             'sis' => (string) $xml->SIS,
             'date_mutation' => Carbon::createFromFormat('d.m.Y', (string) $xml->DateMutation),
             'info' => (string) $xml->Info,
-            'sapeurs' => []
+            'sapeurs' => [],
         ];
 
         // Extract sapeurs
@@ -42,26 +43,26 @@ class XmlController extends Controller
                 'adresse' => (string) $sapeurXml->Adresse,
                 'localite' => (string) $sapeurXml->Localite,
                 'numeros' => [],
-                'groupes' => []
+                'groupes' => [],
             ];
 
             // Extract phone numbers
-            if (!empty((string) $sapeurXml->TelNatel)) {
+            if (! empty((string) $sapeurXml->TelNatel)) {
                 $sapeurData['numeros'][] = [
                     'type' => 'Mobile',
-                    'numero' => (string) $sapeurXml->TelNatel
+                    'numero' => (string) $sapeurXml->TelNatel,
                 ];
             }
-            if (!empty((string) $sapeurXml->TelPriv)) {
+            if (! empty((string) $sapeurXml->TelPriv)) {
                 $sapeurData['numeros'][] = [
                     'type' => 'Privé',
-                    'numero' => (string) $sapeurXml->TelPriv
+                    'numero' => (string) $sapeurXml->TelPriv,
                 ];
             }
-            if (!empty((string) $sapeurXml->TelProf)) {
+            if (! empty((string) $sapeurXml->TelProf)) {
                 $sapeurData['numeros'][] = [
                     'type' => 'Prof',
-                    'numero' => (string) $sapeurXml->TelProf
+                    'numero' => (string) $sapeurXml->TelProf,
                 ];
             }
 
@@ -70,7 +71,7 @@ class XmlController extends Controller
                 foreach ($sapeurXml->Groupes->Groupe as $groupeXml) {
                     $sapeurData['groupes'][] = [
                         'no' => (string) $groupeXml['No'],
-                        'designation' => (string) $groupeXml
+                        'designation' => (string) $groupeXml,
                     ];
                 }
             }
@@ -118,22 +119,22 @@ class XmlController extends Controller
                         'date_naissance' => $sapeurData['date_naissance'],
                         'adresse' => $sapeurData['adresse'],
                         'localite' => $sapeurData['localite'],
-                        'traite' => false
+                        'traite' => false,
                     ]);
 
                     $sapeur->moyensContact()->insert(
-                        collect($sapeurData['numeros'])->map(fn($numero) => [
+                        collect($sapeurData['numeros'])->map(fn ($numero) => [
                             'sapeur_id' => $sapeur->id,
                             'type' => $numero['type'],
                             'numero' => $numero['numero'],
-                            'tri' => 0
+                            'tri' => 0,
                         ])->toArray()
                     );
 
                     $sapeur->groupes()->insert(
-                        collect($sapeurData['groupes'])->map(fn($groupe) => [
+                        collect($sapeurData['groupes'])->map(fn ($groupe) => [
                             'sapeur_id' => $sapeur->id,
-                            'numero' => $groupe['no']
+                            'numero' => $groupe['no'],
                         ])->toArray()
                     );
                     break;
@@ -170,24 +171,24 @@ class XmlController extends Controller
                             'fonction' => $sapeurData['fonction'],
                             'adresse' => $sapeurData['adresse'],
                             'localite' => $sapeurData['localite'],
-                            'traite' => false
+                            'traite' => false,
                         ]);
 
                         $sapeur->moyensContact()->delete();
                         $sapeur->moyensContact()->insert(
-                            collect($sapeurData['numeros'])->map(fn($numero) => [
+                            collect($sapeurData['numeros'])->map(fn ($numero) => [
                                 'sapeur_id' => $sapeur->id,
                                 'type' => $numero['type'],
                                 'numero' => $numero['numero'],
-                                'tri' => 0
+                                'tri' => 0,
                             ])->toArray()
                         );
 
                         $sapeur->groupes()->delete();
                         $sapeur->groupes()->insert(
-                            collect($sapeurData['groupes'])->map(fn($groupe) => [
+                            collect($sapeurData['groupes'])->map(fn ($groupe) => [
                                 'sapeur_id' => $sapeur->id,
-                                'numero' => $groupe['no']
+                                'numero' => $groupe['no'],
                             ])->toArray()
                         );
                     }
@@ -219,7 +220,7 @@ class XmlController extends Controller
 
         return response()->json([
             'message' => '[CNX]OK \n [TRS]OK',
-            'data' => $data
+            'data' => $data,
         ]);
     }
 }
