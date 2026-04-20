@@ -20,7 +20,7 @@ const request = {
     api.interceptors.response.use(
       (response) => response,
       async (error) => {
-        if (error.response?.status === 419) {
+        if (error.response?.status === 419 || error.response?.status === 401) {
           const { default: useAuth } = await import('../composables/useAuth.js');
           useAuth().clearAuth();
           const { default: router } = await import('../router/index.js');
@@ -61,7 +61,7 @@ const request = {
         return response;
       },
       async function (error) {
-        if (error.response?.status === 419) {
+        if (error.response?.status === 419 || error.response?.status === 401) {
           const { default: useAuth } = await import('../composables/useAuth.js');
           useAuth().clearAuth();
           const { default: router } = await import('../router/index.js');
