@@ -4,6 +4,7 @@ import OrganisationService from '../../api/OrganisationService';
 import DemandeService from '../../api/DemandeService';
 import DemandeComparator from '../DemandeComparator.vue';
 import { formatPhoneNumber } from '../../composables/usePhoneFormatter';
+import ReferenceViewer from '../ReferenceViewer.vue';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -57,7 +58,7 @@ const computedDemande = computed(() => ({
 }));
 
 const computedReference = computed(() => {
-  // TODO: Foreach sapeur, check if another uuid exist in demande. If No, try to match with previously unmatch demande sapeur with 2 out of the 3 fields nom, prenom et date_naissance
+  // Foreach sapeur, check if another uuid exist in demande. If No, try to match with previously unmatch demande sapeur with 2 out of the 3 fields nom, prenom et date_naissance
   const sapeurs = reference.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
@@ -179,6 +180,20 @@ const fields = [
         Historique des demandes
       </button>
     </li>
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link"
+        :class="{ active: tab === 'reference' }"
+        id="reference-tab"
+        type="button"
+        role="tab"
+        aria-controls="reference"
+        aria-selected="false"
+        @click="tab = 'reference'"
+      >
+        Document de commandement
+      </button>
+    </li>
   </ul>
   <div class="tab-content">
     <div
@@ -287,6 +302,30 @@ const fields = [
               </router-link>
             </template>
           </base-table>
+        </template>
+      </base-card>
+    </div>
+    <div
+      class="tab-pane fade"
+      :class="{ 'show active': tab === 'reference' }"
+      id="reference"
+      role="tabpanel"
+      aria-labelledby="reference-tab"
+    >
+      <base-card>
+        <template #header>
+          <h5>{{ organisation?.nom }}</h5>
+          <span v-if="reference.created_at">
+          Données d'alarmes au
+          <em>{{
+            new Date(reference?.updated_at ?? reference?.created_at)
+              .toLocaleString('fr-CH')
+              .slice(0, 16)
+          }}</em>
+        </span>
+        </template>
+        <template #body-table>
+          <reference-viewer :reference="reference" />
         </template>
       </base-card>
     </div>

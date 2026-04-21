@@ -29,16 +29,6 @@ const { organisationId } = defineProps({
         Agriculteurs
       </router-link>
     </li>
-    <li>
-      <router-link
-        :to="{ name: 'dashboard-reference', params: { id: organisationId } }"
-        role="tab"
-        class="nav-link"
-        exact-active-class="active"
-      >
-        Document de commandement
-      </router-link>
-    </li>
   </ul>
   <div class="tab-content">
     <router-view />

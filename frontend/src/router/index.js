@@ -51,13 +51,6 @@ const router = createRouter({
           // component: () => import('../views/TravauxView.vue'),
           component: () => import('../components/dashboard/TabAgriculteurs.vue'),
         },
-        {
-          path: 'reference',
-          name: 'dashboard-reference',
-          meta: { admin: true },
-          props: true,
-          component: () => import('../components/dashboard/TabReference.vue'),
-        },
       ],
     },
     {
