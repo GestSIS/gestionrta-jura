@@ -97,7 +97,10 @@ const maxNbMoyensContacts = computed(() => {
             <input type="checkbox" disabled :checked="sapeur.abo_rapport_mob" />
           </td>
           <td v-for="i in maxNbMoyensContacts" :key="i">
-            <MoyenContact :moyenContact="sapeur?.moyens_contact?.[i - 1]" />
+            <MoyenContact
+              v-if="sapeur?.moyens_contact?.[i - 1]"
+              :moyenContact="sapeur?.moyens_contact?.[i - 1]"
+            />
           </td>
           <td>{{ sapeur.groupes.map((g) => g.numero).join(', ') }}</td>
         </tr>

@@ -4,6 +4,7 @@ import OrganisationService from '../../api/OrganisationService';
 import { groupedByData } from '../../tools';
 import MoyenContact from '../MoyenContact.vue';
 import { formatPhoneNumber } from '../../composables/usePhoneFormatter';
+import AgriculteurViewer from '../AgriculteurViewer.vue';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -12,6 +13,7 @@ const { organisationId } = defineProps({
   },
 });
 
+const tab = ref('modifications');
 const loading = ref(true);
 const referenceAgriculteurs = ref([]);
 const organisation = ref(null);
@@ -110,72 +112,27 @@ const fields = [
 </script>
 
 <template>
-  <base-card>
-    <template #header>
-      <h5>{{ organisation?.nom }}</h5>
-    </template>
-    <template #body v-if="Object.keys(computedAgriculteurs).length === 0">
-      Aucun agriculteur pour cette organisation
-    </template>
-    <template #body-table v-else>
-      <div v-for="(agriculteurs, communes) in computedAgriculteurs" :key="communes">
-        <h5 class="ms-3 mt-2">{{ communes }}</h5>
-        <base-table
-          :fields="fields"
-          :data="agriculteurs"
-          :selectable="false"
-          :rowClass="rowClassFormatter"
-          no-data="Aucun agriculteur dans cette liste"
-        >
-          <template #globalTri="{ rowData }">
-            <span :class="{ 'text-warning': rowData.isMoved }">
-              <em v-if="rowData.isMoved">{{ rowData.previous.globalTri }} → </em>
-              {{ rowData.globalTri }}
-            </span>
-          </template>
-          <template #genericCompare="{ rowData, key }">
-            <span
-              :class="{
-                'text-warning':
-                  !(rowData.isRemoved || rowData.isNew) && rowData[key] !== rowData.previous?.[key],
-              }"
-            >
-              {{ rowData[key] }}
-            </span>
-          </template>
-          <template #capacites="{ rowData }">
-            <span
-              :class="{
-                'text-warning':
-                  !(rowData.isRemoved || rowData.isNew) &&
-                  rowData.capacites.map((c) => c.capacite).join(',') !==
-                    rowData.previous?.capacites?.map((c) => c.capacite).join(','),
-              }"
-            >
-              {{ rowData.capacites.map((c) => c.capacite + ' litres').join(', ') }}
-            </span>
-          </template>
-          <template #contacts="{ rowData }">
-            <MoyenContact :moyenContact="rowData.moyen_contact" />
-          </template>
-          <template #actions="{ rowData }">
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-primary border-0"
-              @click="update(rowData)"
-            >
-              <font-awesome-icon :icon="['far', 'edit']" />
-            </button>
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-danger border-0"
-              @click="remove(rowData)"
-            >
-              <font-awesome-icon :icon="['far', 'trash-alt']" />
-            </button>
-          </template>
-        </base-table>
-      </div>
-    </template>
-  </base-card>
+  <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <router-link
+        :to="{ name: 'dashboard-agriculteurs' }"
+        exact-active-class="active"
+        class="nav-link"
+        >Modifications</router-link
+      >
+    </li>
+    <li class="nav-item" role="presentation">
+      <router-link
+        :to="{ name: 'dashboard-agriculteurs-reference' }"
+        exact-active-class="active"
+        class="nav-link"
+        >Document de commandement</router-link
+      >
+    </li>
+  </ul>
+  <div class="tab-content">
+    <div class="tab-pane fade show active" role="tabpanel" aria-labelledby="home-tab">
+      <router-view />
+    </div>
+  </div>
 </template>
