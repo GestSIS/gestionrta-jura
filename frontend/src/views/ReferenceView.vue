@@ -22,7 +22,6 @@ const loadData = async (reload = true) => {
       reference.value = data.data ?? { sapeurs: [] };
     });
     await OrganisationService.getReferenceAgriculteurs(organisationId.value).then(({ data }) => {
-      console.log('data', data);
       referenceAgriculteurs.value = data.data ?? [];
     });
     loading.value = false;

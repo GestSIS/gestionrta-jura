@@ -23,7 +23,7 @@ const redirectAfterLogin = () => {
     router.push({ name: isAdmin.value ? 'dashboard' : 'demandes' });
   }
 };
-console.log('Redirecting to:', route.query.redirect);
+
 if (authenticated === true) {
   redirectAfterLogin();
 }
