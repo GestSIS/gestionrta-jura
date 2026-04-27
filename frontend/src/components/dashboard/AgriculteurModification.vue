@@ -129,8 +129,13 @@ const fields = [
         >
       </div>
     </template>
-    <template #body v-if="Object.keys(computedAgriculteurs).length === 0">
-      Aucune modification à effectuer sur les agriculteurs de cette organisation.
+    <template #body v-if="loading || Object.keys(computedAgriculteurs).length === 0">
+      <div v-if="loading" class="p-3 d-flex justify-content-center">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+      <div v-else>Aucune modification à effectuer sur les agriculteurs de cette organisation.</div>
     </template>
     <template #body-table v-else>
       <div v-for="(agriculteurs, communes) in computedAgriculteurs" :key="communes">
@@ -140,7 +145,7 @@ const fields = [
           :data="agriculteurs"
           :selectable="false"
           :rowClass="rowClassFormatter"
-          no-data="Aucun modification à effectuer pour cette liste"
+          no-data="Aucune modification à effectuer pour cette liste"
           :loading="loading"
         >
           <template #globalTri="{ rowData }">
