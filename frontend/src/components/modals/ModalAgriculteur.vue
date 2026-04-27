@@ -35,18 +35,23 @@ const save = async () => {
   const action = form.id
     ? AgriculteurService.updateAgriculteur
     : AgriculteurService.createAgriculteur;
-  form.moyens_contact = form.moyens_contact.map((g, i) => ({
-    ...g,
-    tri: i + 1,
-  }));
+  form.moyens_contact = form.moyens_contact
+    .sort((m1, m2) => {
+      const o = (type) => types.find((t) => t.id === type)?.order ?? 99;
+      return o(m1.type) - o(m2.type);
+    })
+    .map((g, i) => ({
+      ...g,
+      tri: i + 1,
+    }));
   const { data } = await action(form);
   close(data.data);
 };
 
 const types = [
-  { designation: 'Mobile', id: 'Mobile' },
-  { designation: 'Privé', id: 'Privé' },
-  { designation: 'Prof', id: 'Prof' },
+  { designation: 'Mobile', id: 'Mobile', order: 1 },
+  { designation: 'Privé', id: 'Privé', order: 2 },
+  { designation: 'Prof', id: 'Prof', order: 3 },
 ];
 </script>
 
