@@ -1,5 +1,4 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 import useAuth from '../composables/useAuth';
 
 const router = createRouter({
@@ -8,7 +7,7 @@ const router = createRouter({
     {
       path: '',
       name: 'login',
-      component: HomeView,
+      component: () => import('../views/HomeView.vue'),
       meta: { layout: 'empty', public: true, onlyWhenLoggedOut: true },
     },
     {
