@@ -131,7 +131,7 @@ const fields = [
   { title: 'Lieu-dit', key: 'lieudit' },
   { title: 'Capacité', key: 'capacites', slot: 'capacites' },
   { title: 'Contacts', key: 'moyensContact', slot: 'contacts' },
-  { title: 'Actions', slot: 'actions' },
+  ...(isAdmin.value ? [] : [{ title: 'Actions', slot: 'actions' }]),
 ];
 </script>
 
