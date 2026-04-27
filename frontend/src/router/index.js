@@ -146,9 +146,8 @@ const router = createRouter({
   ],
 })
 
-const { authenticated, isAdmin } = useAuth();
-
 router.beforeEach(async (to, from) => {
+  const { authenticated, isAdmin } = useAuth();
   const isPublic = to.matched.some((record) => record.meta.public);
   const admin = to.matched.some((record) => record.meta.admin);
   const onlyWhenLoggedOut = to.matched.some(
@@ -158,11 +157,10 @@ router.beforeEach(async (to, from) => {
   if (!isPublic && !authenticated.value) {
     return {
       name: 'login',
-      query: { redirect: to.fullPath }, // Store the full path to redirect the user to after login
+      query: { redirect: to.fullPath },
     };
   }
 
-  // Do not allow user to visit login page or register page if they are logged in
   if (authenticated.value && onlyWhenLoggedOut) {
     return {
       name: isAdmin.value ? 'dashboard' : 'demandes',
