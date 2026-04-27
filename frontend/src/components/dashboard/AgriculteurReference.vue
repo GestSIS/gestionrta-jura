@@ -46,7 +46,7 @@ const latestModification = computed(() => {
       </span>
     </template>
     <template #body-table>
-      <agriculteur-viewer :agriculteurs="referenceAgriculteurs" />
+      <agriculteur-viewer :loading="loading" :agriculteurs="referenceAgriculteurs" />
     </template>
   </base-card>
 </template>

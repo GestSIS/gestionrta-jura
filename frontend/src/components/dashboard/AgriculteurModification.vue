@@ -141,6 +141,7 @@ const fields = [
           :selectable="false"
           :rowClass="rowClassFormatter"
           no-data="Aucun modification à effectuer pour cette liste"
+          :loading="loading"
         >
           <template #globalTri="{ rowData }">
             <span :class="{ 'text-warning': rowData.isMoved }">

@@ -7,6 +7,10 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  loading: {
+    type: Boolean,
+    default: () => false,
+  },
 });
 
 const computedReference = computed(() => {
@@ -61,7 +65,12 @@ const maxNbMoyensContacts = computed(() => {
 </script>
 
 <template>
-  <table class="table table-sm">
+  <div v-if="props.loading" class="p-3 d-flex justify-content-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+  <table v-show="!props.loading" class="table table-sm">
     <template v-for="groupe in computedReference" :key="groupe.numero">
       <thead>
         <tr>

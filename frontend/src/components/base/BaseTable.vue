@@ -33,7 +33,7 @@ const {
   },
   loading: {
     type: Boolean,
-    default: () => {},
+    default: () => false,
   },
 
   noData: {

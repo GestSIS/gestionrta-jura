@@ -1,13 +1,16 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { groupedByData } from '../tools';
 import MoyenContact from './MoyenContact.vue';
-// import { formatPhoneNumber } from './composables/usePhoneFormatter';
 
 const props = defineProps({
   agriculteurs: {
     type: Object,
     required: true,
+  },
+  loading: {
+    type: Boolean,
+    default: () => false,
   },
 });
 
@@ -42,7 +45,16 @@ const fields = [
 </script>
 
 <template>
-  <div v-for="(agriculteurs, communes) in computedAgriculteurs" :key="communes">
+  <div v-if="props.loading" class="p-3 d-flex justify-content-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+  <div
+    v-show="!props.loading"
+    v-for="(agriculteurs, communes) in computedAgriculteurs"
+    :key="communes"
+  >
     <h5 class="ms-3 mt-2">{{ communes }}</h5>
     <base-table
       :fields="fields"

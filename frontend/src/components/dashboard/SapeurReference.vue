@@ -36,7 +36,7 @@ watchEffect(async () => {
       </span>
     </template>
     <template #body-table>
-      <reference-viewer :reference="reference" />
+      <reference-viewer :loading="loading" :reference="reference" />
     </template>
   </base-card>
 </template>
