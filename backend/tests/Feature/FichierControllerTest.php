@@ -680,4 +680,24 @@ class FichierControllerTest extends TestCase
         $response->assertStatus(422);
         $response->assertJsonValidationErrors('fichier');
     }
+
+    public function test_update_rejects_nonexistent_organisation_id(): void
+    {
+        $fichier = Fichier::factory()->create([
+            'nom' => 'test.pdf',
+            'uri' => 'fichiers/test.pdf',
+            'organisation_id' => null,
+        ]);
+        Storage::put($fichier->uri, 'contenu');
+
+        $file = UploadedFile::fake()->create('updated.pdf', 100, 'application/pdf');
+
+        $response = $this->postJson(route('fichiers.update', $fichier), [
+            'fichier' => $file,
+            'organisation_id' => 99999,
+        ]);
+
+        $response->assertStatus(422);
+        $response->assertJsonValidationErrors('organisation_id');
+    }
 }

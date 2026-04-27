@@ -18,28 +18,47 @@ class XmlController extends Controller
     {
         $file = $request->file('fichier');
 
-        // Read and parse XML
+        // Read and parse XML — external entities and network access are disabled
         $xmlContent = file_get_contents($file->getRealPath());
+        libxml_use_internal_errors(true);
         libxml_set_external_entity_loader(null);
-        $xml = new SimpleXMLElement($xmlContent, LIBXML_NONET);
+        try {
+            $xml = new SimpleXMLElement($xmlContent, LIBXML_NONET);
+        } catch (\Exception) {
+            libxml_clear_errors();
+            return response()->json(['message' => 'Format XML invalide.'], 422);
+        }
+        libxml_clear_errors();
 
         // Extract root-level data
+        try {
+            $dateMutation = Carbon::createFromFormat('d.m.Y', (string) $xml->DateMutation);
+        } catch (\Exception) {
+            return response()->json(['message' => 'Format de date invalide pour DateMutation.'], 422);
+        }
+
         $data = [
             'sis' => (string) $xml->SIS,
-            'date_mutation' => Carbon::createFromFormat('d.m.Y', (string) $xml->DateMutation),
+            'date_mutation' => $dateMutation,
             'info' => (string) $xml->Info,
             'sapeurs' => [],
         ];
 
         // Extract sapeurs
         foreach ($xml->Sapeurs->Sapeur as $sapeurXml) {
+            try {
+                $dateNaissance = Carbon::createFromFormat('d.m.Y', (string) $sapeurXml->Date);
+            } catch (\Exception) {
+                return response()->json(['message' => 'Format de date invalide pour un sapeur.'], 422);
+            }
+
             $sapeurData = [
                 'mutation' => (string) $sapeurXml->Mutation,
                 'nom' => (string) $sapeurXml->Nom,
                 'prenom' => (string) $sapeurXml->Prenom,
                 'suffixe' => (string) $sapeurXml->Suffixe,
                 'fonction' => (string) $sapeurXml->Fonction,
-                'date_naissance' => Carbon::createFromFormat('d.m.Y', (string) $sapeurXml->Date),
+                'date_naissance' => $dateNaissance,
                 'adresse' => (string) $sapeurXml->Adresse,
                 'localite' => (string) $sapeurXml->Localite,
                 'numeros' => [],

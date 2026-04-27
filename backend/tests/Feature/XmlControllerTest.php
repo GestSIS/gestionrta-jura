@@ -521,8 +521,41 @@ XML;
             'message' => 'Test XML invalide'
         ]);
 
-        // Le controller devrait gérer l'erreur ou retourner une erreur
-        $response->assertStatus(500);
+        $response->assertStatus(422);
+    }
+
+    public function test_store_xml_with_malformed_xml_returns_422(): void
+    {
+        $xmlContent = '<?xml version="1.0"?><Unclosed>';
+        $file = $this->createXmlFile($xmlContent);
+
+        $response = $this->postJson(route('xml.store'), [
+            'fichier' => $file,
+        ]);
+
+        $response->assertStatus(422);
+        $response->assertJsonFragment(['message' => 'Format XML invalide.']);
+    }
+
+    public function test_store_xml_with_invalid_date_returns_422(): void
+    {
+        $xmlContent = <<<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<Mutations>
+    <SIS>SIS Test</SIS>
+    <DateMutation>not-a-date</DateMutation>
+    <Info>Test</Info>
+    <Sapeurs></Sapeurs>
+</Mutations>
+XML;
+        $file = $this->createXmlFile($xmlContent);
+
+        $response = $this->postJson(route('xml.store'), [
+            'fichier' => $file,
+        ]);
+
+        $response->assertStatus(422);
+        $response->assertJsonFragment(['message' => 'Format de date invalide pour DateMutation.']);
     }
 
     public function test_store_xml_requires_file(): void

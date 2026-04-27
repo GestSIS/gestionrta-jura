@@ -23,7 +23,11 @@ class OptionalOrganisation
 
         $organisationId = $this->resolveOrganisationId($user);
 
-        // Injecter l'organisation_id dans la requête (peut être null)
+        if ($organisationId === null && ! $user->admin) {
+            abort(403, 'Vous devez être lié à une organisation pour effectuer cette action.');
+        }
+
+        // Injecter l'organisation_id dans la requête (peut être null pour les admins)
         $request->merge(['_resolved_organisation_id' => $organisationId]);
 
         return $next($request);

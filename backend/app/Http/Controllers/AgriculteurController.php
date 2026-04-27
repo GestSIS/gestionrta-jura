@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAgriculteurRequest;
+use App\Http\Requests\TriAgriculteurRequest;
 use App\Http\Requests\UpdateAgriculteurRequest;
 use App\Models\Agriculteur;
 use App\Models\Organisation;
@@ -103,17 +104,14 @@ class AgriculteurController extends Controller
         return response()->json($agriculteur);
     }
 
-    public function tri(Request $request, Agriculteur $agriculteur)
+    public function tri(TriAgriculteurRequest $request, Agriculteur $agriculteur)
     {
         $organisationId = $request->input('_resolved_organisation_id');
         if ($organisationId !== $agriculteur->organisation_id) {
             throw new UnauthorizedException();
         }
 
-        $newTri = $request->input('tri');
-        if ($newTri < 1) {
-            throw new \InvalidArgumentException("Le tri doit être supérieur ou égal à 1");
-        }
+        $newTri = $request->validated()['tri'];
 
         $sameCommunesAgriculteurs = Agriculteur::where('organisation_id', '=', $organisationId)
             ->where('communes', '=', $agriculteur->communes)
