@@ -21,7 +21,7 @@
     "bootstrap": "^5.3.8",
     "floating-vue": "^5.2.2",
     "vue": "^3.5.33",
-    "vue-router": "^5.0.6",
+    "vue-router": "5.0.4",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
