@@ -1,9 +1,6 @@
 <script setup>
 import { computed, ref, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
-import { groupedByData } from '../../tools';
-import MoyenContact from '../MoyenContact.vue';
-import { formatPhoneNumber } from '../../composables/usePhoneFormatter';
 import AgriculteurViewer from '../AgriculteurViewer.vue';
 
 const { organisationId } = defineProps({

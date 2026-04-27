@@ -1,9 +1,3 @@
-<script setup>
-import { useRoute } from 'vue-router';
-
-const route = useRoute();
-</script>
-
 <template>
   <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">

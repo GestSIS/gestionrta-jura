@@ -16,11 +16,9 @@ const afficherAll = ref(false);
 
 const loading = ref(true);
 const reference = ref({ sapeurs: [] });
-const referenceAgriculteurs = ref([]);
 const latestDemande = ref({});
 const demandes = ref([]);
 const organisation = ref(null);
-const agriculteurs = ref([]);
 
 const validateSapeur = async (sapeur) => {
   const sap = (await DemandeService.validateSapeur(sapeur.id, true))?.data?.data;
@@ -37,10 +35,6 @@ watchEffect(async () => {
   reference.value = (await OrganisationService.getReference(organisationId))?.data?.data;
   latestDemande.value = (await OrganisationService.getLatestDemande(organisationId))?.data?.data;
   demandes.value = (await OrganisationService.getDemandes(organisationId))?.data?.data;
-  referenceAgriculteurs.value = (
-    await OrganisationService.getReferenceAgriculteurs(organisationId)
-  )?.data?.data;
-  agriculteurs.value = (await OrganisationService.getAgriculteurs(organisationId))?.data?.data;
   loading.value = false;
 });
 
