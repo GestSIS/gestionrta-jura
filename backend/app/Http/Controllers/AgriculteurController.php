@@ -103,6 +103,43 @@ class AgriculteurController extends Controller
         return response()->json($agriculteur);
     }
 
+    public function tri(Request $request, Agriculteur $agriculteur)
+    {
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId !== $agriculteur->organisation_id) {
+            throw new UnauthorizedException();
+        }
+
+        $newTri = $request->input('tri');
+        if ($newTri < 1) {
+            throw new \InvalidArgumentException("Le tri doit être supérieur ou égal à 1");
+        }
+
+        $sameCommunesAgriculteurs = Agriculteur::where('organisation_id', '=', $organisationId)
+            ->where('communes', '=', $agriculteur->communes)
+            ->where('reference', '=', false)
+            ->orderBy('tri')
+            ->get();
+
+        if ($newTri < 1 || $newTri > $sameCommunesAgriculteurs->count()) {
+            throw new \InvalidArgumentException("Le tri doit être inférieur ou égal au nombre d'agriculteurs dans la même commune");
+        }
+
+        // Réordonner les agriculteurs
+        foreach ($sameCommunesAgriculteurs as $otherAgriculteur) {
+            if ($otherAgriculteur->id === $agriculteur->id) {
+                $otherAgriculteur->tri = $newTri;
+            } elseif ($otherAgriculteur->tri >= $newTri && $otherAgriculteur->tri < $agriculteur->tri) {
+                $otherAgriculteur->tri += 1;
+            } elseif ($otherAgriculteur->tri <= $newTri && $otherAgriculteur->tri > $agriculteur->tri) {
+                $otherAgriculteur->tri -= 1;
+            }
+            $otherAgriculteur->save();
+        }
+
+        return response()->json($agriculteur);
+    }
+
     private function reorderAgriculteurs($organisationId, $communes)
     {
         $agriculteurs = Agriculteur::where('organisation_id', '=', $organisationId)

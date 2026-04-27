@@ -17,7 +17,9 @@ import {
   faDownload,
   faMobileScreen,
   faIndustry,
-  faArrowUpFromBracket
+  faArrowUpFromBracket,
+  faArrowUp,
+  faArrowDown,
 } from '@fortawesome/free-solid-svg-icons';
 
 import {
@@ -31,6 +33,8 @@ import {
 } from '@fortawesome/free-regular-svg-icons';
 
 library.add(
+  faArrowUp,
+  faArrowDown,
   faCircle,
   faArrowUpFromBracket,
   faFolderOpen,

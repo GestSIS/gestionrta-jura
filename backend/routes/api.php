@@ -45,6 +45,7 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
     // Routes nécessitant une organisation (session user OU token avec organisation:{id})
     Route::group(['middleware' => ['require.org']], function () {
         Route::resource('agriculteurs', AgriculteurController::class)->only(['store', 'update', 'destroy']);
+        Route::put('agriculteurs/{agriculteur}/tri', [AgriculteurController::class, 'tri'])->name('agriculteurs.tri');
         Route::resource('demandes', DemandeController::class)->only(['store', 'update', 'destroy']);
         Route::resource('demandes.sapeurs', DemandeSapeurController::class)->only(['index', 'store', 'update', 'destroy']);
     });

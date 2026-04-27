@@ -6,6 +6,7 @@ import useAuth from '../composables/useAuth.js';
 import OrganisationService from '../api/OrganisationService.js';
 import AgriculteurService from '../api/AgriculteurService.js';
 import MoyenContact from '../components/MoyenContact.vue';
+import useNotification from '../composables/useNotification.js';
 
 const { isAdmin, user } = useAuth();
 
@@ -45,6 +46,8 @@ const computedAgriculteurs = computed(() => {
   );
 });
 
+const awn = useNotification();
+
 const computedListes = computed(
   () =>
     new Set([
@@ -64,6 +67,18 @@ const update = (agriculteur) =>
     callback: loadData,
     data: { agriculteur, communes: computedListes.value },
   });
+const reorder = (agriculteur, priorite) => {
+  console.log(agriculteur, priorite);
+  AgriculteurService.reorderAgriculteur({ ...agriculteur, tri: priorite })
+    .then(loadData)
+    .catch((e) => {
+      loadData();
+      awn.warning(
+        e?.message ??
+          "Une erreur est survenue durant le changement de priorité. Veuillez réessayer ou contacter l'administrateur",
+      );
+    });
+};
 const remove = (agriculteur) =>
   confirm(
     'Êtes-vous sûr de vouloir supprimer cet agriculteur ?',
@@ -196,6 +211,23 @@ const fields = [
                   @click="remove(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
+                </button>
+                <button
+                  type="button"
+                  v-if="agriculteurs[0].id !== rowData.id"
+                  :disabled="agriculteurs[0].id === rowData.id"
+                  class="btn btn-sm btn-outline-primary border-0"
+                  @click="reorder(rowData, rowData.tri - 1)"
+                >
+                  <font-awesome-icon :icon="['fas', 'arrow-up']" />
+                </button>
+                <button
+                  v-if="agriculteurs[agriculteurs.length - 1].id !== rowData.id"
+                  type="button"
+                  class="btn btn-sm btn-outline-primary border-0"
+                  @click="reorder(rowData, rowData.tri + 1)"
+                >
+                  <font-awesome-icon :icon="['fas', 'arrow-down']" />
                 </button>
               </template>
             </base-table>
