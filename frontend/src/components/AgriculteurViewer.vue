@@ -51,6 +51,7 @@ const fields = [
       :data="agriculteurs"
       :selectable="false"
       no-data="Aucun agriculteur dans cette liste"
+      :hideDownload="true"
     >
       <template #capacites="{ rowData }">
         <span>
