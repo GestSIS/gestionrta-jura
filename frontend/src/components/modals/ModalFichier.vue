@@ -38,7 +38,7 @@ const save = () =>
       <h5 id="exampleModalLabel" class="modal-title">
         {{ form.id ? 'Remplacer' : 'Ajouter' }} un fichier
       </h5>
-      <button type="button" class="btn-close" @click="close"></button>
+      <button type="button" class="btn-close" aria-label="Fermer" @click="close"></button>
     </div>
     <div class="modal-body">
       <div class="mb-3">

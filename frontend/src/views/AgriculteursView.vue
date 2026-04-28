@@ -47,6 +47,7 @@ const computedAgriculteurs = computed(() => {
 });
 
 const awn = useNotification();
+const { confirm, show } = useModal();
 
 const computedListes = computed(
   () =>
@@ -123,8 +124,6 @@ const modifierListe = (communes, agriculteurs) =>
     },
   });
 
-const { confirm, show } = useModal();
-
 const fields = [
   { title: 'Priorité', key: 'tri' },
   { title: 'Nom', key: 'agriculteur' },
@@ -177,6 +176,7 @@ const fields = [
               <button
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
+                aria-label="Modifier la liste"
                 @click="modifierListe(communes, agriculteurs)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -201,6 +201,7 @@ const fields = [
                 <button
                   type="button"
                   class="btn btn-sm btn-outline-primary border-0"
+                  aria-label="Modifier l'agriculteur"
                   @click="update(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'edit']" />
@@ -208,6 +209,7 @@ const fields = [
                 <button
                   type="button"
                   class="btn btn-sm btn-outline-danger border-0"
+                  aria-label="Supprimer l'agriculteur"
                   @click="remove(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -217,6 +219,7 @@ const fields = [
                   v-if="agriculteurs[0].id !== rowData.id"
                   :disabled="agriculteurs[0].id === rowData.id"
                   class="btn btn-sm btn-outline-primary border-0"
+                  aria-label="Déplacer vers le haut"
                   @click="reorder(rowData, rowData.tri - 1)"
                 >
                   <font-awesome-icon :icon="['fas', 'arrow-up']" />
@@ -225,6 +228,7 @@ const fields = [
                   v-if="agriculteurs[agriculteurs.length - 1].id !== rowData.id"
                   type="button"
                   class="btn btn-sm btn-outline-primary border-0"
+                  aria-label="Déplacer vers le bas"
                   @click="reorder(rowData, rowData.tri + 1)"
                 >
                   <font-awesome-icon :icon="['fas', 'arrow-down']" />

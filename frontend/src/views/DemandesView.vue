@@ -95,7 +95,11 @@ const fields = [
                 v-slot="{ navigate }"
                 :to="{ name: 'demande', params: { id: rowData.id } }"
               >
-                <button class="btn btn-sm btn-outline-primary border-0" @click="navigate">
+                <button
+                  class="btn btn-sm btn-outline-primary border-0"
+                  :aria-label="rowData.statut === 0 ? 'Modifier la demande' : 'Voir la demande'"
+                  @click="navigate"
+                >
                   <font-awesome-icon :icon="['far', rowData.statut === 0 ? 'edit' : 'eye']" />
                 </button>
               </router-link>
@@ -103,6 +107,7 @@ const fields = [
                 v-if="auth.isAdmin.value || rowData.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0"
+                aria-label="Supprimer la demande"
                 @click="remove(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

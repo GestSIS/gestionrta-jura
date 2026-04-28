@@ -17,6 +17,6 @@ export default {
     return request.api().put('/api/v2/agriculteurs/' + agriculteur.id + '/tri', agriculteur);
   },
   deleteAgriculteur(agriculteurId) {
-    return request.api().delete(`api/v2/agriculteurs/${agriculteurId}`);
+    return request.api().delete(`/api/v2/agriculteurs/${agriculteurId}`);
   },
 }

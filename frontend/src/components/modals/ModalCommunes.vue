@@ -24,7 +24,7 @@ const save = async () => {
   <form @submit.prevent="save">
     <div class="modal-header">
       <h5 class="modal-title">{{ form.id ? 'Modifier' : 'Ajouter' }} la liste</h5>
-      <button type="button" class="btn-close" @click="close()"></button>
+      <button type="button" class="btn-close" aria-label="Fermer" @click="close()"></button>
     </div>
     <div class="modal-body">
       <div class="mb-3">

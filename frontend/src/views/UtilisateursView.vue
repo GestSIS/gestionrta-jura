@@ -54,6 +54,7 @@ const fields = [
               <button
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
+                aria-label="Modifier l'utilisateur"
                 @click="update(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -61,6 +62,7 @@ const fields = [
               <button
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0"
+                aria-label="Supprimer l'utilisateur"
                 @click="remove(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

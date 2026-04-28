@@ -109,6 +109,7 @@ const soumettre = () =>
                 v-if="!isAdmin && demande.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
+                aria-label="Modifier le sapeur"
                 @click="editSapeur(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -117,6 +118,7 @@ const soumettre = () =>
                 v-if="!isAdmin && demande.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0"
+                aria-label="Supprimer le sapeur"
                 @click="removeSapeur(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

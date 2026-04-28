@@ -124,6 +124,7 @@ const types = {
                 v-if="node.data.type === 'file'"
                 class="btn btn-sm btn-outline-primary border-0 ms-auto ps-1 pe-1"
                 type="button"
+                aria-label="Télécharger le fichier"
                 @click="downloadFichier(node.data)"
               >
                 <font-awesome-icon :icon="['fas ', 'file-arrow-down']" />
@@ -132,6 +133,7 @@ const types = {
                 v-if="isAdmin && node.data.type === 'file'"
                 type="button"
                 class="btn btn-sm btn-outline-warning border-0 ps-1 pe-1"
+                aria-label="Remplacer le fichier"
                 @click="replaceFichier(node.data)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -140,6 +142,7 @@ const types = {
                 v-if="isAdmin && node.data.type === 'file'"
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0 ps-1 pe-1"
+                aria-label="Supprimer le fichier"
                 @click="removeFichier(node.data.id)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

@@ -14,7 +14,7 @@ import EmptyLayout from './layouts/EmptyLayout.vue'
 // Base components
 import BaseCard from './components/base/BaseCard.vue';
 import BaseCheckbox from './components/base/BaseCheckbox.vue';
-import BaseDropdown from '/src/components/base/BaseDropdown.vue';
+import BaseDropdown from './components/base/BaseDropdown.vue';
 import BaseSelect from './components/base/BaseSelect.vue';
 import BaseTable from './components/base/BaseTable.vue';
 import useAuth from './composables/useAuth';

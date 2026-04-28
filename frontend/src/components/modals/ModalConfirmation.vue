@@ -15,7 +15,7 @@ const { close } = useModal();
   <form @submit.prevent="close(true)">
     <div class="modal-header">
       <h5 class="modal-title">{{ data.title }}</h5>
-      <button type="button" class="btn-close" @click="close()"></button>
+      <button type="button" class="btn-close" aria-label="Fermer" @click="close()"></button>
     </div>
     <div class="modal-body">
       <p>{{ data.question }}</p>

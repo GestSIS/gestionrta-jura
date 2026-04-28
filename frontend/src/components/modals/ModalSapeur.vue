@@ -49,7 +49,7 @@ const types = [
   <form @submit.prevent="save">
     <div class="modal-header">
       <h5 class="modal-title">{{ data.title }}</h5>
-      <button type="button" class="btn-close" @click="close()"></button>
+      <button type="button" class="btn-close" aria-label="Fermer" @click="close()"></button>
     </div>
     <div class="modal-body">
       <div class="row mb-3">

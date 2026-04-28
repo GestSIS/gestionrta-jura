@@ -7,7 +7,7 @@ const { close } = useModal();
   <div>
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title">Chargement en cours ...</h5>
-      <button type="button" class="btn-close" @click="close()"></button>
+      <button type="button" class="btn-close" aria-label="Fermer" @click="close()"></button>
     </div>
     <div class="modal-body">
       <div class="d-flex justify-content-center">

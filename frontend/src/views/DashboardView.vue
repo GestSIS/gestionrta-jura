@@ -204,6 +204,7 @@ const fields = [
                   params: { organisationId: rowData.id },
                 }"
                 class="btn btn-sm btn-outline-primary"
+                aria-label="Voir le détail de l'organisation"
               >
                 <font-awesome-icon :icon="['far', 'eye']" />
               </router-link>
