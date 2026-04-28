@@ -172,7 +172,7 @@ const fields = [
               </span>
             </template>
             <template #agriculteur="{ rowData }">
-              <span class="badge bg-primary" v-if="rowData.agri_date === ''">En attente</span>
+              <span class="badge bg-primary" v-if="rowData.agri_date === ''">Sans liste</span>
               <span
                 v-else
                 class="badge"
