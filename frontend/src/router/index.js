@@ -65,7 +65,6 @@ const router = createRouter({
         {
           path: 'agriculteurs',
           meta: { admin: true },
-          props: true,
           component: () => import('../components/dashboard/TabAgriculteurs.vue'),
           children: [
             {

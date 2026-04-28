@@ -6,6 +6,9 @@ import OrganisationService from '../api/OrganisationService';
 import useModal from '../composables/useModal';
 import DemandeService from '../api/DemandeService';
 import ReferenceAgriculteurService from '../api/ReferenceAgriculteurService';
+import AgriculteurService from '../api/AgriculteurService';
+import { groupedByData } from '../tools';
+import { compare } from '../composables/useAgriculteurComparator';
 
 const file = ref(null);
 const fileAgriculteurs = ref(null);
@@ -14,6 +17,7 @@ const data = ref(null);
 
 const organisations = ref([]);
 const demandes = ref([]);
+const agriculteurs = ref([]);
 const references = ref([]);
 const referencesAgriculteurs = ref([]);
 
@@ -22,6 +26,7 @@ const loading = ref(true);
 Promise.all([
   OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data)),
   DemandeService.getDemandes().then(({ data }) => (demandes.value = data.data)),
+  AgriculteurService.getAgriculteurs().then(({ data }) => (agriculteurs.value = data.data)),
   ReferenceService.getReferences().then(({ data }) => (references.value = data.data)),
   ReferenceAgriculteurService.getReferences().then(
     ({ data }) => (referencesAgriculteurs.value = data.data),
@@ -87,13 +92,30 @@ const computedDemandes = computed(() => {
 });
 
 const computedOrganisations = computed(() => {
+  const groupedAgriculteurs = groupedByData(agriculteurs.value, 'organisation_id');
+  const groupedAgriculteurReference = groupedByData(
+    referencesAgriculteurs.value,
+    'organisation_id',
+  );
   const orgs = organisations.value.map((o) => {
+    const compared = compare(
+      groupedAgriculteurReference[o.id] ?? [],
+      groupedAgriculteurs[o.id] ?? [],
+    );
+
     const latestDemande = computedDemandes.value.find((d) => d.organisation_id === o.id);
     return {
       ...o,
       date: latestDemande ? latestDemande.soumise : null,
       statut: latestDemande ? latestDemande.statut : null,
       statut_desc: latestDemande ? latestDemande.statut_desc : 'En attente',
+      agri_date:
+        (groupedAgriculteurs[o.id] ?? [])
+          .map((a) => new Date(a.updated_at ?? a.created_at))
+          .sort((a, b) => b - a)[0] ?? '',
+      agri_statut: Object.values(compared)
+        .flat()
+        .filter((s) => s.isNew || s.isMoved || s.isRemoved).length,
     };
   });
 
@@ -118,8 +140,8 @@ const rowClass = (rowData) => {
 };
 const fields = [
   { title: 'Organisation', key: 'nom' },
-  { title: 'Dernière demande', key: 'date', type: 'datetime' },
-  { title: 'Statut', key: 'statut_desc' },
+  { title: 'Demande', slot: 'demande' },
+  { title: 'Agriculteur', slot: 'agriculteur' },
   { title: 'Actions', slot: 'actions' },
 ];
 </script>
@@ -132,12 +154,39 @@ const fields = [
           <h2>Tableau de bord</h2>
         </template>
         <template #body-table>
-          <base-table
-            :loading="loading"
-            :fields="fields"
-            :data="computedOrganisations"
-            :rowClass="rowClass"
-          >
+          <base-table :loading="loading" :fields="fields" :data="computedOrganisations">
+            <template #demande="{ rowData }">
+              <span
+                class="badge"
+                :class="{
+                  'bg-info': (rowData.statut ?? 0) === 0,
+                  'bg-danger': rowData.statut === 1,
+                  'bg-warning': rowData.statut === 2,
+                  'bg-primary': rowData.statut === 3,
+                }"
+                >{{ rowData.statut_desc }}</span
+              >
+              <span v-if="rowData.date">
+                <br />
+                {{ new Date(rowData.date).toLocaleString('fr-CH') }}
+              </span>
+            </template>
+            <template #agriculteur="{ rowData }">
+              <span class="badge bg-info" v-if="rowData.agri_date === ''">En attente</span>
+              <span
+                v-else
+                class="badge"
+                :class="{
+                  'bg-warning': rowData.agri_date !== '' && rowData.agri_statut > 0,
+                  'bg-primary': rowData.agri_date !== '' && rowData.agri_statut === 0,
+                }"
+                >{{ rowData.agri_statut > 0 ? 'A traiter' : 'Synchronisé' }}</span
+              >
+              <span v-if="rowData.agri_date">
+                <br />
+                {{ new Date(rowData.agri_date).toLocaleString('fr-CH') }}
+              </span>
+            </template>
             <template #actions="{ rowData }">
               <router-link
                 :to="{

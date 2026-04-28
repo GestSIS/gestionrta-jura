@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue';
-import { compare } from '../composables/useComparator.js';
+import { compare } from '../composables/useDemandeComparator.js';
 import useAuth from '../composables/useAuth.js';
 import { formatPhoneNumber } from '../composables/usePhoneFormatter';
 

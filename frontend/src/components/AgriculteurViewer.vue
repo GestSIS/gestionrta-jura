@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { groupedByData } from '../tools';
 import MoyenContact from './MoyenContact.vue';
+import { flattenAgriculteurs } from '../composables/useAgriculteurComparator.js';
 
 const props = defineProps({
   agriculteurs: {
@@ -13,17 +14,6 @@ const props = defineProps({
     default: () => false,
   },
 });
-
-const flattenAgriculteurs = (agriculteurs) => {
-  return agriculteurs
-    .flatMap((agriculteur) =>
-      agriculteur.moyens_contact.map((moyen) => ({
-        ...agriculteur,
-        moyen_contact: moyen,
-      })),
-    )
-    .map((agriculteur, index) => ({ ...agriculteur, globalTri: index + 1 }));
-};
 
 const computedAgriculteurs = computed(() => {
   const grouped = groupedByData(props.agriculteurs, 'communes');
