@@ -159,10 +159,10 @@ const fields = [
               <span
                 class="badge"
                 :class="{
-                  'bg-info': (rowData.statut ?? 0) === 0,
+                  'bg-primary': (rowData.statut ?? 0) === 0,
                   'bg-danger': rowData.statut === 1,
                   'bg-warning': rowData.statut === 2,
-                  'bg-primary': rowData.statut === 3,
+                  'bg-success': rowData.statut === 3,
                 }"
                 >{{ rowData.statut_desc }}</span
               >
@@ -172,13 +172,13 @@ const fields = [
               </span>
             </template>
             <template #agriculteur="{ rowData }">
-              <span class="badge bg-info" v-if="rowData.agri_date === ''">En attente</span>
+              <span class="badge bg-primary" v-if="rowData.agri_date === ''">En attente</span>
               <span
                 v-else
                 class="badge"
                 :class="{
                   'bg-warning': rowData.agri_date !== '' && rowData.agri_statut > 0,
-                  'bg-primary': rowData.agri_date !== '' && rowData.agri_statut === 0,
+                  'bg-success': rowData.agri_date !== '' && rowData.agri_statut === 0,
                 }"
                 >{{ rowData.agri_statut > 0 ? 'A traiter' : 'Synchronisé' }}</span
               >
