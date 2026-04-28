@@ -14,7 +14,7 @@ const isPasswordIdentical = computed(() => form.password === form.password_confi
 
 const { changePassword } = useAuth();
 const changerMotDePasse = async () => {
-  errors.value.password = newPassword.value.length < 7;
+  errors.value.password = form.password.length < 7;
   if (!isPasswordIdentical.value || errors.value.password) {
     return;
   }

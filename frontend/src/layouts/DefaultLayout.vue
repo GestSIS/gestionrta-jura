@@ -1,8 +1,8 @@
 <script setup>
 import { computed } from 'vue';
 
-import AppNavbar from '/src/components/AppNavbar.vue';
-import AppModal from '/src/components/AppModal.vue';
+import AppNavbar from '../components/AppNavbar.vue';
+import AppModal from '../components/AppModal.vue';
 
 const isMobile = computed(() => {
   const isAndroid = () => navigator.userAgent.match(/Android/i);

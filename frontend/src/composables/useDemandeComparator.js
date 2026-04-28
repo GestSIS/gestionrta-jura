@@ -53,6 +53,7 @@ export const compare = (previous, next) => {
             ),
         ].reduce((str, fn) => fn(str), s?.toLowerCase()?.trim());
 
+    const compareString = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
     const compareLocalite = (s1, s2) => {
         if (
             localiteException.includes(s1?.toLowerCase()?.trim()) ||
@@ -60,7 +61,7 @@ export const compare = (previous, next) => {
         ) {
             return false;
         }
-        return compare(s1, s2);
+        return compareString(s1, s2);
     };
     const compareAdresse = (s1, s2) => {
         if (
@@ -71,9 +72,8 @@ export const compare = (previous, next) => {
         }
         return applyReplacements(s1) !== applyReplacements(s2);
     };
-    const compare = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
     const diffSapeur = (s1, s2) => {
-        const diffBasicFields = fields.map((f) => [f.key, compare(s1[f.key], s2[f.key])]);
+        const diffBasicFields = fields.map((f) => [f.key, compareString(s1[f.key], s2[f.key])]);
         diffBasicFields.push(['localite', compareLocalite(s1.localite, s2.localite)]);
         diffBasicFields.push(['adresse', compareAdresse(s1.adresse, s2.adresse)]);
 

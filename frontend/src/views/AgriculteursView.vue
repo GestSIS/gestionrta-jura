@@ -68,8 +68,7 @@ const update = (agriculteur) =>
     callback: loadData,
     data: { agriculteur, communes: computedListes.value },
   });
-const reorder = (agriculteur, priorite) => {
-  console.log(agriculteur, priorite);
+const reorder = (agriculteur, priorite) =>
   AgriculteurService.reorderAgriculteur({ ...agriculteur, tri: priorite })
     .then(loadData)
     .catch((e) => {
@@ -79,14 +78,13 @@ const reorder = (agriculteur, priorite) => {
           "Une erreur est survenue durant le changement de priorité. Veuillez réessayer ou contacter l'administrateur",
       );
     });
-};
 const remove = (agriculteur) =>
   confirm(
     'Êtes-vous sûr de vouloir supprimer cet agriculteur ?',
     "Attention, la suppression d'un agriculteur est irréversible !",
   ).then(async () => {
     await AgriculteurService.deleteAgriculteur(agriculteur.id);
-    loadData(false);
+    loadData();
   });
 
 const ajoutListe = (organisationId) =>
@@ -217,7 +215,6 @@ const fields = [
                 <button
                   type="button"
                   v-if="agriculteurs[0].id !== rowData.id"
-                  :disabled="agriculteurs[0].id === rowData.id"
                   class="btn btn-sm btn-outline-primary border-0"
                   aria-label="Déplacer vers le haut"
                   @click="reorder(rowData, rowData.tri - 1)"

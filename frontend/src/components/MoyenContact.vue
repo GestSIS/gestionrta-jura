@@ -10,14 +10,11 @@ const props = defineProps({
 </script>
 
 <template>
-  <FontAwesomeIcon :icon="['far', 'house']" v-if="props.moyenContact.type === 'Privé' || false" />
+  <FontAwesomeIcon :icon="['far', 'house']" v-if="props.moyenContact.type === 'Privé'" />
   <FontAwesomeIcon
     :icon="['fas', 'mobile-screen']"
-    v-else-if="props.moyenContact.type === 'Mobile' || false"
+    v-else-if="props.moyenContact.type === 'Mobile'"
   />
-  <FontAwesomeIcon
-    :icon="['fas', 'industry']"
-    v-else-if="props.moyenContact.type === 'Prof' || false"
-  />
+  <FontAwesomeIcon :icon="['fas', 'industry']" v-else-if="props.moyenContact.type === 'Prof'" />
   {{ formatPhoneNumber(props.moyenContact.numero || '') }}
 </template>

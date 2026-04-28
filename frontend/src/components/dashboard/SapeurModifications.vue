@@ -22,7 +22,6 @@ const organisation = ref(null);
 
 const validateSapeur = async (sapeur) => {
   const sap = (await DemandeService.validateSapeur(sapeur.id, true))?.data?.data;
-  // TODO: changer statut de la demande si le statut est à traiter
   latestDemande.value.sapeurs = latestDemande.value.sapeurs.map((s) =>
     s.id === sapeur.id ? sap : s,
   );
