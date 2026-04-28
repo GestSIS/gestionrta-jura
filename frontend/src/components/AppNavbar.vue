@@ -93,7 +93,7 @@ const logout = async () => {
         >
           <template #title>
             <FontAwesomeIcon :icon="['far', 'circle']" />
-            {{ user.name.at(0, '') + user.lastname.at(0, '') }}
+            {{ user?.name?.at(0, '') + user?.lastname?.at(0, '') }}
           </template>
           <template #default>
             <button class="dropdown-item" @click="parametres">Paramètres</button>
@@ -177,7 +177,7 @@ const logout = async () => {
           >
             <template #title>
               <font-awesome-icon :icon="['fas', 'user']" />
-              {{ user.name.at(0, '') + user.lastname.at(0, '') }}
+              {{ user?.name?.at(0, '') + user?.lastname?.at(0, '') }}
             </template>
             <template #default>
               <button class="dropdown-item" @click="parametres">Paramètres</button>
