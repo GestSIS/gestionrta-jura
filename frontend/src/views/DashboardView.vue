@@ -178,7 +178,7 @@ const fields = [
               >
               <span v-if="rowData.date">
                 <br />
-                {{ new Date(rowData.date).toLocaleString('fr-CH') }}
+                {{ new Date(rowData.date).toLocaleString('fr-CH').slice(0, 16) }}
               </span>
             </template>
             <template #agriculteur="{ rowData }">
@@ -194,7 +194,7 @@ const fields = [
               >
               <span v-if="rowData.agri_date">
                 <br />
-                {{ new Date(rowData.agri_date).toLocaleString('fr-CH') }}
+                {{ new Date(rowData.agri_date).toLocaleString('fr-CH').slice(0, 16) }}
               </span>
             </template>
             <template #actions="{ rowData }">
