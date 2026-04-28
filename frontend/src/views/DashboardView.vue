@@ -112,32 +112,42 @@ const computedOrganisations = computed(() => {
       agri_date:
         (groupedAgriculteurs[o.id] ?? [])
           .map((a) => new Date(a.updated_at ?? a.created_at))
-          .sort((a, b) => b - a)[0] ?? '',
+          .sort((a, b) => b - a)[0] ?? null,
       agri_statut: Object.values(compared)
         .flat()
         .filter((s) => s.isNew || s.isMoved || s.isRemoved).length,
     };
   });
 
+  // Fonction helper pour normaliser les dates (sans les secondes)
+  const normalizeDate = (date) => {
+    if (!date) return 0;
+    const d = new Date(date);
+    d.setSeconds(0, 0); // Réinitialise aussi les millisecondes
+    return d.getTime();
+  };
+
   orgs.sort((a, b) => {
-    const dateA = a.date ? new Date(a.date) : new Date(0);
-    const dateB = b.date ? new Date(b.date) : new Date(0);
-    return dateB - dateA;
+    const dateA = normalizeDate(a.date);
+    const dateB = normalizeDate(b.date);
+    const agriDateA = normalizeDate(a.agri_date);
+    const agriDateB = normalizeDate(b.agri_date);
+
+    const latestDateA = Math.max(dateA, agriDateA);
+    const latestDateB = Math.max(dateB, agriDateB);
+
+    // Tri par date la plus récente, puis par date la plus ancienne en cas d'égalité
+    const latestDiff = latestDateB - latestDateA;
+    if (latestDiff !== 0) return latestDiff;
+
+    const earliestDateA = Math.min(dateA, agriDateA);
+    const earliestDateB = Math.min(dateB, agriDateB);
+    return earliestDateB - earliestDateA;
   });
 
   return orgs;
 });
 
-const rowClass = (rowData) => {
-  switch (rowData.statut) {
-    case 1:
-      return 'table-danger';
-    case 2:
-      return 'table-warning';
-    default:
-      return '';
-  }
-};
 const fields = [
   { title: 'Organisation', key: 'nom' },
   { title: 'Demande', slot: 'demande' },
@@ -172,13 +182,13 @@ const fields = [
               </span>
             </template>
             <template #agriculteur="{ rowData }">
-              <span class="badge bg-primary" v-if="rowData.agri_date === ''">Sans liste</span>
+              <span class="badge bg-primary" v-if="rowData.agri_date === null">Sans liste</span>
               <span
                 v-else
                 class="badge"
                 :class="{
-                  'bg-danger': rowData.agri_date !== '' && rowData.agri_statut > 0,
-                  'bg-success': rowData.agri_date !== '' && rowData.agri_statut === 0,
+                  'bg-danger': rowData.agri_date !== null && rowData.agri_statut > 0,
+                  'bg-success': rowData.agri_date !== null && rowData.agri_statut === 0,
                 }"
                 >{{ rowData.agri_statut > 0 ? 'A traiter' : 'Synchronisé' }}</span
               >
