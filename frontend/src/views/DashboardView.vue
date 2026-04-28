@@ -177,7 +177,7 @@ const fields = [
                 v-else
                 class="badge"
                 :class="{
-                  'bg-warning': rowData.agri_date !== '' && rowData.agri_statut > 0,
+                  'bg-danger': rowData.agri_date !== '' && rowData.agri_statut > 0,
                   'bg-success': rowData.agri_date !== '' && rowData.agri_statut === 0,
                 }"
                 >{{ rowData.agri_statut > 0 ? 'A traiter' : 'Synchronisé' }}</span

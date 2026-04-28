@@ -18,7 +18,7 @@
         :to="{ name: 'dashboard-sapeurs-reference' }"
         exact-active-class="active"
         class="nav-link"
-        >Document de commandement - Sapeurs</router-link
+        >Document de commandement</router-link
       >
     </li>
   </ul>

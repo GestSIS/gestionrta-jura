@@ -13,7 +13,7 @@
         :to="{ name: 'dashboard-agriculteurs-reference' }"
         exact-active-class="active"
         class="nav-link"
-        >Document de commandement - Agriculteurs</router-link
+        >Document de commandement</router-link
       >
     </li>
   </ul>

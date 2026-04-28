@@ -66,7 +66,7 @@ const organisation = computed(() => organisations.value.find((o) => o.id === org
     <base-card>
       <template #header>
         <div>
-          <h2>Document de commandement</h2>
+          <h2>Document de commandement - {{ tab }}</h2>
           <h4>{{ organisation?.nom }}</h4>
           <p v-if="tab === 'sapeurs' && reference.created_at">
             Données d'alarmes au
