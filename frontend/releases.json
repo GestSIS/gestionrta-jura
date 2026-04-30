@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "30.04.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Ajout support fichier docx, ods et odt"
+      ]
+    },
+    {
       "date": "28.04.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",
