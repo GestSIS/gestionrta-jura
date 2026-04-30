@@ -48,7 +48,7 @@ const save = () =>
           @change="handleFileChange"
           type="file"
           name="fichier"
-          accept=".pdf, .xlsx"
+          accept=".pdf, .xlsx, docx, ods, odt"
           required
         />
       </div>

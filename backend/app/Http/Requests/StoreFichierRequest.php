@@ -24,7 +24,7 @@ class StoreFichierRequest extends FormRequest
     {
         return [
             'organisation_id' => 'nullable|integer|exists:organisations,id',
-            'fichier' => 'required|file|mimes:pdf,xlsx|max:10240',
+            'fichier' => 'required|file|mimes:pdf,xlsx,docx,odt,ods|max:10240',
         ];
     }
 }

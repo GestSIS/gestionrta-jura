@@ -33,7 +33,7 @@ const isValidFileType = (file) => {
     'application/pdf',
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   ];
-  const validExtensions = ['.pdf', '.xlsx'];
+  const validExtensions = ['.pdf', '.xlsx', '.docx', '.ods', '.odt'];
   return (
     validTypes.includes(file.type) ||
     validExtensions.some((ext) => file.name.toLowerCase().endsWith(ext))

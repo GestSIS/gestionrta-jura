@@ -23,7 +23,7 @@ class BulkUploadFichierRequest extends FormRequest
     {
         return [
             'id.*' => 'nullable|integer|exists:fichiers,id',
-            'file.*' => 'required|file|mimes:pdf,xlsx|max:10240',
+            'file.*' => 'required|file|mimes:pdf,xlsx,docx,ods,odt|max:10240',
             'organisation_id.*' => 'nullable|integer|exists:organisations,id',
         ];
     }
@@ -38,7 +38,7 @@ class BulkUploadFichierRequest extends FormRequest
             'id.*.exists' => 'Le fichier avec cet ID n\'existe pas.',
             'file.*.required' => 'Chaque fichier est requis.',
             'file.*.file' => 'Le fichier doit être un fichier valide.',
-            'file.*.mimes' => 'Le fichier doit être de type: pdf, xlsx.',
+            'file.*.mimes' => 'Le fichier doit être de type: pdf, xlsx, docs, odt, ods.',
             'file.*.max' => 'Le fichier ne doit pas dépasser 10 Mo.',
             'organisation_id.*.integer' => 'L\'ID de l\'organisation doit être un entier.',
             'organisation_id.*.exists' => 'L\'organisation avec cet ID n\'existe pas.',
