@@ -50,7 +50,7 @@ const addFiles = (files) => {
 
   if (invalidFiles.length > 0) {
     awn.warning(
-      `${invalidFiles.length} fichier(s) ignoré(s). Seuls les fichiers PDF et XLSX sont acceptés.`,
+      `${invalidFiles.length} fichier(s) ignoré(s). Seuls les fichiers PDF, XLSX, DOCX, ODS et ODT sont acceptés.`,
     );
   }
 
