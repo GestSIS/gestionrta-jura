@@ -163,7 +163,7 @@ const fields = [
             id="my-file-input"
             type="file"
             multiple
-            accept=".pdf,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            accept=".pdf,.docx,.xlsx,.odt,.ods"
             class="d-none"
             @change="changeFiles"
           />
@@ -177,7 +177,7 @@ const fields = [
             <p>
               <font-awesome-icon :icon="['fas', 'arrow-up-from-bracket']" size="2x" />
             </p>
-            <p>Glissez et déposez vos fichiers ici (PDF, XLSX)</p>
+            <p>Glissez et déposez vos fichiers ici (PDF, XLSX, DOCX, ODT, ODS)</p>
             <p>Ou cliquez ici pour ajouter des fichiers</p>
           </div>
         </div>
