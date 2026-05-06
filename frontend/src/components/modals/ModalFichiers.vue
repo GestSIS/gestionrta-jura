@@ -28,12 +28,13 @@ const openSelector = () => {
   inputFiles.value.click();
 };
 
+const validExtensions = ['.pdf', '.xlsx', '.docx', '.ods', '.odt'];
+
 const isValidFileType = (file) => {
   const validTypes = [
     'application/pdf',
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   ];
-  const validExtensions = ['.pdf', '.xlsx', '.docx', '.ods', '.odt'];
   return (
     validTypes.includes(file.type) ||
     validExtensions.some((ext) => file.name.toLowerCase().endsWith(ext))
@@ -163,7 +164,7 @@ const fields = [
             id="my-file-input"
             type="file"
             multiple
-            accept=".pdf,.docx,.xlsx,.odt,.ods"
+            :accept="validExtensions.join(',')"
             class="d-none"
             @change="changeFiles"
           />
