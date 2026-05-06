@@ -38,6 +38,31 @@ return [
     // @see: https://docs.sentry.io/platforms/php/guides/laravel/configuration/options/#send-default-pii
     'send_default_pii' => env('SENTRY_SEND_DEFAULT_PII', false),
 
+    // Filter sensitive data before sending to Sentry
+    'before_send' => function (\Sentry\Event $event): ?\Sentry\Event {
+        // Get the request context
+        $request = $event->getRequest();
+        
+        if ($request !== null) {
+            $data = $request['data'] ?? [];
+            
+            // List of sensitive fields to redact
+            $sensitiveFields = ['password', 'password_confirmation', 'current_password', 'new_password', 'token', 'secret', 'api_key', 'api_token'];
+            
+            // Redact sensitive fields from request data
+            foreach ($sensitiveFields as $field) {
+                if (isset($data[$field])) {
+                    $data[$field] = '[Filtered]';
+                }
+            }
+            
+            $request['data'] = $data;
+            $event->setRequest($request);
+        }
+        
+        return $event;
+    },
+
     // @see: https://docs.sentry.io/platforms/php/guides/laravel/configuration/options/#ignore-exceptions
     // 'ignore_exceptions' => [],
 
