@@ -5,11 +5,11 @@ import useModal from '../composables/useModal.js';
 import DemandeService from '../api/DemandeService.js';
 import useAuth from '../composables/useAuth.js';
 import OrganisationService from '../api/OrganisationService.js';
-import useNotification from '../composables/useNotification.js';
 import EditableTree from '../components/tree/EditableTree.vue';
 import FichierService from '../api/FichierService.js';
-import PdfViewer from '../components/pdf/PdfViewer.vue';
-import ExcelViewer from '../components/excel/ExcelViewer.vue';
+import PdfViewer from '../components/file/PdfViewer.vue';
+import ExcelViewer from '../components/file/ExcelViewer.vue';
+import DocViewer from '../components/file/DocViewer.vue';
 
 const { isAdmin, user } = useAuth();
 
@@ -183,6 +183,10 @@ const types = {
             v-else-if="selectedFichier.metadata?.nom?.endsWith('.xlsx')"
             :excelData="selectedFichier.content"
           />
+          <!-- <doc-viewer
+            v-else-if="selectedFichier.metadata?.nom?.endsWith('.docx')"
+            :excelData="selectedFichier.content"
+          /> -->
           <div v-else>Rendu non disponible pour ce type de fichier</div>
         </template>
       </base-card>
