@@ -10,10 +10,8 @@ use App\Models\Organisation;
 use Illuminate\Http\Request;
 use Illuminate\Validation\UnauthorizedException;
 
-
 class AgriculteurController extends Controller
 {
-
     /**
      * Display a listing of the resource.
      */
@@ -23,13 +21,13 @@ class AgriculteurController extends Controller
         // FIXME: optionnal organisationId
         $organisationId = $request->input('_resolved_organisation_id');
 
-        $agriculteursRequest = Agriculteur::with(['moyensContact', 'capacites'])->where('reference', '=', False);
+        $agriculteursRequest = Agriculteur::with(['moyensContact', 'capacites'])->where('reference', '=', false);
         if ($organisationId !== null) {
             $agriculteursRequest = $agriculteursRequest->where('organisation_id', '=', $organisationId);
         }
 
         return [
-            "data" => $agriculteursRequest->orderBy('communes')->orderBy('tri')->get()
+            'data' => $agriculteursRequest->orderBy('communes')->orderBy('tri')->get(),
         ];
     }
 
@@ -50,7 +48,7 @@ class AgriculteurController extends Controller
             ->orderBy('tri', 'desc')
             ->first();
 
-        $agriculteur = new Agriculteur();
+        $agriculteur = new Agriculteur;
         $agriculteur->fill($request->validated());
         $agriculteur->tri = $latestAgriculteur ? $latestAgriculteur->tri + 1 : 1;
         $agriculteur->traite = false;
@@ -62,6 +60,7 @@ class AgriculteurController extends Controller
         $agriculteur->moyensContact()->createMany($request->validated()['moyens_contact']);
 
         $agriculteur->load(['moyensContact', 'capacites'])->refresh();
+
         return response()->json($agriculteur, 201);
     }
 
@@ -72,7 +71,7 @@ class AgriculteurController extends Controller
     {
         $organisationId = $request->input('_resolved_organisation_id');
         if ($organisationId !== $agriculteur->organisation_id) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException;
         }
 
         $previousCommunes = $agriculteur->communes;
@@ -95,12 +94,15 @@ class AgriculteurController extends Controller
         $agriculteur->moyensContact()->delete();
         $agriculteur->moyensContact()->createMany($request->validated()['moyens_contact'] ?? []);
 
+        $agriculteur->touch();
+
         if ($reorder) {
             $this->reorderAgriculteurs($agriculteur->organisation_id, $previousCommunes);
             $this->reorderAgriculteurs($agriculteur->organisation_id, $request->validated()['communes']);
         }
 
         $agriculteur->load(['moyensContact', 'capacites'])->refresh();
+
         return response()->json($agriculteur);
     }
 
@@ -108,7 +110,7 @@ class AgriculteurController extends Controller
     {
         $organisationId = $request->input('_resolved_organisation_id');
         if ($organisationId !== $agriculteur->organisation_id) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException;
         }
 
         $newTri = $request->validated()['tri'];
@@ -160,14 +162,15 @@ class AgriculteurController extends Controller
         // Vérifier que l'agriculteur appartient à l'organisation
         $organisationId = $request->input('_resolved_organisation_id');
         if ($organisationId !== $agriculteur->organisation_id) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException;
         }
 
         // Seules les demandes en édition peuvent être modifiées
         if ($agriculteur->reference) {
-            throw new UnauthorizedException("Agriculteur de référence, vous ne pouvez pas le supprimer");
+            throw new UnauthorizedException('Agriculteur de référence, vous ne pouvez pas le supprimer');
         }
         $agriculteur->delete();
+
         return response()->json(null, 204);
     }
 }
