@@ -29,3 +29,12 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# Ajouter:
+.env
+.env.local
+.env.*.local
+
+# Garder les exemples:
+!.env.example
+!.env.docker

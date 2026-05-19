@@ -17,7 +17,7 @@ class DemandeSapeurController extends Controller
      */
     public function index(Demande $demande)
     {
-        return ["data" => $demande->sapeurs()];
+        return ['data' => $demande->sapeurs()];
     }
 
     /**
@@ -28,12 +28,12 @@ class DemandeSapeurController extends Controller
         // Vérifier que la demande appartient à l'organisation
         $organisationId = $request->input('_resolved_organisation_id');
         if ($organisationId !== $demande->organisation_id) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException;
         }
 
         // Seules les demandes en édition peuvent être modifiées
         if ($demande->statut !== DemandeStatut::Edition->value) {
-            throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
+            throw new UnauthorizedException('Demande déjà soumise, vous ne pouvez plus la modifier');
         }
         $sapeur = $demande->sapeurs()->create($request->validated());
 
@@ -41,7 +41,8 @@ class DemandeSapeurController extends Controller
         $sapeur->moyensContact()->createMany($request->validated()['moyens_contact']);
 
         $sapeur = Sapeur::with(['groupes', 'moyensContact'])->find($sapeur->id);
-        return ["data" => $sapeur];
+
+        return ['data' => $sapeur];
     }
 
     /**
@@ -52,12 +53,16 @@ class DemandeSapeurController extends Controller
         // Vérifier que la demande appartient à l'organisation
         $organisationId = $request->input('_resolved_organisation_id');
         if ($organisationId !== $demande->organisation_id) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException;
+        }
+
+        if ($sapeur->demande_id !== $demande->id) {
+            throw new UnauthorizedException;
         }
 
         // Seules les demandes en édition peuvent être modifiées
         if ($demande->statut !== DemandeStatut::Edition->value) {
-            throw new UnauthorizedException("Demande déjà soumise, vous ne pouvez plus la modifier");
+            throw new UnauthorizedException('Demande déjà soumise, vous ne pouvez plus la modifier');
         }
         $sapeur->update($request->validated());
 
@@ -67,7 +72,8 @@ class DemandeSapeurController extends Controller
         $sapeur->moyensContact()->createMany($request->validated()['moyens_contact']);
 
         $sapeur = Sapeur::with(['groupes', 'moyensContact'])->find($sapeur->id);
-        return ["data" => $sapeur];
+
+        return ['data' => $sapeur];
     }
 
     /**
@@ -78,9 +84,15 @@ class DemandeSapeurController extends Controller
         // Vérifier que la demande appartient à l'organisation
         $organisationId = $request->input('_resolved_organisation_id');
         if ($organisationId !== $demande->organisation_id) {
-            throw new UnauthorizedException();
+            throw new UnauthorizedException;
         }
+
+        if ($sapeur->demande_id !== $demande->id) {
+            throw new UnauthorizedException;
+        }
+
         $sapeur->delete();
-        return ["data" => "ok"];
+
+        return ['data' => 'ok'];
     }
 }
