@@ -3,8 +3,8 @@ import subprocess
 
 # SIS Liste
 sis_mapping = {
-    # "Test SIS": "test",
-    # "SIS Haute-Sorne": "hs",
+    "Test SIS": "test",
+    "SIS Haute-Sorne": "hs",
     # "SIS 6/12": "612",
     # "SIS Baroche": "lb",
     # "SIS Basse-Allaine": "ba",
@@ -25,6 +25,7 @@ rta_api_url = "https://gestionrta-jura.ch/api/v2/"
 gestsis_api_url = "https://apis.gestsis.ch/api/v2/"
 rta_api_url = "http://localhost:9091/api/v2/"
 gestsis_api_url = "http://api:8000/api/v2/"
+gestsis_token = "TODO:"
 
 for sis_name, sis_key in sis_mapping.items():
     print(f"Generating token for {sis_name} ({sis_key})")
@@ -48,9 +49,9 @@ for sis_name, sis_key in sis_mapping.items():
 
     print("Setting RTA token in GestSIS")
     res = requests.post(
-        gestsis_api_url + "rta-param",
+        gestsis_api_url + "rta/param",
         headers={
-            "Authorization": "Bearer TODO",
+            "Authorization": f"Bearer {gestsis_token}",
             "Sis-Key": sis_key,
         },
         data={"token": token},
