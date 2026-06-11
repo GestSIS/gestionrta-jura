@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-
 enum DemandeStatut: int
 {
     case Reference = -1;
@@ -28,6 +27,15 @@ class Demande extends Model
         'en_traitement',
         'traitee',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'soumise' => 'datetime',
+            'en_traitement' => 'datetime',
+            'traitee' => 'datetime',
+        ];
+    }
 
     public function organisation()
     {
