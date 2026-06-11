@@ -34,9 +34,8 @@ export const compare = (previous, next) => {
         '-': '',
         ' ': '',
     };
-    const localiteException = ['france'];
+    const localiteException = ['france', 'roches be', 'malleray'];
     const adresseExceptions = ['berne', 'france'];
-    // TODO: Compare localite with exceptions
 
     const applyReplacements = (s) =>
         [
