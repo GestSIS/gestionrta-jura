@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,6 +21,13 @@ class Agriculteur extends Model
         'traite',
         'tri'
     ];
+
+    protected function lieudit(): Attribute
+    {
+        return Attribute::make(
+            set: fn (?string $value) => $value ?? '',
+        );
+    }
 
     public function organisation()
     {
