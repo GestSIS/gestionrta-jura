@@ -1,3 +1,4 @@
+import sys
 import requests
 import subprocess
 
@@ -25,7 +26,10 @@ rta_api_url = "https://gestionrta-jura.ch/api/v2/"
 gestsis_api_url = "https://apis.gestsis.ch/api/v2/"
 rta_api_url = "http://localhost:9091/api/v2/"
 gestsis_api_url = "http://api:8000/api/v2/"
-gestsis_token = "TODO:"
+if len(sys.argv) < 2:
+    print("Usage: python gestsis_token_config.py <gestsis_token>")
+    sys.exit(1)
+gestsis_token = sys.argv[1]
 
 for sis_name, sis_key in sis_mapping.items():
     print(f"Generating token for {sis_name} ({sis_key})")
