@@ -29,7 +29,6 @@ export const compare = (previous, next) => {
         "l'": '',
     };
     const stringReplacement = {
-        '’': "'",
         'st-': 'saint-',
         '-': '',
         ' ': '',
@@ -42,7 +41,8 @@ export const compare = (previous, next) => {
             ?.toLowerCase()
             ?.trim()
             ?.normalize('NFD')
-            ?.replace(/\p{Diacritic}/gu, '');
+            ?.replace(/\p{Diacritic}/gu, '')
+            ?.replaceAll('’', "'");
 
     const applyReplacements = (s) =>
         [

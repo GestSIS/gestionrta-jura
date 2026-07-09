@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "09.07.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Amélioration de la comparaison de texte avec des accents"
+      ]
+    },
+    {
       "date": "30.04.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",
