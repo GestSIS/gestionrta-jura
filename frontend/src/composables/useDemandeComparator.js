@@ -37,6 +37,13 @@ export const compare = (previous, next) => {
     const localiteException = ['france', 'roches be', 'malleray'];
     const adresseExceptions = ['berne', 'france'];
 
+    const normalize = (s) =>
+        s
+            ?.toLowerCase()
+            ?.trim()
+            ?.normalize('NFD')
+            ?.replace(/\p{Diacritic}/gu, '');
+
     const applyReplacements = (s) =>
         [
             ...Object.entries(startStringReplacements).map(([key, replacement]) => (string) => {
@@ -50,23 +57,17 @@ export const compare = (previous, next) => {
                     (string) =>
                         string.replaceAll(key, replacement),
             ),
-        ].reduce((str, fn) => fn(str), s?.toLowerCase()?.trim());
+        ].reduce((str, fn) => fn(str), normalize(s));
 
-    const compareString = (s1, s2) => s1?.toLowerCase()?.trim() !== s2?.toLowerCase()?.trim();
+    const compareString = (s1, s2) => normalize(s1) !== normalize(s2);
     const compareLocalite = (s1, s2) => {
-        if (
-            localiteException.includes(s1?.toLowerCase()?.trim()) ||
-            localiteException.includes(s2?.toLowerCase()?.trim())
-        ) {
+        if (localiteException.includes(normalize(s1)) || localiteException.includes(normalize(s2))) {
             return false;
         }
         return compareString(s1, s2);
     };
     const compareAdresse = (s1, s2) => {
-        if (
-            adresseExceptions.includes(s1?.toLowerCase()?.trim()) ||
-            adresseExceptions.includes(s2?.toLowerCase()?.trim())
-        ) {
+        if (adresseExceptions.includes(normalize(s1)) || adresseExceptions.includes(normalize(s2))) {
             return false;
         }
         return applyReplacements(s1) !== applyReplacements(s2);
