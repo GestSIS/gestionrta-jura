@@ -3,16 +3,14 @@
         "claude_code",
         "copilot"
     ],
+    "cloud": false,
     "guidelines": true,
-    "herd_mcp": false,
     "mcp": true,
-    "nightwatch_mcp": false,
-    "packages": [
-        "laravel/fortify"
-    ],
+    "nightwatch": false,
     "sail": false,
     "skills": [
-        "pest-testing",
-        "fortify-development"
+        "fortify-development",
+        "laravel-best-practices",
+        "pest-testing"
     ]
 }

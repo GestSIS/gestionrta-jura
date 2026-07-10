@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class ValidateTokenCreation
 {
@@ -17,13 +18,13 @@ class ValidateTokenCreation
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             abort(401, 'Authentification requise.');
         }
 
         // Les tokens API ne peuvent PAS créer d'autres tokens
         $token = $user->currentAccessToken();
-        if ($token && property_exists($token, 'abilities')) {
+        if ($token instanceof PersonalAccessToken) {
             abort(403, 'Vous ne pouvez pas créer de tokens via un token API. Utilisez une session.');
         }
 

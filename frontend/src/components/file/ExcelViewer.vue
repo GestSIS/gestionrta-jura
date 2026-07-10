@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watchEffect } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import * as XLSX from 'xlsx';
 
 const props = defineProps({
@@ -45,7 +45,7 @@ function processWorkbook(workbook) {
     .filter((r) => Object.values(r).some((v) => v !== undefined && v !== null && v !== ''));
 }
 
-watchEffect(
+watch(
   () => props.excelData,
   () => parseExcel(props.excelData),
 );

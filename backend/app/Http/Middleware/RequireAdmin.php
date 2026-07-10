@@ -4,16 +4,17 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class RequireAdmin
 {
     /**
      * L'utilisateur doit être admin.
-     * 
+     *
      * Accepte :
      * - Session admin (pas de token) = vrai admin
      * - Token admin (sans organisation_id)
-     * 
+     *
      * Refuse :
      * - Token avec organisation_id (même si user est admin)
      * - User non-admin
@@ -29,7 +30,7 @@ class RequireAdmin
         $token = $user->currentAccessToken();
 
         // Si pas de token OU TransientToken (session) : OK (vrai admin)
-        if (!$token || !property_exists($token, 'abilities')) {
+        if (! $token || ! $token instanceof PersonalAccessToken) {
             return $next($request);
         }
 

@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue';
 import useModal from '../../composables/useModal.js';
+import useNotification from '../../composables/useNotification.js';
 import DemandeService from '../../api/DemandeService.js';
 
 const { data } = defineProps({
@@ -29,13 +30,21 @@ const supprimerGroupe = (groupe) => {
 };
 
 const { close } = useModal();
+const awn = useNotification();
 const save = async () => {
   form.moyens_contact = form.moyens_contact.map((g, i) => ({ ...g, tri: i + 1 }));
-  const { data } = await (form.id ? DemandeService.updateSapeur : DemandeService.addSapeur)(
-    form.demande_id,
-    form,
-  );
-  close(data.data);
+  try {
+    const { data } = await (form.id ? DemandeService.updateSapeur : DemandeService.addSapeur)(
+      form.demande_id,
+      form,
+    );
+    close(data.data);
+  } catch (err) {
+    errors.value = err.response?.data?.errors ?? {};
+    if (!Object.keys(errors.value).length) {
+      awn.alert('La sauvegarde a échoué, veuillez réessayer.');
+    }
+  }
 };
 
 const types = [

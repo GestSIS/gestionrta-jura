@@ -1,6 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue';
 import useModal from '../../composables/useModal.js';
+import useNotification from '../../composables/useNotification.js';
 import OrganisationService from '../../api/OrganisationService.js';
 import FichierService from '../../api/FichierService.js';
 
@@ -25,11 +26,17 @@ const handleFileChange = (event) => {
 };
 
 const { close } = useModal();
+const awn = useNotification();
 
 const save = () =>
   ((form.id || 0) === 0 ? FichierService.createFichier : FichierService.updateFichier)(form)
     .then(close)
-    .catch((err) => (errors.value = err));
+    .catch((err) => {
+      errors.value = err.response?.data?.errors ?? {};
+      if (!Object.keys(errors.value).length) {
+        awn.alert('La sauvegarde a échoué, veuillez réessayer.');
+      }
+    });
 </script>
 
 <template>

@@ -100,7 +100,10 @@ const save = () => {
       close();
       callback();
     })
-    .catch((err) => (errors.value = err));
+    .catch((err) => {
+      errors.value = err.response?.data?.errors ?? {};
+      awn.alert('Le chargement des fichiers a échoué, veuillez réessayer.');
+    });
 };
 
 const fields = [

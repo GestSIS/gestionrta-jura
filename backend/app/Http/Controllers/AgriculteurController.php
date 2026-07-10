@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateAgriculteurRequest;
 use App\Models\Agriculteur;
 use App\Models\Organisation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\UnauthorizedException;
 
 class AgriculteurController extends Controller
@@ -113,29 +114,26 @@ class AgriculteurController extends Controller
             throw new UnauthorizedException;
         }
 
-        $newTri = $request->validated()['tri'];
-
         $sameCommunesAgriculteurs = Agriculteur::where('organisation_id', '=', $organisationId)
             ->where('communes', '=', $agriculteur->communes)
             ->where('reference', '=', false)
             ->orderBy('tri')
             ->get();
 
-        if ($newTri < 1 || $newTri > $sameCommunesAgriculteurs->count()) {
-            throw new \InvalidArgumentException("Le tri doit être inférieur ou égal au nombre d'agriculteurs dans la même commune");
-        }
+        // Les tri stockés peuvent avoir des trous (suppressions passées) : un tri
+        // au-delà de la fin signifie « placer en dernier », et la renumérotation
+        // par index remet la commune en séquence 1..N.
+        $newTri = min($request->validated()['tri'], $sameCommunesAgriculteurs->count());
 
-        // Réordonner les agriculteurs
-        foreach ($sameCommunesAgriculteurs as $otherAgriculteur) {
-            if ($otherAgriculteur->id === $agriculteur->id) {
-                $otherAgriculteur->tri = $newTri;
-            } elseif ($otherAgriculteur->tri >= $newTri && $otherAgriculteur->tri < $agriculteur->tri) {
-                $otherAgriculteur->tri += 1;
-            } elseif ($otherAgriculteur->tri <= $newTri && $otherAgriculteur->tri > $agriculteur->tri) {
-                $otherAgriculteur->tri -= 1;
+        $ordered = $sameCommunesAgriculteurs->reject(fn ($other) => $other->id === $agriculteur->id)->values();
+        $ordered->splice($newTri - 1, 0, [$agriculteur]);
+
+        DB::transaction(function () use ($ordered) {
+            foreach ($ordered as $index => $otherAgriculteur) {
+                $otherAgriculteur->tri = $index + 1;
+                $otherAgriculteur->save();
             }
-            $otherAgriculteur->save();
-        }
+        });
 
         return response()->json($agriculteur);
     }
@@ -170,6 +168,7 @@ class AgriculteurController extends Controller
             throw new UnauthorizedException('Agriculteur de référence, vous ne pouvez pas le supprimer');
         }
         $agriculteur->delete();
+        $this->reorderAgriculteurs($agriculteur->organisation_id, $agriculteur->communes);
 
         return response()->json(null, 204);
     }

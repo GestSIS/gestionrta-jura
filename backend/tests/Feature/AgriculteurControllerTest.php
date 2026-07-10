@@ -40,6 +40,49 @@ it('reorders agriculteur with valid tri', function () {
     expect($agriculteur1->fresh()->tri)->toBe(2);
 });
 
+it('reorders agriculteur even when tri values have gaps', function () {
+    $agriculteurs = collect([1, 2, 3, 5, 6])->map(
+        (fn ($tri) => Agriculteur::create([
+            'organisation_id' => $this->organisation->id,
+            'communes' => 'TestCommune',
+            'agriculteur' => "Agriculteur {$tri}",
+            'reference' => false,
+            'traite' => false,
+            'tri' => $tri,
+        ])),
+    );
+
+    // Scénario production : la ligne tri=5 n'est pas la dernière affichée,
+    // le frontend envoie tri+1=6 alors que la commune ne compte que 5 lignes
+    $deplace = $agriculteurs->firstWhere('tri', 5);
+    $response = $this->putJson(route('agriculteurs.tri', $deplace), ['tri' => 6]);
+
+    $response->assertSuccessful();
+    expect($deplace->fresh()->tri)->toBe(5);
+
+    $tris = Agriculteur::where('communes', 'TestCommune')->orderBy('tri')->pluck('tri');
+    expect($tris->all())->toBe([1, 2, 3, 4, 5]);
+});
+
+it('renumbers the commune after deleting an agriculteur', function () {
+    $agriculteurs = collect([1, 2, 3])->map(
+        (fn ($tri) => Agriculteur::create([
+            'organisation_id' => $this->organisation->id,
+            'communes' => 'TestCommune',
+            'agriculteur' => "Agriculteur {$tri}",
+            'reference' => false,
+            'traite' => false,
+            'tri' => $tri,
+        ])),
+    );
+
+    $response = $this->deleteJson(route('agriculteurs.destroy', $agriculteurs[1]));
+
+    $response->assertNoContent();
+    $tris = Agriculteur::where('communes', 'TestCommune')->orderBy('tri')->pluck('tri');
+    expect($tris->all())->toBe([1, 2]);
+});
+
 it('rejects tri less than 1 with validation error', function () {
     $agriculteur = Agriculteur::create([
         'organisation_id' => $this->organisation->id,

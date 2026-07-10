@@ -19,7 +19,7 @@ const time = ref(10);
 const timeInterval = ref(null);
 
 if (!credentials.token) {
-  router.push({ name: 'public' });
+  router.push({ name: 'login' });
 }
 
 onUnmounted(() => {
@@ -43,7 +43,7 @@ const reset = async () => {
         timeInterval.value = setInterval(() => {
           if (time.value <= 0) {
             clearInterval(timeInterval.value);
-            router.push(route.query.redirect ? route.query.redirect : 'accueil');
+            router.push(route.query.redirect ? route.query.redirect : { name: 'login' });
           } else {
             time.value--;
           }
