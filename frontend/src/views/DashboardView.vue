@@ -115,7 +115,7 @@ const computedOrganisations = computed(() => {
           .sort((a, b) => b - a)[0] ?? null,
       agri_statut: Object.values(compared)
         .flat()
-        .filter((s) => s.isNew || s.isMoved || s.isRemoved).length,
+        .filter((s) => s.isNew || s.isMoved || s.isModified || s.isRemoved).length,
     };
   });
 
