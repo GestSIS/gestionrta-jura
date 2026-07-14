@@ -33,7 +33,10 @@ const computedAgriculteurs = computed(() => {
     Object.entries(compare(referenceAgriculteurs.value, agriculteurs.value)).map(([key, value]) => {
       return [
         key,
-        value.filter((a) => !afficherModifsUniquement.value || a.isNew || a.isMoved || a.isRemoved),
+        value.filter(
+          (a) =>
+            !afficherModifsUniquement.value || a.isNew || a.isMoved || a.isModified || a.isRemoved,
+        ),
       ];
     }),
   );

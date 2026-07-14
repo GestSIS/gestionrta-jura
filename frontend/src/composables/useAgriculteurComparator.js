@@ -12,6 +12,16 @@ export const flattenAgriculteurs = (agriculteurs) => {
         .map((agriculteur, index) => ({ ...agriculteur, globalTri: index + 1 }));
 };
 
+const capacitesKey = (agriculteur) =>
+    (agriculteur.capacites ?? [])
+        .map((c) => c.capacite)
+        .join(',');
+
+const hasFieldChanges = (current, previous) =>
+    current.agriculteur !== previous.agriculteur ||
+    current.lieudit !== previous.lieudit ||
+    capacitesKey(current) !== capacitesKey(previous);
+
 export const compare = (previous, next) => {
     const groupedNext = groupedByData(next, 'communes');
     const groupedPrevious = groupedByData(previous, 'communes');
@@ -46,17 +56,28 @@ export const compare = (previous, next) => {
                     agriculteur !== null && previousNum !== null && previousNum !== agriculteur.globalTri;
                 const isNew = agriculteur !== null && previousNum === null;
 
+                const previousMatch =
+                    agriculteur !== null
+                        ? (previousNums[formatPhoneNumber(agriculteur.moyen_contact.numero)] ?? null)
+                        : null;
+                const isModified =
+                    agriculteur !== null &&
+                    !isNew &&
+                    previousMatch !== null &&
+                    hasFieldChanges(agriculteur, previousMatch);
+
                 return [
                     agriculteur !== null
                         ? {
                             ...agriculteur,
                             isNew,
                             isMoved,
-                            previous: previousNums[formatPhoneNumber(agriculteur.moyen_contact.numero)] ?? null,
+                            isModified,
+                            previous: previousMatch,
                         }
                         : null,
                     previous !== null && newNum === null
-                        ? { ...previous, isNew: false, isMoved: false, isRemoved: true }
+                        ? { ...previous, isNew: false, isMoved: false, isModified: false, isRemoved: true }
                         : null,
                 ]
                     .filter((a) => a !== null);
