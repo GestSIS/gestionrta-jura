@@ -16,7 +16,12 @@ const ajoutCommune = () => form.value.push('');
 const supprimerCommune = (commune) => (form.value = form.value.filter((c) => c !== commune));
 
 const save = async () => {
-  close(form.value.join(', '));
+  close(
+    form.value
+      .map((commune) => commune.trim().toUpperCase())
+      .filter((commune) => commune !== '')
+      .join(', '),
+  );
 };
 </script>
 
@@ -37,7 +42,7 @@ const save = async () => {
                   required
                   v-model="form[index]"
                   type="adresse"
-                  class="form-control form-control-sm"
+                  class="form-control form-control-sm text-uppercase"
                 />
               </td>
               <td v-if="form.length > 1">

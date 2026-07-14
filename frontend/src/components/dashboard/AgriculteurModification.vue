@@ -84,7 +84,7 @@ const fields = [
     </template>
     <template #body-table v-else>
       <div v-for="(agriculteurs, communes) in computedAgriculteurs" :key="communes">
-        <h5 class="ms-3 mt-2">{{ communes }}</h5>
+        <h5 class="ms-3 mt-2">{{ communes.toUpperCase() }}</h5>
         <base-table
           :fields="fields"
           :data="agriculteurs"

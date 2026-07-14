@@ -170,7 +170,7 @@ const fields = [
         <template #body-table>
           <div v-for="(agriculteurs, communes) in liste" :key="communes">
             <h5 class="ms-3 mt-2">
-              {{ communes }}
+              {{ communes.toUpperCase() }}
               <button
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"

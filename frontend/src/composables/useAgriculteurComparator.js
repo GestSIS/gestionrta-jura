@@ -22,9 +22,15 @@ const hasFieldChanges = (current, previous) =>
     current.lieudit !== previous.lieudit ||
     capacitesKey(current) !== capacitesKey(previous);
 
+const upperCommunes = (agriculteurs) =>
+    agriculteurs.map((agriculteur) => ({
+        ...agriculteur,
+        communes: (agriculteur.communes ?? '').toUpperCase(),
+    }));
+
 export const compare = (previous, next) => {
-    const groupedNext = groupedByData(next, 'communes');
-    const groupedPrevious = groupedByData(previous, 'communes');
+    const groupedNext = groupedByData(upperCommunes(next), 'communes');
+    const groupedPrevious = groupedByData(upperCommunes(previous), 'communes');
 
     const flattened = Object.fromEntries(
         Object.entries(groupedNext).map(([key, value]) => {
