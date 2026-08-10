@@ -20,7 +20,7 @@ const types = [
 const errors = ref({});
 const form = reactive({
   nom: '',
-  type: types[0],
+  type: types[0].id,
   ...data,
 });
 

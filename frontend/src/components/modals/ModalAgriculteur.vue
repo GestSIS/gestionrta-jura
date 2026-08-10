@@ -13,6 +13,7 @@ const { data } = defineProps({
 const errors = ref({});
 const form = reactive({
   ...data.agriculteur,
+  communes: data.agriculteur.communes ?? data.communes?.[0],
   capacites: data.agriculteur.capacites?.map((g) => ({ ...g })) ?? [{ numero: '' }],
   moyens_contact: data.agriculteur.moyens_contact?.map((m) => ({ ...m })) ?? [
     { type: 'Privé', numero: '' },
@@ -102,7 +103,7 @@ const types = [
                     v-model="capacite.capacite"
                     type="adresse"
                     class="form-control form-control-sm"
-                    :class="{ 'is-invalid': errors['capacites[' + index + '].capacite'] }"
+                    :class="{ 'is-invalid': errors['capacites.' + index + '.capacite'] }"
                   />
                   <span class="input-group-text">litres</span>
                 </div>
@@ -146,7 +147,7 @@ const types = [
                   v-model="moyenContact.type"
                   :options="types"
                   :required="true"
-                  :class="{ 'is-invalid': errors['moyen_contacts[' + index + '].type'] }"
+                  :class="{ 'is-invalid': errors['moyens_contact.' + index + '.type'] }"
                 />
               </td>
               <td>
@@ -156,7 +157,7 @@ const types = [
                   placeholder="+41 ..."
                   type="adresse"
                   class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['moyens_contact[' + index + '].numero'] }"
+                  :class="{ 'is-invalid': errors['moyens_contact.' + index + '.numero'] }"
                 />
               </td>
               <td>

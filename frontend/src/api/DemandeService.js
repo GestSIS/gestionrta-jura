@@ -1,10 +1,10 @@
 import request from "../http/Request";
 
 export default {
-  getDemandes(limite = null, before = null) {
+  getDemandes(limit = null, before = null) {
     return request.api()
       .get('/api/v2/demandes',
-        { params: { limite, before } }
+        { params: { limit, before } }
       );
   },
   getDemande(demandeId) {

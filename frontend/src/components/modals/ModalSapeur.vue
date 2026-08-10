@@ -155,7 +155,7 @@ const types = [
                   v-model="groupe.numero"
                   type="adresse"
                   class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['groupes[' + index + '].numero'] }"
+                  :class="{ 'is-invalid': errors['groupes.' + index + '.numero'] }"
                 />
               </td>
               <td>
@@ -203,7 +203,7 @@ const types = [
                   v-model="moyenContact.type"
                   :options="types"
                   :required="true"
-                  :class="{ 'is-invalid': errors['moyen_contacts[' + index + '].type'] }"
+                  :class="{ 'is-invalid': errors['moyens_contact.' + index + '.type'] }"
                 />
               </td>
               <td>
@@ -213,7 +213,7 @@ const types = [
                   placeholder="+41 ..."
                   type="adresse"
                   class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['moyens_contact[' + index + '].numero'] }"
+                  :class="{ 'is-invalid': errors['moyens_contact.' + index + '.numero'] }"
                 />
               </td>
               <td>

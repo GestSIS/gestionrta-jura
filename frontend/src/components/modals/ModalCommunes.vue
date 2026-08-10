@@ -28,7 +28,7 @@ const save = async () => {
 <template>
   <form @submit.prevent="save">
     <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? 'Modifier' : 'Ajouter' }} la liste</h5>
+      <h5 class="modal-title">{{ data.communes ? 'Modifier' : 'Ajouter' }} la liste</h5>
       <button type="button" class="btn-close" aria-label="Fermer" @click="close()"></button>
     </div>
     <div class="modal-body">
@@ -73,7 +73,7 @@ const save = async () => {
         Annuler
       </button>
       <button type="submit" class="btn btn-primary">
-        {{ form.id ? 'Modifier' : 'Ajouter' }}
+        {{ data.communes ? 'Modifier' : 'Ajouter' }}
       </button>
     </div>
   </form>

@@ -10,7 +10,7 @@ class MoyenContact extends Model
     use HasFactory;
 
     protected $fillable = ['agriculteur_id', 'sapeur_id', 'tri', 'numero', 'type'];
-    protected $cast = ['tri' => 'integer'];
+    protected $casts = ['tri' => 'integer'];
 
     public function sapeur()
     {

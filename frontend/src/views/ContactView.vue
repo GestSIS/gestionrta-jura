@@ -27,7 +27,7 @@
             <br />
             2350 Saignelégier
             <br />
-            <a href="+41320329521840">032 032 952 18 40</a>
+            <a href="tel:+41320329521840">032 032 952 18 40</a>
             <br />
             <a href="mailto:info@eca-jura.ch">info@eca-jura.ch</a>
           </p>
