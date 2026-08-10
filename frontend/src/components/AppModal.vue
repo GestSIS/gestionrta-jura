@@ -12,8 +12,8 @@ const components = Object.fromEntries(
 const modal = useModal();
 
 const escapeHandler = (e) => {
-  if (e.key === 'Escape' && modal.visible) {
-    (modal.callback() ?? Promise.resolve()).then((close) => {
+  if (e.key === 'Escape' && modal.state.visible) {
+    (modal.state.callback() ?? Promise.resolve()).then((close) => {
       if (close ?? true) {
         modal.close();
       }

@@ -54,7 +54,6 @@ export default function useModal() {
     close,
     confirm,
     resize,
-    callback: state.callback,
     state
   }
 }

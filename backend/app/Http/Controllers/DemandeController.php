@@ -81,7 +81,7 @@ class DemandeController extends Controller
                 'organisation_id' => $organisationId,
                 'statut' => $soumettre ? DemandeStatut::Soumise->value : DemandeStatut::Edition->value,
                 'soumise' => $soumettre ? Carbon::now() : null,
-                $data['message'] ?? ''
+                'message' => $data['message'] ?? '',
             ]);
             foreach ($data['sapeurs'] as $sapeur) {
                 $sap = $demande->sapeurs()->create([...$sapeur, 'traite' => false]);

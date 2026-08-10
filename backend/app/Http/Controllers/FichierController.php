@@ -165,10 +165,12 @@ class FichierController extends Controller
         $finalUri = self::generateUniqueName($baseName, $extension, $folder);
         $newPath = $newFile->storeAs($folder, $finalUri);
 
+        $updatedOrganisationId = $validated['organisation_id'] ?? null;
+
         $fichier->update([
             'nom' => $sanitizedName,
             'uri' => $newPath,
-            'organisation_id' => $validated['organisation_id'] === '' ? null : $validated['organisation_id'],
+            'organisation_id' => $updatedOrganisationId === '' ? null : $updatedOrganisationId,
             'updated_at' => now(),
         ]);
 

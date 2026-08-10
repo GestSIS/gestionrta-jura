@@ -172,7 +172,7 @@ const fields = [
             class="form-select"
             aria-label="Statut de la demande"
             :value="latestDemande?.statut"
-            @click="setStatut"
+            @change="setStatut"
           >
             <option :value="1">A traiter</option>
             <option :value="2">Traitement en cours</option>

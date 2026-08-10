@@ -84,7 +84,8 @@ const reset = async () => {
           required
           autocomplete="off"
           :class="{
-            'is-invalid': error.password_confirmation || password !== password_confirmation,
+            'is-invalid':
+              error.password_confirmation || credentials.password !== credentials.password_confirmation,
           }"
         />
         <div
