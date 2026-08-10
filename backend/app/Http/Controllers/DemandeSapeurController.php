@@ -15,9 +15,15 @@ class DemandeSapeurController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Demande $demande)
+    public function index(Request $request, Demande $demande)
     {
-        return ['data' => $demande->sapeurs()];
+        // Vérifier que la demande appartient à l'organisation
+        $organisationId = $request->input('_resolved_organisation_id');
+        if ($organisationId !== $demande->organisation_id) {
+            throw new UnauthorizedException;
+        }
+
+        return ['data' => $demande->sapeurs()->get()];
     }
 
     /**
