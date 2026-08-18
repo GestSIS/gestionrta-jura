@@ -30,8 +30,12 @@ const loadData = async (reload = true) => {
     loading.value = true;
     demande.value = (await DemandeService.getDemande(id)).data?.data;
     const demandes = (
-      (await DemandeService.getDemandes(1, demande.value.created_at)).data?.data ?? []
-    ).filter((d) => d.organisation_id === demande.value.organisation_id);
+      await DemandeService.getDemandes(
+        1,
+        demande.value.created_at,
+        demande.value.organisation_id,
+      )
+    ).data?.data ?? [];
     if (demandes.length > 0) {
       demandePrecedente.value = (await DemandeService.getDemande(demandes[0].id)).data?.data;
     }

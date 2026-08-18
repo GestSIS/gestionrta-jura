@@ -29,6 +29,9 @@ class DemandeController extends Controller
         // Si organisation_id est null (admin sans org), retourner toutes les demandes soumises/traitées
         if ($organisationId !== null) {
             $demandeRequest->where('organisation_id', '=', $organisationId);
+        } elseif ($request->has('organisation_id')) {
+            // Admin consultant l'historique d'une organisation précise (ex: comparateur de demandes)
+            $demandeRequest->where('organisation_id', '=', $request->input('organisation_id'));
         } else {
             // Admin sans organisation : voir uniquement les demandes soumises/traitées
             $demandeRequest->whereIn('statut', [

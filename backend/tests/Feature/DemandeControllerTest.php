@@ -63,6 +63,36 @@ class DemandeControllerTest extends TestCase
     }
 
     /** @test */
+    public function test_index_returns_demandes_for_given_organisation_for_admin()
+    {
+        $admin = User::factory()->create(['admin' => true, 'organisation_id' => null]);
+
+        $organisation = Organisation::factory()->create();
+        $otherOrganisation = Organisation::factory()->create();
+
+        $editionDemande = Demande::factory()->create([
+            'organisation_id' => $organisation->id,
+            'statut' => DemandeStatut::Edition->value,
+        ]);
+        $soumiseDemande = Demande::factory()->create([
+            'organisation_id' => $organisation->id,
+            'statut' => DemandeStatut::Soumise->value,
+        ]);
+        Demande::factory()->create([
+            'organisation_id' => $otherOrganisation->id,
+            'statut' => DemandeStatut::Soumise->value,
+        ]);
+
+        $this->actingAs($admin);
+        $response = $this->getJson(route('demandes.index', ['organisation_id' => $organisation->id]));
+
+        $response->assertStatus(200)
+            ->assertJsonCount(2, 'data')
+            ->assertJsonFragment(['id' => $editionDemande->id])
+            ->assertJsonFragment(['id' => $soumiseDemande->id]);
+    }
+
+    /** @test */
     public function test_store_creates_empty_demande_without_sapeurs()
     {
         $organisation = Organisation::factory()->create();
