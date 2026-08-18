@@ -68,13 +68,16 @@ class DemandeController extends Controller
             throw new UnauthorizedException("Vous n'êtes pas authorisé à créer une demande");
         }
 
-        $existingEditingDemande = Demande::where('organisation_id', '=', $organisationId)->where('statut', '=', DemandeStatut::Edition->value)->first();
-        if ($existingEditingDemande !== null) {
-            return new JsonResponse(["erreur" => "Une demande en cours d'édition existe déjà"], 400);
-        }
-
         $data = $request->validated();
         $soumettre = $data['soumettre'] ?? false;
+        $creeraUnBrouillon = !$soumettre || count($data['sapeurs'] ?? []) === 0;
+
+        if ($creeraUnBrouillon) {
+            $existingEditingDemande = Demande::where('organisation_id', '=', $organisationId)->where('statut', '=', DemandeStatut::Edition->value)->first();
+            if ($existingEditingDemande !== null) {
+                return new JsonResponse(["erreur" => "Une demande en cours d'édition existe déjà"], 400);
+            }
+        }
 
         if (count($data['sapeurs'] ?? []) > 0) {
             $demande = Demande::create([

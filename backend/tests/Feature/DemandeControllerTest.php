@@ -108,6 +108,53 @@ class DemandeControllerTest extends TestCase
     }
 
     /** @test */
+    public function test_store_allows_direct_submission_with_existing_editing_demande()
+    {
+        $organisation = Organisation::factory()->create();
+        $user = User::factory()->create(['organisation_id' => $organisation->id]);
+
+        // Create an existing demande in Edition status (e.g. an abandoned draft)
+        Demande::factory()->create([
+            'organisation_id' => $organisation->id,
+            'statut' => DemandeStatut::Edition->value,
+        ]);
+
+        $payload = [
+            'message' => 'Demande soumise directement',
+            'soumettre' => true,
+            'sapeurs' => [
+                [
+                    'uuid' => 'dupont_jean',
+                    'nom' => 'Dupont',
+                    'prenom' => 'Jean',
+                    'adresse' => 'Rue de la Gare 1',
+                    'email' => 'jean.dupont@example.com',
+                    'localite' => 'Delémont',
+                    'fonction' => 'Sapeur',
+                    'date_naissance' => '1990-01-01',
+                    'hors_effectif' => false,
+                    'groupes' => [
+                        ['numero' => '1'],
+                    ],
+                    'moyens_contact' => [
+                        ['tri' => 1, 'type' => 'Mobile', 'numero' => '+41791234567'],
+                    ],
+                ],
+            ],
+        ];
+
+        $this->actingAs($user);
+        $response = $this->postJson(route('demandes.store'), $payload);
+
+        $response->assertStatus(200);
+        $this->assertDatabaseHas('demandes', [
+            'organisation_id' => $organisation->id,
+            'statut' => DemandeStatut::Soumise->value,
+            'message' => 'Demande soumise directement',
+        ]);
+    }
+
+    /** @test */
     public function test_store_requires_organisation_id()
     {
         $user = User::factory()->create(['organisation_id' => null, 'admin' => true]);
