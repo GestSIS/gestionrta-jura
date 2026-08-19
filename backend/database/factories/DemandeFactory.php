@@ -20,7 +20,7 @@ class DemandeFactory extends Factory
         return [
             'organisation_id' => \App\Models\Organisation::factory(),
             'statut' => DemandeStatut::Edition->value,
-            'soumise' => false,
+            'soumise' => null,
             'message' => $this->faker->sentence(),
         ];
     }
