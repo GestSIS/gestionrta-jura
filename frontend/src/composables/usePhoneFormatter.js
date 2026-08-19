@@ -1,6 +1,8 @@
 export const formatPhoneNumber = (numero, defaultCountryCode = '+41') => {
     if (!numero) return '';
     let numStr = numero.toString()
+        // Caractères de formatage Unicode invisibles (ex: marques bidi copiées depuis WhatsApp/contacts)
+        .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
         .replace(/\s+/g, '')
         .replaceAll('.', '')
         .replaceAll('/', '');
