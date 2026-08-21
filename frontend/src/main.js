@@ -2,6 +2,7 @@ import './assets/main.css'
 import './icons';
 
 import { createApp } from 'vue'
+import * as Sentry from '@sentry/vue'
 import App from './App.vue'
 import router from './router'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
@@ -22,6 +23,17 @@ import useAuth from './composables/useAuth';
 const { attempt } = useAuth()
 
 const app = createApp(App)
+
+if (import.meta.env.VITE_SENTRY_DSN) {
+  Sentry.init({
+    app,
+    dsn: import.meta.env.VITE_SENTRY_DSN,
+    release: import.meta.env.VITE_SENTRY_RELEASE,
+    // Relaie les erreurs via l'API plutôt que d'appeler Bugsink directement depuis le navigateur :
+    // les bloqueurs de pub/tracker bloquent souvent le motif /api/<id>/envelope/, quel que soit le domaine.
+    tunnel: `${import.meta.env.VITE_API_ENDPOINT}/api/monitoring-tunnel`,
+  })
+}
 
 attempt()
   .then(() => {

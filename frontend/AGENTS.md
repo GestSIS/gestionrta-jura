@@ -23,6 +23,14 @@ Il n'y a **pas de suite de tests** : vérifier au minimum avec `yarn build`.
 - `components/modals/` — ouvertes via `useModal().show({ component: 'ModalX', data, callback })` ; `close(payload)` résout la promesse côté appelant.
 - `views/` + `router/` — router en hash history ; les routes réservées aux admins portent `meta: { admin: true }`, les routes publiques `meta: { public: true }`.
 
+## Configuration
+
+Variables dans `.env.local` (copier depuis `.env.example`) : `VITE_API_ENDPOINT`, `VITE_DOC_ENDPOINT`, `VITE_SENTRY_DSN` (optionnel, reporting d'erreurs Bugsink, vide = désactivé).
+
+Upload des sourcemaps vers Bugsink au build (`vite.config.js`, `@sentry/vite-plugin`) : variables `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`, `SENTRY_URL` — sans `SENTRY_AUTH_TOKEN` (cas local/dev), l'upload est simplement désactivé.
+
+Les erreurs sont envoyées à Bugsink via un tunnel côté API (`main.js` → `${VITE_API_ENDPOINT}/api/monitoring-tunnel` → `MonitoringTunnelController` dans le backend, variable `SENTRY_TUNNEL_DSN`), pas directement depuis le navigateur — évite le blocage par les bloqueurs de pub/tracker sur le motif `/api/<id>/envelope/`.
+
 ## Conventions
 
 - **Auth** : cookies Sanctum (`withCredentials` + XSRF). Jamais de token en localStorage.

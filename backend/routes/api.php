@@ -5,6 +5,7 @@ use App\Http\Controllers\ApiTokenController;
 use App\Http\Controllers\DemandeController;
 use App\Http\Controllers\DemandeSapeurController;
 use App\Http\Controllers\FichierController;
+use App\Http\Controllers\MonitoringTunnelController;
 use App\Http\Controllers\OrganisationAgriculteursController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\OrganisationDemandeController;
@@ -70,3 +71,7 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
         ->middleware(['validate.token'])
         ->name('tokens.store');
 });
+
+// Relais Sentry/Bugsink pour le frontend (voir MonitoringTunnelController), appelé avant toute
+// authentification possible (ex: erreur sur la page de login) donc hors du groupe auth:sanctum.
+Route::post('monitoring-tunnel', [MonitoringTunnelController::class, 'store'])->name('monitoring-tunnel.store');

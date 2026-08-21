@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // DSN of the frontend's Bugsink project, used by MonitoringTunnelController to relay its
+    // error reports server-side (direct browser -> Bugsink requests are commonly ad-blocked).
+    'bugsink' => [
+        'tunnel_dsn' => env('SENTRY_TUNNEL_DSN'),
+    ],
+
 ];
