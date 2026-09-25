@@ -76,7 +76,7 @@ const maxNbTelephones = computed(() =>
       <tr
         v-for="sapeur in computedDemande ?? []"
         :key="sapeur.uuid"
-        :class="{ 'table-success': sapeur.added, 'table-danger': sapeur.removed }"
+        :class="{ 'table-success': sapeur.added, 'table-danger text-decoration-line-through': sapeur.removed }"
       >
         <td :class="{ 'text-warning': sapeur.diff?.nom }">
           {{ sapeur.nom }}

@@ -44,7 +44,7 @@ const computedAgriculteurs = computed(() => {
 
 const rowClassFormatter = (rowData, selected) => {
   if (rowData.isNew) return 'table-success';
-  if (rowData.isRemoved) return 'table-danger';
+  if (rowData.isRemoved) return 'table-danger text-decoration-line-through';
   return '';
 };
 
