@@ -140,12 +140,19 @@ class ReferenceController extends Controller
                         'nom' => $items->first()['Nom'] ?? '',
                         'prenom' => $items->first()['Prénom'] ?? '',
                         'hors_effectif' => $items->contains(fn($i) => $i['no-import-rta'] === true),
-                        'abo_rapport_mob' => $items->contains(fn($i) => $i['abo_rapport_mob'] === true),
                         'date_naissance' => $items->first()['date_naissance'],
                         'adresse' => ($items->first()['Rue'] ?? '') . ' ' . ($items->first()['No'] ?? ''),
                         'localite' => $items->first()['Localité'] ?? '',
                         'fonction' => substr($items->first()['Fonction'] ?? '', 0, 50),
-                        'groupes' => $items->pluck('Groupe')->filter(fn($g) => is_numeric($g[0]))->unique()->values(),
+                        // L'abonnement au rapport mob est défini par groupe dans SAGA
+                        'groupes' => $items
+                            ->filter(fn($i) => is_numeric($i['Groupe'][0]))
+                            ->groupBy('Groupe')
+                            ->map(fn($rows, $numero) => [
+                                'numero' => (string) $numero,
+                                'abo_rapport_mob' => $rows->contains(fn($i) => $i['abo_rapport_mob'] === true),
+                            ])
+                            ->values(),
                         'moyens' => $items
                             ->filter(fn($i) => $i['TypeMoyen'] !== 'Courriel' && $i['TypeMoyen'] !== '3')
                             ->map(fn($m) => [
@@ -218,7 +225,6 @@ class ReferenceController extends Controller
                     'localite' => $sapeur['localite'],
                     'date_naissance' => $sapeur['date_naissance'],
                     'hors_effectif' => $sapeur['hors_effectif'],
-                    'abo_rapport_mob' => $sapeur['abo_rapport_mob'],
                     'traite' => false,
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -226,7 +232,7 @@ class ReferenceController extends Controller
 
                 // Clé composite demande_id:uuid pour identifier le sapeur de manière unique
                 $compositeKey = $demande->id . ':' . $sapeur['uuid'];
-                array_push($bulkGroups, ...$sapeur['groupes']->map(fn($g) => ['numero' => $g, 'sapeur_key' => $compositeKey])->toArray());
+                array_push($bulkGroups, ...$sapeur['groupes']->map(fn($g) => [...$g, 'sapeur_key' => $compositeKey])->toArray());
                 array_push($bulkMoyens, ...$sapeur['moyens']->map(fn($m) => [...$m, 'sapeur_key' => $compositeKey])->toArray());
             }
         }

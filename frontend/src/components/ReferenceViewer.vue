@@ -48,9 +48,10 @@ const computedReference = computed(() => {
 
   return groupes.map((g) => ({
     numero: g.numero,
-    sapeurs: props.reference.sapeurs.filter((s) =>
-      (s.groupes || []).some((gr) => gr.numero === g.numero),
-    ),
+    sapeurs: props.reference.sapeurs.flatMap((s) => {
+      const groupe = (s.groupes || []).find((gr) => gr.numero === g.numero);
+      return groupe ? [{ ...s, abo_rapport_mob: groupe.abo_rapport_mob }] : [];
+    }),
   }));
 });
 

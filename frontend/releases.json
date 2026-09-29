@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "29.09.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Déplacement de la colonne `abo rapport mob` sur les groupes dans les documents de commandement"
+      ]
+    },
+    {
       "date": "25.09.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

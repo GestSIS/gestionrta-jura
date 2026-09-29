@@ -9,7 +9,9 @@ class Groupe extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['numero'];
+    protected $casts = ['abo_rapport_mob' => 'boolean'];
+
+    protected $fillable = ['numero', 'abo_rapport_mob'];
 
     public function sapeur()
     {
