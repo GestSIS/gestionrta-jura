@@ -19,6 +19,6 @@ La section fichiers donne accès aux documents mis à disposition par la Central
 
 Dans le menu **[Fichiers](https://gestionrta-jura.ch/#/fichiers)**, cliquez sur un fichier dans l'arborescence à gauche pour l'afficher dans la zone de prévisualisation.
 
-Les formats PDF et Excel peuvent être prévisualisés directement dans l'interface. Pour les autres types de fichiers, le rendu n'est pas disponible.
+Les fichiers peuvent être au format PDF, Excel (`.xlsx`), Word (`.docx`) ou OpenDocument (`.odt`, `.ods`). Seuls les formats PDF et Excel peuvent être prévisualisés directement dans l'interface ; pour les autres, téléchargez le fichier pour le consulter.
 
 Cliquez sur [!button text="Télécharger" size="s"] pour télécharger le fichier sur votre appareil.

@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "14.10.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Mise à jour de la documentation avec les derniers changements"
+      ]
+    },
+    {
       "date": "29.09.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

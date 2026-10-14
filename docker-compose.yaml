@@ -1,6 +1,6 @@
 services:
   rta-doc:
-    image: retypeapp/retype:3.11-ubuntu
+    image: retypeapp/retype:4.6.0-ubuntu
     container_name: rta-doc
     restart: unless-stopped
     tty: true

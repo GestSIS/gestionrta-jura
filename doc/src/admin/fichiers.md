@@ -14,7 +14,9 @@ La gestion des fichiers est accessible depuis le menu **[Fichiers](https://gesti
 
 Cliquez sur [!button text="Ajouter" size="s"] pour ouvrir la fenêtre d'import.
 
-Déposez un ou plusieurs fichiers (PDF ou Excel) dans la zone prévue ou cliquez pour les sélectionner. Pour chaque fichier, assignez-le à une organisation spécifique ou laissez le champ vide pour le rendre visible à toutes les organisations.
+Déposez un ou plusieurs fichiers dans la zone prévue ou cliquez pour les sélectionner. Pour chaque fichier, assignez-le à une organisation spécifique ou laissez le champ vide pour le rendre visible à toutes les organisations.
+
+Les formats acceptés sont **PDF** (`.pdf`), **Excel** (`.xlsx`), **Word** (`.docx`) et **OpenDocument** (`.odt`, `.ods`). La taille maximale est de **10 Mo** par fichier.
 
 !!!warning
 Si un fichier porte le même nom qu'un fichier existant, il le remplacera.
@@ -38,4 +40,4 @@ Cliquez sur le bouton de suppression à droite du fichier pour le supprimer déf
 
 ![Vue de la section fichiers avec l'arborescence et la prévisualisation](../images/admin-fichiers.png)
 
-Cliquez sur un fichier dans l'arborescence pour l'afficher dans la zone de prévisualisation. Les formats PDF et Excel sont supportés. Cliquez sur [!button text="Télécharger" size="s"] pour le télécharger.
+Cliquez sur un fichier dans l'arborescence pour l'afficher dans la zone de prévisualisation. La prévisualisation est disponible pour les formats PDF et Excel (`.xlsx`) ; les autres formats doivent être téléchargés pour être consultés. Cliquez sur [!button text="Télécharger" size="s"] pour le télécharger.
