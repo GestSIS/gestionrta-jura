@@ -19,8 +19,14 @@ import BaseDropdown from './components/base/BaseDropdown.vue';
 import BaseSelect from './components/base/BaseSelect.vue';
 import BaseTable from './components/base/BaseTable.vue';
 import useAuth from './composables/useAuth';
+import request from './http/Request';
 
-const { attempt } = useAuth()
+const { attempt, clearAuth } = useAuth()
+
+request.onUnauthorized(() => {
+  clearAuth()
+  router.push({ name: 'login' })
+})
 
 const app = createApp(App)
 

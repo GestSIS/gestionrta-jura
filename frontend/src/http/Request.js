@@ -5,8 +5,14 @@ import axios from 'axios';
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 
+// Enregistré depuis main.js pour éviter une dépendance circulaire avec useAuth et le router
+let unauthorizedHandler = null;
+
 const request = {
   API_URL: API_URL,
+  onUnauthorized(handler) {
+    unauthorizedHandler = handler;
+  },
   api() {
     const api = axios.create({
       baseURL: API_URL,
@@ -19,12 +25,9 @@ const request = {
 
     api.interceptors.response.use(
       (response) => response,
-      async (error) => {
+      (error) => {
         if (error.response?.status === 419 || error.response?.status === 401) {
-          const { default: useAuth } = await import('../composables/useAuth.js');
-          useAuth().clearAuth();
-          const { default: router } = await import('../router/index.js');
-          router.push({ name: 'login' });
+          unauthorizedHandler?.();
         }
         return Promise.reject(error);
       }
@@ -60,12 +63,9 @@ const request = {
         }
         return response;
       },
-      async function (error) {
+      function (error) {
         if (error.response?.status === 419 || error.response?.status === 401) {
-          const { default: useAuth } = await import('../composables/useAuth.js');
-          useAuth().clearAuth();
-          const { default: router } = await import('../router/index.js');
-          router.push({ name: 'login' });
+          unauthorizedHandler?.();
           return Promise.reject(error);
         }
         const decoder = new TextDecoder('utf-8');
