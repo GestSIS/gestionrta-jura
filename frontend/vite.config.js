@@ -19,6 +19,9 @@ export default defineConfig({
       url: process.env.SENTRY_URL,
       release: {
         name: process.env.SENTRY_RELEASE || process.env.npm_package_version,
+        // Bugsink has no releases API (404): sourcemaps are matched by debug ID only.
+        create: false,
+        finalize: false,
       },
       // No token outside CI (local/dev builds) -> skip upload instead of failing the build.
       disable: !process.env.SENTRY_AUTH_TOKEN,
