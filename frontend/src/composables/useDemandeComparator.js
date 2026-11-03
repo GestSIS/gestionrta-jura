@@ -24,6 +24,7 @@ export const compare = (previous, next) => {
         'des ': '',
         'de ': '',
         'du ': '',
+        'les ': '',
         'le ': '',
         'la ': '',
         "l'": '',
