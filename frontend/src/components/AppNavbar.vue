@@ -34,9 +34,7 @@ const organisations = ref([]);
 OrganisationService.getOrganisations().then(({ data }) => (organisations.value = data.data));
 
 const displayAgriculteursTab = computed(
-  () =>
-    !isAdmin.value &&
-    organisations.value.find((o) => o.id === user.value.organisation_id)?.type !== 'SIS Entreprise',
+  () => !isAdmin.value,
 );
 
 const logout = async () => {

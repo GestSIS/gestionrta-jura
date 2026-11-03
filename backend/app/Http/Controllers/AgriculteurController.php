@@ -39,9 +39,6 @@ class AgriculteurController extends Controller
     {
         $organisationId = $request->input('_resolved_organisation_id');
         $organisation = Organisation::findOrFail($organisationId);
-        if ($organisation->type === 'SIS Entreprise') {
-            throw new UnauthorizedException("Vous ne pouvez pas créer d'agriculteur pour une organisation de type SIS Entreprise");
-        }
 
         $latestAgriculteur = Agriculteur::where('organisation_id', $organisationId)
             ->where('reference', false)

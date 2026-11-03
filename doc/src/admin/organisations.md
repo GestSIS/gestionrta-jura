@@ -18,10 +18,6 @@ Cliquez sur [!button text="Ajouter" size="s"] et renseignez les champs suivants 
 - **Complément** : informations complémentaires
 - **Type** : Centre de Renfort, SIS, SIS Entreprise ou Autre
 
-!!!
-Le type détermine les modules accessibles à l'organisation. Les organisations de type **SIS Entreprise** n'ont pas accès au module agriculteurs.
-!!!
-
 ---
 
 ## Modifier une organisation

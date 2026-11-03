@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "03.11.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Module `Agriculteurs` disponible également pour les `SIS Entreprise`"
+      ]
+    },
+    {
       "date": "14.10.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",
