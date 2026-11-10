@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RenommerListeAgriculteurRequest;
 use App\Http\Requests\StoreAgriculteurRequest;
 use App\Http\Requests\TriAgriculteurRequest;
 use App\Http\Requests\UpdateAgriculteurRequest;
@@ -133,6 +134,42 @@ class AgriculteurController extends Controller
         });
 
         return response()->json($agriculteur);
+    }
+
+    /**
+     * Renomme une liste (communes) en conservant l'ordre de ses agriculteurs.
+     * Si une liste du même nom existe déjà, les agriculteurs sont ajoutés à sa suite.
+     */
+    public function renommerListe(RenommerListeAgriculteurRequest $request)
+    {
+        $organisationId = $request->input('_resolved_organisation_id');
+        $communes = $request->validated()['communes'];
+        $nouvellesCommunes = $request->validated()['nouvelles_communes'];
+
+        DB::transaction(function () use ($organisationId, $communes, $nouvellesCommunes) {
+            $agriculteurs = Agriculteur::where('organisation_id', '=', $organisationId)
+                ->where('communes', '=', $communes)
+                ->where('reference', '=', false)
+                ->orderBy('tri')
+                ->lockForUpdate()
+                ->get();
+
+            $offset = (int) Agriculteur::where('organisation_id', '=', $organisationId)
+                ->where('communes', '=', $nouvellesCommunes)
+                ->where('reference', '=', false)
+                ->whereNotIn('id', $agriculteurs->pluck('id'))
+                ->max('tri');
+
+            foreach ($agriculteurs as $index => $agriculteur) {
+                $agriculteur->communes = $nouvellesCommunes;
+                $agriculteur->tri = $offset + $index + 1;
+                $agriculteur->save();
+            }
+
+            $this->reorderAgriculteurs($organisationId, $nouvellesCommunes);
+        });
+
+        return response()->json(null, 204);
     }
 
     private function reorderAgriculteurs($organisationId, $communes)

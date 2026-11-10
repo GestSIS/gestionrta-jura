@@ -148,3 +148,66 @@ it('allows admin with no organisation to access index route', function () {
 
     $response->assertStatus(200);
 });
+
+function creerListe(int $organisationId, string $communes, array $tris, bool $reference = false)
+{
+    return collect($tris)->map(fn ($tri) => Agriculteur::create([
+        'organisation_id' => $organisationId,
+        'communes' => $communes,
+        'agriculteur' => "{$communes} {$tri}",
+        'reference' => $reference,
+        'traite' => false,
+        'tri' => $tri,
+    ]));
+}
+
+it('renames a liste while preserving the order of its agriculteurs', function () {
+    // Les tri sont volontairement créés dans le désordre (id ≠ ordre)
+    creerListe($this->organisation->id, 'ANCIENNE', [3, 1, 2]);
+
+    $response = $this->putJson(route('agriculteurs.listes.renommer'), [
+        'communes' => 'ANCIENNE',
+        'nouvelles_communes' => 'NOUVELLE',
+    ]);
+
+    $response->assertSuccessful();
+    expect(Agriculteur::where('communes', 'ANCIENNE')->count())->toBe(0);
+    $liste = Agriculteur::where('communes', 'NOUVELLE')->orderBy('tri')->get();
+    expect($liste->pluck('agriculteur')->all())->toBe(['ANCIENNE 1', 'ANCIENNE 2', 'ANCIENNE 3']);
+    expect($liste->pluck('tri')->all())->toBe([1, 2, 3]);
+});
+
+it('appends a renamed liste after an existing liste of the same name, keeping its order', function () {
+    creerListe($this->organisation->id, 'CIBLE', [1, 2]);
+    creerListe($this->organisation->id, 'ANCIENNE', [2, 1]);
+
+    $this->putJson(route('agriculteurs.listes.renommer'), [
+        'communes' => 'ANCIENNE',
+        'nouvelles_communes' => 'CIBLE',
+    ])->assertSuccessful();
+
+    $liste = Agriculteur::where('communes', 'CIBLE')->orderBy('tri')->get();
+    expect($liste->pluck('agriculteur')->all())->toBe(['CIBLE 1', 'CIBLE 2', 'ANCIENNE 1', 'ANCIENNE 2']);
+    expect($liste->pluck('tri')->all())->toBe([1, 2, 3, 4]);
+});
+
+it('only renames the liste of the current organisation and ignores references', function () {
+    $autre = Organisation::factory()->create(['nom' => 'SIS Autre', 'type' => 'SIS']);
+    creerListe($autre->id, 'ANCIENNE', [1]);
+    creerListe($this->organisation->id, 'ANCIENNE', [1], reference: true);
+    creerListe($this->organisation->id, 'ANCIENNE', [1]);
+
+    $this->putJson(route('agriculteurs.listes.renommer'), [
+        'communes' => 'ANCIENNE',
+        'nouvelles_communes' => 'NOUVELLE',
+    ])->assertSuccessful();
+
+    expect(Agriculteur::where('communes', 'NOUVELLE')->count())->toBe(1);
+    expect(Agriculteur::where('communes', 'ANCIENNE')->count())->toBe(2);
+});
+
+it('rejects renaming a liste without a new name', function () {
+    $this->putJson(route('agriculteurs.listes.renommer'), ['communes' => 'ANCIENNE'])
+        ->assertStatus(422)
+        ->assertJsonValidationErrors('nouvelles_communes');
+});

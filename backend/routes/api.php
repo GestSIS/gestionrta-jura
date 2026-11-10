@@ -16,11 +16,10 @@ use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-
 Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
 
     // Routes communes (session ou token)
-    Route::get('/user', fn(Request $request) => $request->user());
+    Route::get('/user', fn (Request $request) => $request->user());
     Route::resource('organisations', OrganisationController::class)->only(['index']);
 
     // Routes réservées aux admins (session admin OU token admin sans organisation)
@@ -45,6 +44,8 @@ Route::group(['prefix' => 'v2', 'middleware' => ['auth:sanctum']], function () {
 
     // Routes nécessitant une organisation (session user OU token avec organisation:{id})
     Route::group(['middleware' => ['require.org']], function () {
+        // Avant la ressource : sinon « listes » serait interprété comme {agriculteur}
+        Route::put('agriculteurs/listes', [AgriculteurController::class, 'renommerListe'])->name('agriculteurs.listes.renommer');
         Route::resource('agriculteurs', AgriculteurController::class)->only(['store', 'update', 'destroy']);
         Route::put('agriculteurs/{agriculteur}/tri', [AgriculteurController::class, 'tri'])->name('agriculteurs.tri');
         Route::resource('demandes', DemandeController::class)->only(['store', 'update', 'destroy']);

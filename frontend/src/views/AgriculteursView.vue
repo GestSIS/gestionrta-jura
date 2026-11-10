@@ -97,20 +97,14 @@ const ajoutListe = (organisationId) =>
     },
   });
 
-const modifierListe = (communes, agriculteurs) =>
+const modifierListe = (communes) =>
   show({
     component: 'ModalCommunes',
     data: { communes },
     callback: (commune) => {
       if (commune && commune.toUpperCase() !== communes.toUpperCase()) {
-        Promise.all(
-          agriculteurs.map((agriculteur) =>
-            AgriculteurService.updateAgriculteur({
-              ...agriculteur,
-              communes: commune,
-            }),
-          ),
-        )
+        // Renommage atomique côté serveur : l'ordre (tri) de la liste est conservé
+        AgriculteurService.renommerListe(communes, commune)
           .then(() => loadData())
           .catch(() => {
             loadData();
@@ -175,7 +169,7 @@ const fields = [
                 type="button"
                 class="btn btn-sm btn-outline-primary border-0"
                 aria-label="Modifier la liste"
-                @click="modifierListe(communes, agriculteurs)"
+                @click="modifierListe(communes)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
               </button>
