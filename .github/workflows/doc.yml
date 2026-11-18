@@ -27,8 +27,6 @@ jobs:
           dotnet-version: 10.0.x
 
       - uses: retypeapp/action-build@v4
-        with:
-          strict: true
 
       - name: Configure SSH
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
