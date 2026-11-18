@@ -1,18 +1,18 @@
 # Frontend GestionRTA Jura
 
-SPA Vue 3 (`<script setup>`, pas de TypeScript) construite avec Vite 8 et Yarn 4. UI en français, Bootstrap 5, FontAwesome, tooltips via floating-vue.
+SPA Vue 3 (`<script setup>`, pas de TypeScript) construite avec Vite 8 et pnpm 12. UI en français, Bootstrap 5, FontAwesome, tooltips via floating-vue.
 
 ## Commandes
 
 Node n'est pas installé sur l'hôte : passer par le conteneur `rta-app` (voir [../AGENTS.md](../AGENTS.md)).
 
 ```bash
-docker compose run --rm --no-deps rta-app yarn build     # vérifie que tous les SFC compilent
-docker compose run --rm --no-deps rta-app yarn format    # prettier sur src/
-docker compose run --rm --no-deps rta-app yarn lint      # eslint --fix
+docker compose run --rm --no-deps rta-app pnpm build     # vérifie que tous les SFC compilent
+docker compose run --rm --no-deps rta-app pnpm format    # prettier sur src/
+docker compose run --rm --no-deps rta-app pnpm lint      # eslint --fix
 ```
 
-Il n'y a **pas de suite de tests** : vérifier au minimum avec `yarn build`.
+Il n'y a **pas de suite de tests** : vérifier au minimum avec `pnpm build`.
 
 ## Architecture de `src/`
 

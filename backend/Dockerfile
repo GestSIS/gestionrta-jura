@@ -22,7 +22,7 @@ RUN mkdir -p /usr/share/man/man1 \
 SHELL ["/bin/bash", "--login", "-i", "-c"]
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
 RUN source /root/.bashrc && nvm install node 
-RUN npm install --global yarn
+RUN npm install --global pnpm@12
 SHELL ["/bin/bash", "--login", "-c"]
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

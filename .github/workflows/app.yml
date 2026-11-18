@@ -3,8 +3,17 @@ name: APP CI
 on:
   push:
     branches: [main]
-
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un seul run par branche : les PR annulent le run précédent,
+# les déploiements sur main sont mis en file (jamais deux déploiements en parallèle)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -12,18 +21,14 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - name: Use Node.js 25.x
-        uses: actions/setup-node@v7
+
+      # Installe pnpm (packageManager) et Node (devEngines.runtime), puis lance pnpm install
+      - uses: pnpm/setup@v3
         with:
-          node-version: 25.x
+          working-directory: frontend
+          cache: true
 
-      - name: Install yarn
-        run: npm add -g yarn
-
-      - name: Yarn install
-        run: cd frontend && yarn
-
-      - name: Configure environement variables
+      - name: Configure environment variables
         run: |
           cat >> frontend/.env <<END
           VITE_API_ENDPOINT=$VITE_API_ENDPOINT
@@ -37,7 +42,8 @@ jobs:
           VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
 
       - name: build
-        run: cd frontend && yarn build
+        working-directory: frontend
+        run: pnpm build
         env:
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
           SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
@@ -47,21 +53,33 @@ jobs:
           SENTRY_DISABLE_UPDATE_CHECK: "1"
 
       - name: Configure SSH
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p ~/.ssh/
           echo "$SSH_KEY" > ~/.ssh/staging.key
           chmod 600 ~/.ssh/staging.key
+
+          # Clés du serveur vérifiées et stockées en secret (StrictHostKeyChecking yes)
+          if [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::Secret STAGING_KNOWN_HOSTS manquant"
+            exit 1
+          fi
+          echo "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+
           cat >>~/.ssh/config <<END
           Host staging
             HostName $SSH_HOST
             User $SSH_USER
             IdentityFile ~/.ssh/staging.key
-            StrictHostKeyChecking no
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
           END
         env:
           SSH_USER: ${{ secrets.STAGING_SSH_USER }}
           SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
           SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
 
       - name: Deploy build
-        run: rsync -rtz -essh frontend/dist/ staging:app.gestionrta-jura.ch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: rsync -rtz --delete --timeout 30 -e ssh frontend/dist/ staging:app.gestionrta-jura.ch

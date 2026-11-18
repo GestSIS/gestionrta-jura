@@ -1,0 +1,6 @@
+trustPolicy: no-downgrade
+
+# Ne pas monter la version de Node (devEngines.runtime) avec pnpm up --latest
+update:
+  ignoreDeps:
+    - node

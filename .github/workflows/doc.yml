@@ -3,8 +3,17 @@ name: Documentation CI
 on:
   push:
     branches: [main]
-
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un seul run par branche : les PR annulent le run précédent,
+# les déploiements sur main sont mis en file (jamais deux déploiements en parallèle)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -17,24 +26,38 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
-      - uses: retypeapp/action-build@latest
+      - uses: retypeapp/action-build@v4
+        with:
+          strict: true
 
       - name: Configure SSH
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           mkdir -p ~/.ssh/
           echo "$SSH_KEY" > ~/.ssh/staging.key
           chmod 600 ~/.ssh/staging.key
+
+          # Clés du serveur vérifiées et stockées en secret (StrictHostKeyChecking yes)
+          if [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::Secret STAGING_KNOWN_HOSTS manquant"
+            exit 1
+          fi
+          echo "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+
           cat >>~/.ssh/config <<END
           Host staging
             HostName $SSH_HOST
             User $SSH_USER
             IdentityFile ~/.ssh/staging.key
-            StrictHostKeyChecking no
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
           END
         env:
           SSH_USER: ${{ secrets.STAGING_SSH_USER }}
           SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
           SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
 
       - name: Deploy build
-        run: rsync -rt -essh $RETYPE_OUTPUT_PATH/ staging:doc.gestionrta-jura.ch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: rsync -rt -e ssh "$RETYPE_OUTPUT_PATH/" staging:doc.gestionrta-jura.ch

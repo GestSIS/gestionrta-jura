@@ -9,7 +9,6 @@ services:
       - "9092:9092"
     volumes:
       - ./doc:/app
-      - /app/node_modules
     networks:
       - rta
       - gestsis
@@ -49,13 +48,14 @@ services:
       - 9090:9090
     volumes:
       - ./frontend/:/app
+      - pnpm-cache:/pnpm-store
     networks:
       - rta
       - gestsis
-    command: sh -c "yarn install && yarn dev --host --port=9090"
+    command: sh -c "pnpm install --store-dir /pnpm-store && pnpm dev --host --port=9090"
 
   rta-db:
-    image: mysql:8.3
+    image: mysql:8.4
     container_name: rta-db
     restart: unless-stopped
     tty: true
@@ -69,6 +69,11 @@ services:
     networks:
       - rta
       - gestsis
+
+volumes:
+  pnpm-cache:
+    name: pnpm-store
+    external: true
 
 networks:
   rta:

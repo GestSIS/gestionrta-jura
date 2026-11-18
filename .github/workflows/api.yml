@@ -6,9 +6,19 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+# Jamais deux déploiements en parallèle sur le serveur
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: "Deploy"
+    # workflow_dispatch peut être lancé depuis une autre branche : ne déployer que main
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -17,17 +27,27 @@ jobs:
           mkdir -p ~/.ssh/
           echo "$SSH_KEY" > ~/.ssh/staging.key
           chmod 600 ~/.ssh/staging.key
+
+          # Clés du serveur vérifiées et stockées en secret (StrictHostKeyChecking yes)
+          if [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::Secret STAGING_KNOWN_HOSTS manquant"
+            exit 1
+          fi
+          echo "$KNOWN_HOSTS" >> ~/.ssh/known_hosts
+
           cat >>~/.ssh/config <<END
           Host staging
             HostName $SSH_HOST
             User $SSH_USER
             IdentityFile ~/.ssh/staging.key
-            StrictHostKeyChecking no
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
           END
         env:
           SSH_USER: ${{ secrets.STAGING_SSH_USER }}
           SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
           SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
 
       - name: Checkout the source
         run: ssh staging "cd gestionrta-jura.ch && git pull"
