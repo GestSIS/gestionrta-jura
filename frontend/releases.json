@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "date": "24.11.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Navigation précédent / suivant entre les organisations depuis leur tableau de bord"
+      ]
+    },
+    {
       "date": "03.11.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

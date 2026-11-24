@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue';
+import { computed, ref, onWatcherCleanup, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
 import DemandeService from '../../api/DemandeService';
 import DemandeComparator from '../DemandeComparator.vue';
@@ -29,11 +29,23 @@ const validateSapeur = async (sapeur) => {
 };
 
 watchEffect(async () => {
+  // Ignore les réponses d'un chargement remplacé (navigation précédent/suivant rapide)
+  let cancelled = false;
+  onWatcherCleanup(() => (cancelled = true));
+  const id = organisationId;
+
   loading.value = true;
-  organisation.value = (await OrganisationService.getOrganisation(organisationId))?.data?.data;
-  reference.value = (await OrganisationService.getReference(organisationId))?.data?.data;
-  latestDemande.value = (await OrganisationService.getLatestDemande(organisationId))?.data?.data;
-  demandes.value = (await OrganisationService.getDemandes(organisationId))?.data?.data;
+  const [organisationRes, referenceRes, latestDemandeRes, demandesRes] = await Promise.all([
+    OrganisationService.getOrganisation(id),
+    OrganisationService.getReference(id),
+    OrganisationService.getLatestDemande(id),
+    OrganisationService.getDemandes(id),
+  ]);
+  if (cancelled) return;
+  organisation.value = organisationRes?.data?.data;
+  reference.value = referenceRes?.data?.data;
+  latestDemande.value = latestDemandeRes?.data?.data;
+  demandes.value = demandesRes?.data?.data;
   loading.value = false;
 });
 

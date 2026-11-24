@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watchEffect } from 'vue';
+import { ref, onWatcherCleanup, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
 import ReferenceViewer from '../ReferenceViewer.vue';
 
@@ -15,9 +15,19 @@ const reference = ref({ sapeurs: [] });
 const organisation = ref(null);
 
 watchEffect(async () => {
+  // Ignore les réponses d'un chargement remplacé (navigation précédent/suivant rapide)
+  let cancelled = false;
+  onWatcherCleanup(() => (cancelled = true));
+  const id = organisationId;
+
   loading.value = true;
-  organisation.value = (await OrganisationService.getOrganisation(organisationId))?.data?.data;
-  reference.value = (await OrganisationService.getReference(organisationId))?.data?.data;
+  const [organisationRes, referenceRes] = await Promise.all([
+    OrganisationService.getOrganisation(id),
+    OrganisationService.getReference(id),
+  ]);
+  if (cancelled) return;
+  organisation.value = organisationRes?.data?.data;
+  reference.value = referenceRes?.data?.data;
   loading.value = false;
 });
 </script>

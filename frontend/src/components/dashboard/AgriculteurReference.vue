@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue';
+import { computed, ref, onWatcherCleanup, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
 import AgriculteurViewer from '../AgriculteurViewer.vue';
 
@@ -15,11 +15,19 @@ const referenceAgriculteurs = ref([]);
 const organisation = ref(null);
 
 watchEffect(async () => {
+  // Ignore les réponses d'un chargement remplacé (navigation précédent/suivant rapide)
+  let cancelled = false;
+  onWatcherCleanup(() => (cancelled = true));
+  const id = organisationId;
+
   loading.value = true;
-  organisation.value = (await OrganisationService.getOrganisation(organisationId))?.data?.data;
-  referenceAgriculteurs.value = (
-    await OrganisationService.getReferenceAgriculteurs(organisationId)
-  )?.data?.data;
+  const [organisationRes, referenceAgriculteursRes] = await Promise.all([
+    OrganisationService.getOrganisation(id),
+    OrganisationService.getReferenceAgriculteurs(id),
+  ]);
+  if (cancelled) return;
+  organisation.value = organisationRes?.data?.data;
+  referenceAgriculteurs.value = referenceAgriculteursRes?.data?.data;
   loading.value = false;
 });
 

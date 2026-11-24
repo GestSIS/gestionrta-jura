@@ -2,6 +2,7 @@ import { library } from '@fortawesome/fontawesome-svg-core';
 import {
   faUser,
   faPlus,
+  faAngleLeft,
   faAngleRight,
   faAngleDown,
   faCheck,
@@ -53,6 +54,7 @@ library.add(
   faUpRightAndDownLeftFromCenter,
   faFileCsv,
   faTriangleExclamation,
+  faAngleLeft,
   faAngleRight,
   faAngleDown,
   faEdit,

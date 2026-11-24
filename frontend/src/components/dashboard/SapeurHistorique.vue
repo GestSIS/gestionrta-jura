@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue';
+import { computed, ref, onWatcherCleanup, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
 
 const { organisationId } = defineProps({
@@ -14,9 +14,19 @@ const demandes = ref([]);
 const organisation = ref(null);
 
 watchEffect(async () => {
+  // Ignore les réponses d'un chargement remplacé (navigation précédent/suivant rapide)
+  let cancelled = false;
+  onWatcherCleanup(() => (cancelled = true));
+  const id = organisationId;
+
   loading.value = true;
-  organisation.value = (await OrganisationService.getOrganisation(organisationId))?.data?.data;
-  demandes.value = (await OrganisationService.getDemandes(organisationId))?.data?.data;
+  const [organisationRes, demandesRes] = await Promise.all([
+    OrganisationService.getOrganisation(id),
+    OrganisationService.getDemandes(id),
+  ]);
+  if (cancelled) return;
+  organisation.value = organisationRes?.data?.data;
+  demandes.value = demandesRes?.data?.data;
   loading.value = false;
 });
 
