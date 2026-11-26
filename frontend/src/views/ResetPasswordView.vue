@@ -50,8 +50,9 @@ const reset = async () => {
         }, 1000);
       }
     })
-    .catch((data) => {
-      error.value = { ...(data?.error ?? {}) };
+    .catch((errors) => {
+      // Laravel renvoie { champ: [messages] } ; un token invalide/expiré arrive sous "email"
+      error.value = errors ?? { message: 'Une erreur est survenue, veuillez réessayer.' };
     });
 };
 </script>
@@ -73,7 +74,7 @@ const reset = async () => {
           autocomplete="off"
           :class="{ 'is-invalid': error.password }"
         />
-        <div v-if="error.password" class="invalid-feedback">Taille minimum: 8</div>
+        <div v-if="error.password" class="invalid-feedback">{{ [error.password].flat().join(' ') }}</div>
         <label for="inputPasswordConfirmation" class="visually-hidden">Confirmation</label>
         <input
           id="inputPasswordConfirmation"
@@ -93,6 +94,10 @@ const reset = async () => {
           class="invalid-feedback"
         >
           Mot de passe différent
+        </div>
+        <div v-if="error.email" class="invalid-feedback d-block">
+          Ce lien de réinitialisation est invalide ou a expiré.
+          <router-link :to="{ name: 'forgotten-password' }">Demander un nouveau lien</router-link>
         </div>
         <div v-if="error.message" class="invalid-feedback d-block">
           {{ error.message }}

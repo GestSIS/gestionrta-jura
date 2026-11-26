@@ -6,6 +6,13 @@ const state = reactive({
   user: {}
 })
 
+// Toujours renvoyer un objet : { champ: [messages] } pour un 422, sinon { message }
+// (erreur 500, envoi d'email en échec, réseau coupé…)
+const extractErrors = (e) =>
+  e?.response?.data?.errors ?? {
+    message: 'Une erreur est survenue, veuillez réessayer plus tard ou contacter un administrateur.',
+  }
+
 export default function useAuth() {
   const authenticated = computed(() => state.authenticated)
   const user = computed(() => state.user)
@@ -26,7 +33,7 @@ export default function useAuth() {
       await request.api().post('/login', credentials)
       return attempt()
     } catch (e) {
-      return Promise.reject(e.response.data.errors)
+      return Promise.reject(extractErrors(e))
     }
   }
 
@@ -39,29 +46,25 @@ export default function useAuth() {
       });
       return attempt();
     } catch (e) {
-      return Promise.reject(e.response.data.errors)
+      return Promise.reject(extractErrors(e))
     }
   }
 
   const resetPassword = async (credentials) => {
-    await request.api().get('/sanctum/csrf-cookie')
     try {
-      let response = await request.api().post('/reset-password', credentials)
-      attempt();
-      return response;
+      await request.api().get('/sanctum/csrf-cookie')
+      return await request.api().post('/reset-password', credentials)
     } catch (e) {
-      return Promise.reject(e.response.data.errors)
+      return Promise.reject(extractErrors(e))
     }
   }
 
   const requestResetPasswordLink = async (email) => {
-    await request.api().get('/sanctum/csrf-cookie')
-
     try {
-      let response = await request.api().post('/forgot-password', { email })
-      return response;
+      await request.api().get('/sanctum/csrf-cookie')
+      return await request.api().post('/forgot-password', { email })
     } catch (e) {
-      return Promise.reject(e.response.data.errors)
+      return Promise.reject(extractErrors(e))
     }
   }
 

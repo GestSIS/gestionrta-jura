@@ -22,7 +22,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         ResetPassword::createUrlUsing(function (User $user, string $token) {
-            return config('app.frontend_url', '') . '/#/reset-mdp?token=' . $token . '&email=' . $user->email;
+            return config('app.frontend_url', '') . '/#/reset-mdp?' . http_build_query([
+                'token' => $token,
+                'email' => $user->email,
+            ]);
         });
     }
 }
