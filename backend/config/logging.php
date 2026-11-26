@@ -73,6 +73,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'http' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/http.log'),
+            'level' => 'info',
+            'days' => env('HTTP_LOGGER_DAYS', 30),
+            'replace_placeholders' => true,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

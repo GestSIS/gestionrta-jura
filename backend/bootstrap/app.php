@@ -6,6 +6,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use \Illuminate\Http\Request;
 use Sentry\Laravel\Integration;
 use App\Exceptions\AlreadyAuthenticatedException;
+use Spatie\HttpLogger\Middlewares\HttpLogger;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -24,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Http\Middleware\ValidatePostSize::class,
             \Illuminate\Foundation\Http\Middleware\TrimStrings::class,
             // \Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull::class,
+            HttpLogger::class,
         ]);
         $middleware->statefulApi();
 
