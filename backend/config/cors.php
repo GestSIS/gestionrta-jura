@@ -21,7 +21,7 @@ return [
     'allowed_origins_patterns' => [],
     'allowed_headers' => ['*'],
     'exposed_headers' => [],
-    'max_age' => 0,
+    'max_age' => 7200, // 2h : limite les preflight OPTIONS, souvent bloqués par les proxies d'entreprise
     'supports_credentials' => true,
 
 ];
