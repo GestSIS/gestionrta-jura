@@ -3,7 +3,7 @@ import { computed, ref, onWatcherCleanup, watchEffect } from 'vue';
 import OrganisationService from '../../api/OrganisationService';
 import DemandeService from '../../api/DemandeService';
 import DemandeComparator from '../DemandeComparator.vue';
-import { formatPhoneNumber } from '../../composables/usePhoneFormatter';
+import { formatPhoneNumber, sortMoyensContact } from '../../composables/usePhoneFormatter';
 
 const { organisationId } = defineProps({
   organisationId: {
@@ -54,9 +54,9 @@ const computedDemande = computed(() => ({
   sapeurs: latestDemande.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
-    moyens_contact: s.moyens_contact
-      .map((m) => ({ ...m, numero: formatPhoneNumber(m.numero) }))
-      .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
+    moyens_contact: sortMoyensContact(
+      s.moyens_contact.map((m) => ({ ...m, numero: formatPhoneNumber(m.numero) })),
+    ),
   })),
 }));
 
@@ -65,9 +65,9 @@ const computedReference = computed(() => {
   const sapeurs = reference.value.sapeurs.map((s) => ({
     ...s,
     uuid: `${s.nom}_${s.prenom}_${s.date_naissance}`.toLowerCase(),
-    moyens_contact: s.moyens_contact
-      .map((m) => ({ ...m, numero: formatPhoneNumber(m.numero) }))
-      .sort((a, b) => (a.type + a.numero).localeCompare(b.type + b.numero)),
+    moyens_contact: sortMoyensContact(
+      s.moyens_contact.map((m) => ({ ...m, numero: formatPhoneNumber(m.numero) })),
+    ),
   }));
 
   const unmatchedDemandeSapeurs = computedDemande.value.sapeurs.filter(

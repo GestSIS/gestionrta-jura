@@ -1,4 +1,4 @@
-import { formatPhoneNumber } from './usePhoneFormatter';
+import { formatPhoneNumber, sortMoyensContact } from './usePhoneFormatter';
 
 const fields = [
     { designation: 'Nom', key: 'nom' },
@@ -95,7 +95,7 @@ export const compare = (previous, next) => {
         const removed = [...previousNumbers].filter((n) => !nextNumbers.has(n));
         const added = [...nextNumbers].filter((n) => !previousNumbers.has(n));
 
-        const diffMoyensContact = [
+        const diffMoyensContact = sortMoyensContact([
             ...s1.moyens_contact.map((m) => ({
                 ...m,
                 added: added.includes(formatPhoneNumber(m.numero)),
@@ -104,7 +104,7 @@ export const compare = (previous, next) => {
             ...s2.moyens_contact
                 .filter((m) => removed.includes(formatPhoneNumber(m.numero)))
                 .map((m) => ({ ...m, removed: true, added: false })),
-        ];
+        ]);
 
         return Object.fromEntries([
             [
@@ -124,19 +124,20 @@ export const compare = (previous, next) => {
 
     let added = next.sapeurs
         .filter((s) => !indexedPrevious.hasOwnProperty(s.uuid))
-        .map((s) => ({ ...s, added: true, computedGroupes: s.groupes }))
+        .map((s) => ({ ...s, added: true, computedGroupes: s.groupes, moyens_contact: sortMoyensContact(s.moyens_contact) }))
         .filter((s) => s.hors_effectif === false);
     let updated = next.sapeurs
         .filter((s) => indexedNext.hasOwnProperty(s.uuid) && indexedPrevious.hasOwnProperty(s.uuid))
         .map((s) => ({
             ...s,
             computedGroupes: s.groupes,
+            moyens_contact: sortMoyensContact(s.moyens_contact),
             diff: diffSapeur(s, indexedPrevious[s.uuid]),
         }))
         .filter((s) => s.hors_effectif === false);
     let removed = previous.sapeurs
         .filter((s) => !indexedNext.hasOwnProperty(s.uuid))
-        .map((s) => ({ ...s, removed: true, computedGroupes: s.groupes }))
+        .map((s) => ({ ...s, removed: true, computedGroupes: s.groupes, moyens_contact: sortMoyensContact(s.moyens_contact) }))
         .filter((s) => s.hors_effectif === false);
     return [...updated, ...added, ...removed];
 };

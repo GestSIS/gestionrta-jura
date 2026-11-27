@@ -20,3 +20,9 @@ export const formatPhoneNumber = (numero, defaultCountryCode = '+41') => {
     }
     return numStr;
 };
+
+// Ordre d'affichage commun (dashboard et comparaison des demandes) : par type puis par numéro
+export const sortMoyensContact = (moyensContact) =>
+    [...(moyensContact ?? [])].sort((a, b) =>
+        ((a.type ?? '') + formatPhoneNumber(a.numero)).localeCompare((b.type ?? '') + formatPhoneNumber(b.numero)),
+    );
