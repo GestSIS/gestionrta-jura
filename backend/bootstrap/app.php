@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use \Illuminate\Http\Request;
 use Sentry\Laravel\Integration;
 use App\Exceptions\AlreadyAuthenticatedException;
@@ -42,10 +43,14 @@ return Application::configure(basePath: dirname(__DIR__))
             'gestionRtaJura/interfaceXML/*',
         ]);
 
+        // Le callback doit retourner un chemin : une Response serait convertie en texte
+        // (avec ses en-têtes) dans l'en-tête Location → "Header may not contain more than
+        // a single header". Pour le JSON, on interrompt donc avec la réponse voulue.
         $middleware->redirectUsersTo(function (Request $request) {
             if ($request->expectsJson()) {
-                return response()->json(['message' => 'Already authenticated.'], 200);
+                throw new HttpResponseException(response()->json(['message' => 'Already authenticated.'], 200));
             }
+
             return '/';
         });
 
