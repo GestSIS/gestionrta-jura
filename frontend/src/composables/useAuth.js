@@ -1,5 +1,6 @@
 import { computed, reactive } from 'vue'
 import request from '../http/Request'
+import * as Sentry from '@sentry/vue'
 
 const state = reactive({
   authenticated: false,
@@ -7,11 +8,27 @@ const state = reactive({
 })
 
 // Toujours renvoyer un objet : { champ: [messages] } pour un 422, sinon { message }
-// (erreur 500, envoi d'email en échec, réseau coupé…)
-const extractErrors = (e) =>
-  e?.response?.data?.errors ?? {
-    message: 'Une erreur est survenue, veuillez réessayer plus tard ou contacter un administrateur.',
+// (erreur 500, envoi d'email en échec, réseau coupé, requête bloquée par un proxy…)
+const extractErrors = (e) => {
+  if (e?.response?.data?.errors) {
+    return e.response.data.errors
   }
+
+  // Erreur inattendue : la remonter à Bugsink avec le détail de la réponse
+  Sentry.captureException(e, {
+    extra: {
+      url: e?.config?.url,
+      status: e?.response?.status,
+      response: e?.response?.data,
+      code: e?.code,
+    },
+  })
+
+  const reference = e?.response?.status ? `code ${e.response.status}` : `réseau : ${e?.code ?? 'inconnu'}`
+  return {
+    message: `Une erreur est survenue (${reference}), veuillez réessayer plus tard ou contacter un administrateur.`,
+  }
+}
 
 export default function useAuth() {
   const authenticated = computed(() => state.authenticated)
