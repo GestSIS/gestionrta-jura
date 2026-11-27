@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, onUnmounted } from 'vue';
+import { ref, reactive, computed, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import useAuth from '../composables/useAuth';
 
@@ -28,9 +28,34 @@ onUnmounted(() => {
   }
 });
 
+const MIN_LENGTH = 12;
+
+// Messages de validation Laravel (locale "en") traduits pour l'utilisateur
+const translatePasswordError = (message) => {
+  if (message.includes('at least')) {
+    return `Mot de passe trop court (minimum ${MIN_LENGTH} caractères).`;
+  }
+  if (message.includes('confirmation does not match')) {
+    return 'La confirmation ne correspond pas au mot de passe.';
+  }
+  return message;
+};
+const passwordErrorMessage = computed(() =>
+  [error.value.password ?? []].flat().map(translatePasswordError).join(' '),
+);
+const confirmationMismatch = computed(
+  () =>
+    !!credentials.password_confirmation &&
+    credentials.password !== credentials.password_confirmation,
+);
+
 const reset = async () => {
-  if (credentials.password.length < 8) {
-    error.value['password'] = 'Mot de passe trop court (min 8 charactères)';
+  if ((credentials.password ?? '').length < MIN_LENGTH) {
+    error.value = { password: `Mot de passe trop court (minimum ${MIN_LENGTH} caractères).` };
+    return;
+  }
+  if (credentials.password !== credentials.password_confirmation) {
+    error.value = { password_confirmation: 'La confirmation ne correspond pas au mot de passe.' };
     return;
   }
   error.value = {};
@@ -74,7 +99,8 @@ const reset = async () => {
           autocomplete="off"
           :class="{ 'is-invalid': error.password }"
         />
-        <div v-if="error.password" class="invalid-feedback">{{ [error.password].flat().join(' ') }}</div>
+        <div v-if="error.password" class="invalid-feedback">{{ passwordErrorMessage }}</div>
+        <div v-else class="form-text mb-2">Minimum {{ MIN_LENGTH }} caractères.</div>
         <label for="inputPasswordConfirmation" class="visually-hidden">Confirmation</label>
         <input
           id="inputPasswordConfirmation"
@@ -84,16 +110,10 @@ const reset = async () => {
           placeholder="Confirmation"
           required
           autocomplete="off"
-          :class="{
-            'is-invalid':
-              error.password_confirmation || credentials.password !== credentials.password_confirmation,
-          }"
+          :class="{ 'is-invalid': error.password_confirmation || confirmationMismatch }"
         />
-        <div
-          v-if="credentials.password !== credentials.password_confirmation"
-          class="invalid-feedback"
-        >
-          Mot de passe différent
+        <div v-if="error.password_confirmation || confirmationMismatch" class="invalid-feedback">
+          La confirmation ne correspond pas au mot de passe.
         </div>
         <div v-if="error.email" class="invalid-feedback d-block">
           Ce lien de réinitialisation est invalide ou a expiré.

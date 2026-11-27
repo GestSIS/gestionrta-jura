@@ -79,3 +79,33 @@ it('accepte un lien de réinitialisation pendant 4 heures', function (int $minut
     'après 3h59' => [239, true],
     'après 4h01' => [241, false],
 ]);
+
+it('refuse un mot de passe invalide lors de la réinitialisation', function (string $password, string $confirmation) {
+    $user = User::factory()->create();
+    $originalHash = $user->password;
+
+    $this->postJson('/reset-password', [
+        'email' => $user->email,
+        'token' => Password::createToken($user),
+        'password' => $password,
+        'password_confirmation' => $confirmation,
+    ])->assertUnprocessable()->assertJsonValidationErrors('password');
+
+    expect($user->fresh()->password)->toBe($originalHash);
+})->with([
+    'trop court (11 caractères)' => ['Abcdefgh12!', 'Abcdefgh12!'],
+    'vide' => ['', ''],
+    'confirmation différente' => ['NouveauMdp123!', 'AutreMdp123!'],
+    'confirmation absente' => ['NouveauMdp123!', ''],
+]);
+
+it('accepte un mot de passe de 12 caractères exactement', function () {
+    $user = User::factory()->create();
+
+    $this->postJson('/reset-password', [
+        'email' => $user->email,
+        'token' => Password::createToken($user),
+        'password' => 'abcdefghijkl',
+        'password_confirmation' => 'abcdefghijkl',
+    ])->assertSuccessful();
+});
