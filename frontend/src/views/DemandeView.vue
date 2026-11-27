@@ -107,7 +107,11 @@ const soumettre = () =>
           </button>
         </template>
         <template #body-table v-if="!loading">
-          <demande-comparator :previous="demandePrecedente" :next="demande">
+          <demande-comparator
+            :previous="demandePrecedente"
+            :next="demande"
+            :advanced-comparison="false"
+          >
             <template #actions="{ rowData }">
               <button
                 v-if="!isAdmin && demande.statut === 0"

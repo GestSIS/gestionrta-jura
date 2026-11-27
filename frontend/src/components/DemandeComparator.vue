@@ -17,12 +17,17 @@ const props = defineProps({
     type: Boolean,
     default: () => false,
   },
+  // false : n'ignore pas les différences de mise en forme des adresses (voir compare())
+  advancedComparison: {
+    type: Boolean,
+    default: true,
+  },
 });
 
 const { isAdmin } = useAuth();
 
 const computedDemande = computed(() => {
-  const res = compare(props.previous, props.next).filter(
+  const res = compare(props.previous, props.next, { advancedComparison: props.advancedComparison }).filter(
     (s) => !props.minify || (!s.traite && (s.added || s.removed || s.diff?.updated)),
   );
   return res;
@@ -92,8 +97,10 @@ const maxNbTelephones = computed(() =>
           {{ new Date(sapeur.date_naissance).toLocaleDateString('fr-CH').slice(0, 10) ?? '' }}
         </td>
         <!-- <td :class="{ 'text-warning': sapeur.diff?.email }">{{ sapeur.email }}</td> -->
-        <td>
+        <td :class="{ 'text-warning': sapeur.diff?.fonction }">
           {{ sapeur.fonction || '-' }}
+          <br />
+          <del class="text-danger" v-if="sapeur.diff?.fonction">{{ sapeur.diff?.old_fonction || '-' }}</del>
         </td>
         <td :class="{ 'text-warning': sapeur.diff?.localite }">{{ sapeur.localite }}</td>
         <td :class="{ 'text-warning': sapeur.diff?.adresse }">

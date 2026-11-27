@@ -11,7 +11,16 @@ const fields = [
     // { designation: 'Adresse', key: 'adresse' },
 ];
 
-export const compare = (previous, next) => {
+/**
+ * Compare deux demandes sapeur par sapeur.
+ *
+ * advancedComparison (true par défaut) : ignore les différences de mise en forme des
+ * adresses (type de voie, articles, tirets, espaces, St-/Saint-) et les exceptions de
+ * localité/adresse. À false, seule la normalisation de base (casse, espaces de début/fin,
+ * accents, apostrophes) est appliquée : toute autre modification est affichée, et la
+ * fonction est également comparée.
+ */
+export const compare = (previous, next, { advancedComparison = true } = {}) => {
     const indexedNext = Object.fromEntries(next.sapeurs.map((s) => [s.uuid, s]));
     const indexedPrevious = Object.fromEntries(previous.sapeurs.map((s) => [s.uuid, s]));
 
@@ -62,12 +71,18 @@ export const compare = (previous, next) => {
 
     const compareString = (s1, s2) => normalize(s1) !== normalize(s2);
     const compareLocalite = (s1, s2) => {
+        if (!advancedComparison) {
+            return compareString(s1, s2);
+        }
         if (localiteException.includes(normalize(s1)) || localiteException.includes(normalize(s2))) {
             return false;
         }
         return compareString(s1, s2);
     };
     const compareAdresse = (s1, s2) => {
+        if (!advancedComparison) {
+            return compareString(s1, s2);
+        }
         if (adresseExceptions.includes(normalize(s1)) || adresseExceptions.includes(normalize(s2))) {
             return false;
         }
@@ -77,6 +92,9 @@ export const compare = (previous, next) => {
         const diffBasicFields = fields.map((f) => [f.key, compareString(s1[f.key], s2[f.key])]);
         diffBasicFields.push(['localite', compareLocalite(s1.localite, s2.localite)]);
         diffBasicFields.push(['adresse', compareAdresse(s1.adresse, s2.adresse)]);
+        if (!advancedComparison) {
+            diffBasicFields.push(['fonction', compareString(s1.fonction, s2.fonction)]);
+        }
 
         // Groupes
         const nextGroupes = new Set(s1.groupes.map((g) => g.numero.toLowerCase()));
@@ -117,6 +135,7 @@ export const compare = (previous, next) => {
             ['old_adresse', s2.adresse],
             ['old_nom', s2.nom],
             ['old_prenom', s2.prenom],
+            ['old_fonction', s2.fonction],
             ['groupes', diffGroupes],
             ['moyens_contact', diffMoyensContact],
         ]);
