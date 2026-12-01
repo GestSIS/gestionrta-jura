@@ -2,6 +2,9 @@ services:
   rta-doc:
     image: retypeapp/retype:4.6.0-ubuntu
     container_name: rta-doc
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      HOME: /tmp
     restart: unless-stopped
     tty: true
     working_dir: /app

@@ -29,4 +29,10 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 RUN composer global require laravel/installer
 
+# Utilisateur non-root avec l'UID/GID de l'hôte : les fichiers créés dans le bind mount lui appartiennent
+ARG UID=1000
+ARG GID=1000
+RUN groupadd -g $GID dev && useradd -m -u $UID -g $GID dev
+USER dev
+
 CMD [ "sh" ]
