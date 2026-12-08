@@ -13,6 +13,8 @@ const { organisationId } = defineProps({
 });
 
 const afficherAll = ref(false);
+// Comparaison stricte (identique à l'historique des demandes) : affiche toutes les différences
+const afficherToutesDifferences = ref(false);
 
 const loading = ref(true);
 const reference = ref({ sapeurs: [] });
@@ -176,6 +178,23 @@ const fields = [
           >Afficher les modifications traitées</label
         >
       </div>
+      <div class="form-check form-switch">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          role="switch"
+          id="switchToutesDifferences"
+          v-model="afficherToutesDifferences"
+        />
+        <label
+          class="form-check-label"
+          for="switchToutesDifferences"
+          v-tooltip="
+            'Comparaison stricte : n\'ignore pas les différences de mise en forme des adresses ni les exceptions de localité, et compare aussi la fonction'
+          "
+          >Afficher toutes les différences</label
+        >
+      </div>
       <div>
         <div class="input-group">
           <label for="statut" class="input-group-text">Statut</label>
@@ -206,6 +225,7 @@ const fields = [
         :next="computedDemande"
         :previous="computedReference"
         :minify="!afficherAll"
+        :advanced-comparison="!afficherToutesDifferences"
       >
         <template #actions="{ rowData }">
           <button
