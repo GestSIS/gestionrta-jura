@@ -1,6 +1,6 @@
 ---
 label: Contacts
-icon: ":telephone_receiver:"
+icon: 📞
 order: 5
 ---
 

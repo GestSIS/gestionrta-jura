@@ -1,6 +1,6 @@
 ---
 label: Les agriculteurs
-icon: ":tractor:"
+icon: 🚜
 order: 80
 ---
 
@@ -8,11 +8,11 @@ order: 80
 
 Le module agriculteurs permet la saisie de l'annuaire des agriculteurs pour les transports d'eau. Les agriculteurs sont organisés en **listes**, chaque liste regroupant une ou plusieurs communes. Pour chaque agriculteur, il est possible de saisir sa capacité de transport.
 
-!!!
-Contrairement aux [demandes](demandes.md), **il n'y a pas de soumission**. Chaque ajout ou modification est enregistré immédiatement et sera saisi par la Centrale RTA dans leur logiciel d'alarme.
-!!!
+::: info
+Contrairement aux [demandes](/sis/demandes/), **il n'y a pas de soumission**. Chaque ajout ou modification est enregistré immédiatement et sera saisi par la Centrale RTA dans leur logiciel d'alarme.
+:::
 
-Les données actuellement saisies par la Centrale RTA sont consultables dans le [document de commandement](document-commandement.md).
+Les données actuellement saisies par la Centrale RTA sont consultables dans le [document de commandement](/sis/document-commandement/).
 
 ---
 
@@ -20,13 +20,13 @@ Les données actuellement saisies par la Centrale RTA sont consultables dans le 
 
 ### Ajouter une liste
 
-Dans le menu **[Agriculteurs](https://gestionrta-jura.ch/#/agriculteurs)**, cliquez sur [!button text="Ajouter une liste" size="s"], puis saisissez la ou les communes concernées. Le bouton **+** permet d'ajouter plusieurs communes à une même liste.
+Dans le menu **[Agriculteurs](https://gestionrta-jura.ch/#/agriculteurs)**, cliquez sur <kbd>Ajouter une liste</kbd>, puis saisissez la ou les communes concernées. Le bouton **+** permet d'ajouter plusieurs communes à une même liste.
 
 Les noms de communes sont automatiquement enregistrés en majuscules.
 
-!!!warning
+::: warning
 Une liste n'est enregistrée qu'une fois qu'elle contient **au moins un agriculteur**. Une liste vide disparaît si vous quittez ou rechargez la page.
-!!!
+:::
 
 ### Modifier une liste
 
@@ -36,21 +36,21 @@ Cliquez sur le bouton de modification à côté du nom de la liste pour changer 
 
 ## Ajouter un agriculteur
 
-Cliquez sur [!button text="Ajouter agriculteur" size="s"].
+Cliquez sur <kbd>Ajouter agriculteur</kbd>.
 
 Renseignez les informations suivantes :
 
 - **Agriculteur** : nom ou identifiant de l'agriculteur
-- **Lieu-dit** : nom du lieu-dit ou de la localisation précise
+- **Lieu-dit** (facultatif) : nom du lieu-dit ou de la localisation précise
 - **Commune(s)** : liste dans laquelle placer l'agriculteur
 - **Capacités** : volume(s) de transport en litres
-- **Moyens de contact** : numéro(s) de téléphone avec leur type (Mobile, Privé, Professionnel)
+- **Moyens de contact** : numéro(s) de téléphone avec leur type (Mobile, Privé, Prof), 3 au maximum
 
 Le nouvel agriculteur est placé en dernière position de la liste.
 
-!!!warning
+::: warning
 Chaque agriculteur doit avoir **au moins une capacité** et **au moins un moyen de contact**.
-!!!
+:::
 
 ---
 

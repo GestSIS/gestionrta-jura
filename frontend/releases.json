@@ -1,6 +1,24 @@
 {
   "releases": [
     {
+      "date": "08.12.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Tableau de bord : option `Afficher toutes les différences` pour une comparaison stricte des sapeurs"
+      ]
+    },
+    {
+      "date": "27.11.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Le détail d'une demande affiche toutes les différences avec la demande précédente, y compris la `fonction`",
+        "Le lien de réinitialisation du mot de passe est valable `4 heures`",
+        "Les nouveaux mots de passe doivent contenir au moins `12 caractères`"
+      ]
+    },
+    {
       "date": "24.11.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

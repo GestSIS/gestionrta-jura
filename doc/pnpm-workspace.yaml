@@ -1,0 +1,10 @@
+trustPolicy: no-downgrade
+
+# Ne pas monter la version de Node (devEngines.runtime) avec pnpm up --latest
+update:
+  ignoreDeps:
+    - node
+
+# Le binaire d'esbuild vient d'une dépendance optionnelle, son script postinstall est inutile
+allowBuilds:
+  esbuild: false

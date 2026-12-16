@@ -22,11 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v6
+      # Installe pnpm (packageManager) et Node (devEngines.runtime), puis lance pnpm install
+      - uses: pnpm/setup@v3
         with:
-          dotnet-version: 10.0.x
+          working-directory: doc
+          cache: true
 
-      - uses: retypeapp/action-build@v4
+      - name: build
+        working-directory: doc
+        run: pnpm build
 
       - name: Configure SSH
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -58,4 +62,4 @@ jobs:
 
       - name: Deploy build
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: rsync -rt -e ssh "$RETYPE_OUTPUT_PATH/" staging:doc.gestionrta-jura.ch
+        run: rsync -rt --delete -e ssh doc/.vitepress/dist/ staging:doc.gestionrta-jura.ch

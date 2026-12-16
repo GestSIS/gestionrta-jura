@@ -36,35 +36,27 @@ git clone <url-du-repo>
 cd gestionrta-jura
 ```
 
-### 2. Configuration du backend (Laravel)
+### 2. Créer le réseau et le volume partagés
 
-Créez le fichier `.env.docker` dans le dossier `backend/` :
+Ils sont communs avec les projets GestSIS et doivent exister avant le premier démarrage :
 
 ```bash
-cp backend/.env.example backend/.env.docker
+docker network create gestsis
+docker volume create pnpm-store
 ```
 
-Modifiez les paramètres de connexion à la base de données si nécessaire :
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=rta-db
-DB_PORT=3306
-DB_DATABASE=rta
-DB_USERNAME=rta
-DB_PASSWORD=pwd
-```
+La configuration du backend (`backend/.env.docker`) est déjà versionnée et copiée vers `.env` au démarrage du conteneur.
 
 ### 3. Démarrer l'application
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 Cette commande va :
 - Construire et démarrer tous les services
 - Installer les dépendances backend (Composer)
-- Installer les dépendances frontend (Yarn)
+- Installer les dépendances du frontend et de la documentation (pnpm)
 - Démarrer les serveurs de développement
 
 ### 4. Accéder à l'application
@@ -87,25 +79,25 @@ docker exec -it rta-api php artisan migrate:fresh --seed
 
 ```bash
 # Tous les services
-docker-compose logs -f
+docker compose logs -f
 
 # Un service spécifique
-docker-compose logs -f rta-app
-docker-compose logs -f rta-api
-docker-compose logs -f rta-db
+docker compose logs -f rta-app
+docker compose logs -f rta-api
+docker compose logs -f rta-db
 ```
 
 ### Arrêter l'application
 
 ```bash
-docker-compose down
+docker compose down
 ```
 
 ### Redémarrer un service
 
 ```bash
-docker-compose restart rta-app
-docker-compose restart rta-api
+docker compose restart rta-app
+docker compose restart rta-api
 ```
 
 ### Accéder au terminal d'un conteneur
@@ -125,7 +117,7 @@ docker exec -it rta-db mysql -u rta -p
 
 - `backend/` - Application Laravel
 - `frontend/` - Application Vue.js
-- `doc/` - Documentation (Retype)
+- `doc/` - Documentation (VitePress)
 - `docker-compose.yaml` - Configuration Docker
 
 ## 📝 Licence

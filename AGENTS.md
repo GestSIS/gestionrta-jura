@@ -8,7 +8,7 @@ Application de gestion RTA (registre des sapeurs-pompiers et agriculteurs) pour 
 | ----------- | -------------------------------------------------- | ------------------------------------ |
 | `backend/`  | API Laravel 13 (PHP 8.5, Sanctum, Fortify, Pest 4) | [backend/AGENTS.md](backend/AGENTS.md) |
 | `frontend/` | SPA Vue 3 + Vite (pnpm 12)                          | [frontend/AGENTS.md](frontend/AGENTS.md) |
-| `doc/`      | Documentation Retype                               | —                                    |
+| `doc/`      | Documentation VitePress (pnpm 12)                  | [doc/README.md](doc/README.md)       |
 
 ## Environnement de développement : Docker Compose
 
@@ -18,8 +18,8 @@ Ni PHP ni Node ne sont installés sur l'hôte : **toutes les commandes passent p
 | --------- | --------------------------------- | ---- | ---------------------------------------------- |
 | `rta-api` | Laravel (`php artisan serve`)     | 9091 | Copie `.env.docker` → `.env` au démarrage      |
 | `rta-app` | Vite dev server (`pnpm dev`)      | 9090 | `pnpm install` au démarrage                    |
-| `rta-db`  | MySQL 8.3 (base `rta`)            | —    | Non exposé sur l'hôte                          |
-| `rta-doc` | Retype                            | 9092 | —                                              |
+| `rta-db`  | MySQL 8.4 (base `rta`)            | —    | Non exposé sur l'hôte                          |
+| `rta-doc` | VitePress (`pnpm dev`)            | 9092 | `pnpm install` au démarrage                    |
 
 Le réseau externe `gestsis` doit exister (`docker network create gestsis`) — il relie l'application aux conteneurs GestSIS.
 
@@ -32,6 +32,7 @@ docker compose up -d                                            # démarrer la s
 docker compose exec rta-api php artisan test --compact          # tests backend
 docker compose exec rta-api ./vendor/bin/pint --dirty --format agent
 docker compose run --rm --no-deps rta-app pnpm build            # build frontend
+docker compose run --rm --no-deps rta-doc pnpm build            # build documentation
 ```
 
 Identifiants de dev local, URLs et setup complet : voir [README.md](README.md).

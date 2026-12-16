@@ -1,6 +1,6 @@
 ---
 label: Les organisations
-icon: ":office:"
+icon: 🏢
 order: 40
 ---
 
@@ -12,11 +12,11 @@ La gestion des organisations est accessible depuis le menu **[Organisations](htt
 
 ## Ajouter une organisation
 
-Cliquez sur [!button text="Ajouter" size="s"] et renseignez les champs suivants :
+Cliquez sur <kbd>Ajouter</kbd> et renseignez les champs suivants :
 
 - **Nom** : nom de l'organisation
 - **Complément** : informations complémentaires
-- **Type** : Centre de Renfort, SIS, SIS Entreprise ou Autre
+- **Type** : Centre de Renfort, SIS ou SIS Entreprise
 
 ---
 
@@ -30,6 +30,6 @@ Cliquez sur le bouton de modification à droite de l'organisation pour mettre à
 
 Cliquez sur le bouton de suppression à droite de l'organisation pour la supprimer.
 
-!!!danger
+::: danger
 La suppression d'une organisation est **irréversible**. Toutes les données associées seront perdues.
-!!!
+:::

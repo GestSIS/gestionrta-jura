@@ -1,0 +1,26 @@
+/* Badges aux couleurs des statuts de l'application : info en bleu, succès (tip) en vert */
+:root {
+  --vp-badge-info-text: var(--vp-c-brand-1);
+  --vp-badge-info-bg: var(--vp-c-brand-soft);
+  --vp-badge-tip-text: var(--vp-c-green-1);
+  --vp-badge-tip-bg: var(--vp-c-green-soft);
+}
+
+/* Boutons de l'application cités dans le texte */
+.vp-doc kbd {
+  padding: 2px 8px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 6px;
+  background-color: var(--vp-c-bg-soft);
+  font-family: inherit;
+  font-size: 0.875em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Les titres h2 ont déjà un trait : évite de le doubler après un séparateur --- */
+.vp-doc hr + h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}

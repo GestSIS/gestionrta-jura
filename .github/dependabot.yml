@@ -29,21 +29,22 @@ updates:
         applies-to: "version-updates"
         patterns:
           - "*"
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: "npm" # See documentation for possible values
+    directory: "/doc" # Location of package manifests
     schedule:
       interval: "weekly"
     # Délai avant de proposer une nouvelle version (équivalent du minimumReleaseAge de pnpm)
     cooldown:
       default-days: 3
-  # Image Retype du conteneur de dev (rta-doc) : la CI utilise retypeapp/action-build,
-  # vérifier qu'elle installe la même version avant de merger une montée de Retype
-  - package-ecosystem: "docker-compose"
+    groups:
+      dependencies:
+        applies-to: "version-updates"
+        patterns:
+          - "*"
+  - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
-    allow:
-      - dependency-name: "retypeapp/retype"
     # Délai avant de proposer une nouvelle version (équivalent du minimumReleaseAge de pnpm)
     cooldown:
       default-days: 3

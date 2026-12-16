@@ -1,6 +1,6 @@
 ---
 label: Les fichiers
-icon: ":file_folder:"
+icon: 📁
 order: 70
 ---
 
@@ -21,4 +21,4 @@ Dans le menu **[Fichiers](https://gestionrta-jura.ch/#/fichiers)**, cliquez sur 
 
 Les fichiers peuvent être au format PDF, Excel (`.xlsx`), Word (`.docx`) ou OpenDocument (`.odt`, `.ods`). Seuls les formats PDF et Excel peuvent être prévisualisés directement dans l'interface ; pour les autres, téléchargez le fichier pour le consulter.
 
-Cliquez sur [!button text="Télécharger" size="s"] pour télécharger le fichier sur votre appareil.
+Cliquez sur <kbd>Télécharger</kbd> pour télécharger le fichier sur votre appareil.

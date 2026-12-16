@@ -1,10 +1,10 @@
 services:
   rta-doc:
-    image: retypeapp/retype:4.6.0-ubuntu
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    image: node-rta-doc:1.0
     container_name: rta-doc
-    user: "${UID:-1000}:${GID:-1000}"
-    environment:
-      HOME: /tmp
     restart: unless-stopped
     tty: true
     working_dir: /app
@@ -12,10 +12,11 @@ services:
       - "9092:9092"
     volumes:
       - ./doc:/app
+      - pnpm-cache:/pnpm-store
     networks:
       - rta
       - gestsis
-    command: retype start --port=9092
+    command: sh -c "pnpm install --store-dir /pnpm-store && pnpm dev --host --port=9092"
 
   rta-api:
     build:

@@ -1,2 +1,3 @@
-retype.manifest
-.retype/
+node_modules
+.vitepress/cache
+.vitepress/dist

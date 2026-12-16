@@ -1,6 +1,6 @@
 ---
 label: Les utilisateurs
-icon: ":busts_in_silhouette:"
+icon: 👥
 order: 30
 ---
 
@@ -12,7 +12,7 @@ La gestion des utilisateurs est accessible depuis le menu **[Utilisateurs](https
 
 ## Ajouter un utilisateur
 
-Cliquez sur [!button text="Ajouter" size="s"] et renseignez les champs suivants :
+Cliquez sur <kbd>Ajouter</kbd> et renseignez les champs suivants :
 
 - **Nom** et **prénom**
 - **Fonction**
@@ -20,9 +20,9 @@ Cliquez sur [!button text="Ajouter" size="s"] et renseignez les champs suivants 
 - **Admin** : cochez cette case pour donner un accès administrateur complet (sans restriction à une organisation)
 - **Organisation** : si l'utilisateur n'est pas admin, assignez-le à une organisation
 
-!!!
+::: info
 Un utilisateur admin a accès à toutes les organisations et à toutes les fonctionnalités de gestion. Un utilisateur non-admin n'accède qu'aux données de son organisation.
-!!!
+:::
 
 ---
 
@@ -36,6 +36,6 @@ Cliquez sur le bouton de modification à droite de l'utilisateur pour mettre à 
 
 Cliquez sur le bouton de suppression à droite de l'utilisateur pour le supprimer.
 
-!!!warning
+::: warning
 La suppression d'un utilisateur est **irréversible**. Les demandes associées à cet utilisateur sont conservées.
-!!!
+:::
