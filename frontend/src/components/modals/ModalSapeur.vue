@@ -19,7 +19,7 @@ const form = reactive({
   moyens_contact: data.moyens_contact?.map((m) => ({ ...m })) ?? [{ type: 'Privé', numero: '' }],
 });
 
-const ajoutMoyenContact = () => form.moyens_contact.push({ type: 'Portable', numero: '' });
+const ajoutMoyenContact = () => form.moyens_contact.push({ type: 'Mobile', numero: '' });
 const supprimerMoyenContact = (tel) => {
   form.moyens_contact = form.moyens_contact.filter((c) => c !== tel);
 };

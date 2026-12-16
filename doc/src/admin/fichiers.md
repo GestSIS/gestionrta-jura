@@ -19,7 +19,7 @@ Déposez un ou plusieurs fichiers dans la zone prévue ou cliquez pour les séle
 Les formats acceptés sont **PDF** (`.pdf`), **Excel** (`.xlsx`), **Word** (`.docx`) et **OpenDocument** (`.odt`, `.ods`). La taille maximale est de **10 Mo** par fichier.
 
 ::: warning
-Si un fichier porte le même nom qu'un fichier existant, il le remplacera.
+Si l'organisation choisie possède déjà un fichier du même nom, celui-ci sera remplacé. Une icône d'avertissement le signale dans la liste. Un fichier du même nom dans une autre organisation n'est pas modifié.
 :::
 
 ---

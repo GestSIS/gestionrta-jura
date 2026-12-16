@@ -15,7 +15,6 @@ const types = [
   { designation: 'Centre de Renfort', id: 'Centre de Renfort' },
   { designation: 'SIS', id: 'SIS' },
   { designation: 'SIS Entreprise', id: 'SIS Entreprise' },
-  { designation: 'Autre', id: 'Autre' },
 ];
 const errors = ref({});
 const form = reactive({

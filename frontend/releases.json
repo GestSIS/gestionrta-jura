@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "date": "16.12.2026",
+      "version": "1.0",
+      "app": "GestionRTA-Jura",
+      "changes": [
+        "Nouvelle version de la documentation, avec contenu mis à jour",
+        "Demandes : les numéros de groupe avec lettre (ex. `1A`) sont acceptés lors de la saisie d'un sapeur",
+        "Fichiers : lors de l'ajout, un fichier n'est remplacé que s'il porte le même nom dans la même organisation",
+        "Corrections mineures de textes et de formulaires"
+      ]
+    },
+    {
       "date": "08.12.2026",
       "version": "1.0",
       "app": "GestionRTA-Jura",

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateDemandeSapeurRequest extends FormRequest
@@ -17,7 +18,7 @@ class UpdateDemandeSapeurRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -32,7 +33,7 @@ class UpdateDemandeSapeurRequest extends FormRequest
             'date_naissance' => 'date',
             'groupes' => 'required|array|min:1',
             'groupes.*.id' => 'nullable|integer',
-            'groupes.*.numero' => 'required|integer',
+            'groupes.*.numero' => 'required|alpha_num:ascii|max:50',
             'moyens_contact' => 'required|array|min:1',
             'moyens_contact.*.id' => 'nullable|integer',
             'moyens_contact.*.tri' => 'required|integer',

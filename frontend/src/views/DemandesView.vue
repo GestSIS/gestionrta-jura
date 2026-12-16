@@ -104,7 +104,7 @@ const fields = [
                 </button>
               </router-link>
               <button
-                v-if="auth.isAdmin.value || rowData.statut === 0"
+                v-if="!auth.isAdmin.value && rowData.statut === 0"
                 type="button"
                 class="btn btn-sm btn-outline-danger border-0"
                 aria-label="Supprimer la demande"

@@ -69,8 +69,8 @@ const replaceFichier = (fichier) =>
   show({ component: 'ModalFichier', data: fichier, callback: loadData });
 const removeFichier = (fichierId) =>
   confirm(
-    'Etes-vous prêt à soumettre ces modifications ?',
-    'Une fois validés, vous ne pourrez plus faire de changements et devrez recréer une nouvelle demande.',
+    'Etes-vous sûr de vouloir supprimer ce fichier ?',
+    'Une fois supprimé, vous ne pourrez plus récupérer ce fichier.',
   ).then(() => FichierService.deleteFichier(fichierId).then(loadData));
 const downloadFichier = (fichier) => FichierService.downloadFichier(fichier.id, fichier.nom);
 

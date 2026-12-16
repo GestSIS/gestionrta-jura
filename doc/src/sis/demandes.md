@@ -47,7 +47,7 @@ Renseignez les informations du sapeur :
 
 - **Identité** : nom, prénom, date de naissance, fonction
 - **Adresse** : adresse, localité
-- **Groupes** : numéro(s) de groupe(s) auxquels appartient le sapeur (ex. `91`, `94`), 3 au maximum
+- **Groupes** : numéro(s) de groupe(s) auxquels appartient le sapeur (ex. `91`, `1A`), 3 au maximum
 - **Moyens de contact** : numéro(s) de téléphone avec leur type (Mobile, Privé, Prof), 3 au maximum
 
 ::: warning

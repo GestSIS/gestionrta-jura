@@ -41,6 +41,10 @@ const isValidFileType = (file) => {
   );
 };
 
+// Un fichier n'en remplace un autre que s'il a le même nom dans la même organisation
+const fichierRemplace = ({ file, organisation_id }) =>
+  fichiersExistants.find((f) => f.nom === file.name && f.organisation_id === organisation_id);
+
 const addFiles = (files) => {
   if (files.length === 0) {
     return;
@@ -60,12 +64,12 @@ const addFiles = (files) => {
   }
 
   const mappedFiles = validFiles.map((f) => {
+    // Présélectionne l'organisation si un fichier du même nom existe déjà
     const replacedFile = fichiersExistants.find((fichier) => fichier.nom === f.name);
     return {
       file: f,
       organisation_id: replacedFile?.organisation_id ?? null,
       id: Math.random(),
-      fichierId: replacedFile?.id ?? null,
     };
   });
 
@@ -94,7 +98,9 @@ const save = () => {
     awn.warning('Sélectionnez au moins un fichier');
     return;
   }
-  FichierService.uploadFichiers(form.fichiers)
+  FichierService.uploadFichiers(
+    form.fichiers.map((f) => ({ ...f, fichierId: fichierRemplace(f)?.id })),
+  )
     .then(() => {
       awn.success('Fichiers chargés avec succès');
       close();
@@ -128,12 +134,16 @@ const fields = [
       >
         <template #nom="{ rowData }">
           <span
-            v-tooltip="'Attention, ce fichier va remplacer un fichier existant avec le même nom'"
+            v-tooltip="
+              fichierRemplace(rowData)
+                ? 'Attention, ce fichier va remplacer un fichier existant avec le même nom dans cette organisation'
+                : null
+            "
           >
             <font-awesome-icon
               icon="fa-triangle-exclamation"
               class="text-warning"
-              v-if="rowData.fichierId"
+              v-if="fichierRemplace(rowData)"
             />
             {{ rowData.file.name }} ({{ Math.round(rowData.file.size / 1024) }} kb)
           </span>

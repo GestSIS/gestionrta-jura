@@ -14,7 +14,7 @@ const isPasswordIdentical = computed(() => form.password === form.password_confi
 
 const { changePassword } = useAuth();
 const changerMotDePasse = async () => {
-  errors.value.password = form.password.length < 8;
+  errors.value.password = form.password.length < 12;
   if (!isPasswordIdentical.value || errors.value.password) {
     return;
   }
@@ -64,7 +64,7 @@ const changerMotDePasse = async () => {
                 class="form-control form-control-sm"
                 :class="{ 'is-invalid': errors.password }"
               />
-              <div v-if="errors.password" class="invalid-feedback">Taille minimum: 8</div>
+              <div v-if="errors.password" class="invalid-feedback">Taille minimum: 12</div>
             </div>
 
             <div class="mb-3">

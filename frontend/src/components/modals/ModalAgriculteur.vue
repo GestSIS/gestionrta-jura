@@ -21,7 +21,7 @@ const form = reactive({
 });
 
 const communes = computed(() => [...data.communes].map((c) => ({ id: c, designation: c })));
-const ajoutMoyenContact = () => form.moyens_contact.push({ type: 'Portable', numero: '' });
+const ajoutMoyenContact = () => form.moyens_contact.push({ type: 'Mobile', numero: '' });
 const supprimerMoyenContact = (tel) => {
   form.moyens_contact = form.moyens_contact.filter((c) => c !== tel);
 };

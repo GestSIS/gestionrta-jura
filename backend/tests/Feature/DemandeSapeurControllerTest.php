@@ -42,4 +42,66 @@ class DemandeSapeurControllerTest extends TestCase
 
         $response->assertStatus(500); // UnauthorizedException
     }
+
+    public function test_store_accepts_group_number_with_letter_suffix(): void
+    {
+        $organisation = Organisation::factory()->create();
+        $demande = Demande::factory()->create(['organisation_id' => $organisation->id]);
+
+        $this->actingAs(User::factory()->create(['organisation_id' => $organisation->id]));
+        $response = $this->postJson(route('demandes.sapeurs.store', $demande), $this->sapeurPayload('1A'));
+
+        $response->assertStatus(200)->assertJsonPath('data.groupes.0.numero', '1A');
+    }
+
+    public function test_update_accepts_group_number_with_letter_suffix(): void
+    {
+        $organisation = Organisation::factory()->create();
+        $demande = Demande::factory()->create(['organisation_id' => $organisation->id]);
+        $sapeur = Sapeur::factory()->create(['demande_id' => $demande->id]);
+
+        $this->actingAs(User::factory()->create(['organisation_id' => $organisation->id]));
+        $response = $this->putJson(route('demandes.sapeurs.update', [$demande, $sapeur]), $this->sapeurPayload('1A'));
+
+        $response->assertStatus(200)->assertJsonPath('data.groupes.0.numero', '1A');
+    }
+
+    public function test_store_still_accepts_integer_group_number(): void
+    {
+        $organisation = Organisation::factory()->create();
+        $demande = Demande::factory()->create(['organisation_id' => $organisation->id]);
+
+        $this->actingAs(User::factory()->create(['organisation_id' => $organisation->id]));
+        $response = $this->postJson(route('demandes.sapeurs.store', $demande), $this->sapeurPayload(91));
+
+        $response->assertStatus(200);
+        $this->assertDatabaseHas('groupes', ['numero' => '91']);
+    }
+
+    public function test_store_rejects_group_number_with_special_characters(): void
+    {
+        $organisation = Organisation::factory()->create();
+        $demande = Demande::factory()->create(['organisation_id' => $organisation->id]);
+
+        $this->actingAs(User::factory()->create(['organisation_id' => $organisation->id]));
+        $response = $this->postJson(route('demandes.sapeurs.store', $demande), $this->sapeurPayload('1A, 2B'));
+
+        $response->assertStatus(422)->assertJsonValidationErrors('groupes.0.numero');
+    }
+
+    /** @return array<string, mixed> */
+    private function sapeurPayload(string|int $groupe): array
+    {
+        return [
+            'uuid' => 'abc',
+            'nom' => 'Dupont',
+            'prenom' => 'Jean',
+            'fonction' => 'Porteur',
+            'adresse' => 'Rue du Test 1',
+            'localite' => 'Delémont',
+            'date_naissance' => '1990-01-01',
+            'groupes' => [['numero' => $groupe]],
+            'moyens_contact' => [['tri' => 1, 'type' => 'Mobile', 'numero' => '+41791234567']],
+        ];
+    }
 }

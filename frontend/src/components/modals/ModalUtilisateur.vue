@@ -43,7 +43,7 @@ const save = () =>
   <form @submit.prevent="save">
     <div class="modal-header">
       <h5 id="exampleModalLabel" class="modal-title">
-        {{ form.id ? 'Modifier' : 'Ajouter' }} une user
+        {{ form.id ? 'Modifier' : 'Ajouter' }} un utilisateur
       </h5>
       <button type="button" class="btn-close" aria-label="Fermer" @click="close"></button>
     </div>
