@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   build:
+    # Nom unique : utilisé comme check obligatoire dans le ruleset de main
+    name: "Doc build"
     runs-on: ubuntu-latest
 
     steps:
