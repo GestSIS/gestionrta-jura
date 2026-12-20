@@ -1,3 +1,6 @@
+# 1 jour (en minutes), comme le cooldown Dependabot
+minimumReleaseAge: 1440
+
 trustPolicy: no-downgrade
 
 # Ne pas monter la version de Node (devEngines.runtime) avec pnpm up --latest

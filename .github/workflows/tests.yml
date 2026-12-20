@@ -38,10 +38,12 @@ jobs:
       DB_DATABASE: rta
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@2.41.0
         with:
           php-version: "8.5"
           extensions: pdo_mysql
