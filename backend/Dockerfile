@@ -1,4 +1,4 @@
-FROM docker.io/php:8.5-fpm
+FROM docker.io/php:8.6-fpm
 
 RUN apt update && apt install -y zlib1g-dev libpng-dev libzip-dev && rm -rf /var/lib/apt/lists/*
 
@@ -9,6 +9,9 @@ RUN mkdir -p /usr/share/man/man1 \
     # gmp
     && apt-get install -y --no-install-recommends libgmp-dev \
     && docker-php-ext-install gmp \
+    # mbstring (absent de l'image officielle depuis PHP 8.6)
+    && apt-get install -y --no-install-recommends libonig-dev \
+    && docker-php-ext-install mbstring \
     # pdo_mysql
     && docker-php-ext-install pdo_mysql \
     # zip

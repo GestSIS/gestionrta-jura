@@ -6,7 +6,7 @@ Application de gestion RTA (registre des sapeurs-pompiers et agriculteurs) pour 
 
 | Dossier     | Contenu                                            | Instructions dédiées                 |
 | ----------- | -------------------------------------------------- | ------------------------------------ |
-| `backend/`  | API Laravel 13 (PHP 8.5, Sanctum, Fortify, Pest 4) | [backend/AGENTS.md](backend/AGENTS.md) |
+| `backend/`  | API Laravel 13 (PHP 8.6, Sanctum, Fortify, Pest 5) | [backend/AGENTS.md](backend/AGENTS.md) |
 | `frontend/` | SPA Vue 3 + Vite (pnpm 12)                          | [frontend/AGENTS.md](frontend/AGENTS.md) |
 | `doc/`      | Documentation VitePress (pnpm 12)                  | [doc/README.md](doc/README.md)       |
 
