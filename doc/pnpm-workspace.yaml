@@ -11,3 +11,7 @@ update:
 # Le binaire d'esbuild vient d'une dépendance optionnelle, son script postinstall est inutile
 allowBuilds:
   esbuild: false
+
+# VitePress 1.x demande Vite 5, on force Vite 6
+overrides:
+  vite: ^6
