@@ -13,7 +13,7 @@ const { data } = defineProps({
 
 const errors = ref({});
 const form = reactive({
-  uuid: '' + Math.random(),
+  uuid: crypto.randomUUID(),
   ...data,
   groupes: data.groupes?.map((g) => ({ ...g })) ?? [{ numero: '' }],
   moyens_contact: data.moyens_contact?.map((m) => ({ ...m })) ?? [{ type: 'Privé', numero: '' }],
